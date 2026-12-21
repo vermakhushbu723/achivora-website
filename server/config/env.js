@@ -46,6 +46,11 @@ export const env = {
 
     metaToken: process.env.WHATSAPP_META_TOKEN ?? '',
     metaPhoneId: process.env.WHATSAPP_META_PHONE_ID ?? '',
+    // Business-initiated WhatsApp needs an approved template. When this is set,
+    // the meta provider sends the template (lead details fill its variables)
+    // instead of a free-form text, so alerts deliver outside the 24h window.
+    metaTemplate: process.env.WHATSAPP_META_TEMPLATE ?? '',
+    metaTemplateLang: process.env.WHATSAPP_META_TEMPLATE_LANG ?? 'en',
 
     twilioSid: process.env.WHATSAPP_TWILIO_SID ?? '',
     twilioToken: process.env.WHATSAPP_TWILIO_TOKEN ?? '',

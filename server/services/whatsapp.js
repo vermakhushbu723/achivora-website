@@ -83,10 +83,42 @@ async function sendViaCallMeBot(to, text, key) {
   return { provider: 'callmebot', detail: body.slice(0, 120) };
 }
 
-async function sendViaMeta(to, text) {
-  const { metaToken, metaPhoneId } = env.whatsapp;
+async function sendViaMeta(to, text, _key, params) {
+  const { metaToken, metaPhoneId, metaTemplate, metaTemplateLang } = env.whatsapp;
   if (!metaToken || !metaPhoneId) {
     throw new Error('WHATSAPP_META_TOKEN / WHATSAPP_META_PHONE_ID are not set');
+  }
+
+  let payload;
+  if (metaTemplate) {
+    // A business-initiated message must be an approved template — free-form
+    // text only delivers within 24h of the recipient's last message. The
+    // lead's details fill the template's {{1}}..{{n}} body variables. Template
+    // params may not be empty or contain line breaks, so each is cleaned.
+    const clean = (v) => String(v ?? '').replace(/\s+/g, ' ').trim() || '-';
+    payload = {
+      messaging_product: 'whatsapp',
+      to: to.replace('+', ''),
+      type: 'template',
+      template: {
+        name: metaTemplate,
+        language: { code: metaTemplateLang || 'en' },
+        ...(params && params.length
+          ? {
+              components: [
+                { type: 'body', parameters: params.map((p) => ({ type: 'text', text: clean(p) })) },
+              ],
+            }
+          : {}),
+      },
+    };
+  } else {
+    payload = {
+      messaging_product: 'whatsapp',
+      to: to.replace('+', ''),
+      type: 'text',
+      text: { preview_url: false, body: text },
+    };
   }
 
   const res = await fetch(`https://graph.facebook.com/v21.0/${metaPhoneId}/messages`, {
@@ -95,12 +127,7 @@ async function sendViaMeta(to, text) {
       Authorization: `Bearer ${metaToken}`,
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({
-      messaging_product: 'whatsapp',
-      to: to.replace('+', ''),
-      type: 'text',
-      text: { preview_url: false, body: text },
-    }),
+    body: JSON.stringify(payload),
   });
 
   const body = await res.json().catch(() => ({}));
@@ -195,6 +222,11 @@ export async function notifySubmission(doc) {
 
   const text = buildMessage(doc);
 
+  // Variables for the approved WhatsApp template, in order: name, phone,
+  // service, budget. Ignored by the text-based providers.
+  const ex = doc.extra ?? {};
+  const params = [doc.name, doc.phone, ex.service, ex.budget || 'Not specified'];
+
   // Send to every recipient, one retry each: a flaky gateway is worth a
   // second try, and a duplicate alert beats a missed lead.
   const results = [];
@@ -211,7 +243,7 @@ export async function notifySubmission(doc) {
     let done = false;
     for (let attempt = 1; attempt <= 2 && !done; attempt += 1) {
       try {
-        const result = await send(phone, text, key);
+        const result = await send(phone, text, key, params);
         console.log(`[whatsapp] alert sent via ${result.provider} to ${phone} for ${doc.formType}`);
         results.push({ phone, status: 'sent' });
         done = true;
