@@ -1,0 +1,1 @@
+import{j as o}from"./index-bDij7yaV.js";import{S as i}from"./SubmissionTable-Cu3rajv5.js";import"./inbox-Bq1S4_SO.js";import"./chevron-left-BBaNa47A.js";function s(){return o.jsx(i,{formType:"application"})}export{s as default};

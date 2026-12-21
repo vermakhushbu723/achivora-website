@@ -11,10 +11,10 @@ export default function BuildTogether() {
       </div>
 
       <div className="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h2 className="text-2xl md:text-3xl font-extrabold text-white leading-tight">
+        <h2 className="text-[1.6rem] sm:text-[2rem] md:text-[2.75rem] font-extrabold text-white leading-tight">
           Have a project in mind?
         </h2>
-        <p className="mt-3 text-lg text-white/75 leading-relaxed">
+        <p className="mt-3 text-base text-white/75 leading-relaxed">
           Tell us what you need — website, app, software or marketing — and get a
           written estimate within two working days.
         </p>

@@ -1,4 +1,4 @@
-import { Award, Heart, Target } from 'lucide-react';
+import { Award, Heart, Target } from '@/components/ColorIcon';
 import { STATS, VALUE_PROP } from '@/constants/site';
 import { photo } from '@/constants/media';
 import { Reveal, Section, SectionHeading } from '@/components/home/Section';
@@ -33,9 +33,9 @@ const MILESTONES = [
 
 export default function AboutPage() {
   usePageMeta({
-    title: 'About Achivora — Web & App Development Company in Noida',
+    title: 'About Achivora | Software Development Team in India',
     description:
-      'Achivora is a web design, app and software development company in Noida Sector 62, founded in 2024. 35+ projects delivered for businesses across India.',
+      'Meet Achivora, a web, app and software team building for startups and growing businesses across India since 2024.',
     path: '/about',
   });
 
@@ -48,7 +48,7 @@ export default function AboutPage() {
       />
 
       <Section band="surface">
-        <div className="grid md:grid-cols-2 gap-8 items-center">
+        <div className="grid md:grid-cols-2 gap-6 items-center">
           <Reveal variant="left">
             <div className="rounded-2xl overflow-hidden shadow-card border border-border aspect-[4/3]">
               <img
@@ -61,7 +61,7 @@ export default function AboutPage() {
           </Reveal>
 
           <Reveal variant="right">
-            <h2 className="text-2xl md:text-3xl font-extrabold text-text-main leading-tight">
+            <h2 className="text-[1.6rem] sm:text-[2rem] md:text-[2.75rem] font-extrabold text-text-main leading-tight">
               Your technology partner since 2024
             </h2>
             {VALUE_PROP.paragraphs.map((p) => (
@@ -91,12 +91,12 @@ export default function AboutPage() {
         <div className="grid sm:grid-cols-3 gap-6">
           {VALUES.map((v, i) => (
             <Reveal key={v.title} delay={i * 80}>
-              <div className="surface-card h-full p-6">
+              <div className="surface-card h-full p-5">
                 <span className="w-12 h-12 bg-job-tag-bg rounded-xl flex items-center justify-center mb-4">
                   <v.icon className="h-6 w-6 text-primary" />
                 </span>
-                <h3 className="text-lg font-bold text-text-main mb-2">{v.title}</h3>
-                <p className="text-text-sub text-sm leading-relaxed">{v.description}</p>
+                <h3 className="text-[1.25rem] font-bold text-text-main mb-2">{v.title}</h3>
+                <p className="text-text-sub text-[15px] leading-relaxed">{v.description}</p>
               </div>
             </Reveal>
           ))}

@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { ArrowRight, Briefcase, Clock, MapPin, Rocket, Users } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { Briefcase, Clock, MapPin, Rocket, Users } from '@/components/ColorIcon';
 import { SITE } from '@/constants/site';
 import { Reveal, Section, SectionHeading } from '@/components/home/Section';
 import PageHero from '@/components/PageHero';
@@ -53,12 +54,12 @@ export default function CareerPage() {
         <div className="grid sm:grid-cols-3 gap-6">
           {PERKS.map((perk, i) => (
             <Reveal key={perk.title} delay={i * 70}>
-              <div className="surface-card h-full p-5 hover:-translate-y-1.5 transition-all duration-300">
-                <span className="w-14 h-14 rounded-2xl bg-job-tag-bg flex items-center justify-center mb-5">
-                  <perk.icon className="h-7 w-7 text-primary" />
+              <div className="surface-card h-full p-5 group">
+                <span className="icon-tile mb-4">
+                  <perk.icon className="h-5 w-5 text-primary" />
                 </span>
-                <h3 className="font-bold text-text-main text-lg mb-2">{perk.title}</h3>
-                <p className="text-text-sub text-sm leading-relaxed">{perk.description}</p>
+                <h3 className="font-bold text-text-main text-[1.25rem] mb-2">{perk.title}</h3>
+                <p className="text-text-sub text-[15px] leading-relaxed">{perk.description}</p>
               </div>
             </Reveal>
           ))}
@@ -76,10 +77,10 @@ export default function CareerPage() {
         <div className="space-y-4">
           {OPENINGS.map((job, i) => (
             <Reveal key={job.role} delay={Math.min(i, 8) * 50}>
-              <div className="surface-card p-6 flex flex-col md:flex-row md:items-center gap-4 hover:-translate-y-1 transition-all duration-300">
+              <div className="surface-card p-5 flex flex-col md:flex-row md:items-center gap-4 hover:-translate-y-1 transition-all duration-300">
                 <div className="flex-1">
                   <div className="flex flex-wrap items-center gap-3 mb-2">
-                    <h3 className="font-bold text-text-main text-lg">{job.role}</h3>
+                    <h3 className="font-bold text-text-main text-[1.25rem]">{job.role}</h3>
                     <span className="tag bg-job-tag-bg text-job-tag-txt">{job.team}</span>
                     {job.type === 'Internship' && (
                       <span className="tag bg-tint-blue text-remote-txt">Internship</span>

@@ -1,76 +1,54 @@
 import { useNavigate } from '@tanstack/react-router';
-import { HERO, SITE } from '@/constants/site';
-import HeroVisual from './HeroVisual';
+import { HERO } from '@/constants/site';
+import HeroSlider from './HeroSlider';
+import HeroShowcase from './HeroShowcase';
 
 export default function Hero() {
   const navigate = useNavigate();
 
   return (
-    <section className="relative min-h-[56vh] mt-3 flex items-center overflow-hidden py-12 lg:py-14">
-      {/* Background video, with the gradient underneath as the poster state
-          so the section never flashes empty while the file loads. */}
-      <div className="absolute inset-0 bg-hero-gradient" />
-
-      {SITE.heroVideo && (
-        <video
-          className="absolute inset-0 w-full h-full object-cover"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          aria-hidden="true"
-        >
-          <source src={SITE.heroVideo} type="video/mp4" />
-        </video>
-      )}
+    <section className="relative min-h-[56vh] lg:min-h-[66vh] flex items-center overflow-hidden py-10 lg:py-12 bg-[rgb(var(--c-band-dark))]">
+      {/* Sliding photography; the dark band underneath shows while the first
+          image loads, so the section never flashes empty. */}
+      <HeroSlider />
 
       {/* Readability scrim — darker on the left where the copy sits */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#1b1d21]/94 via-[#1b1d21]/80 to-[#1b1d21]/55" />
-
-      {/* Brand wash. The grid overlay that used to sit here read as a frame
-          drawn over the footage, so it is gone; the glow alone is enough. */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute -top-40 -left-32 w-[30rem] h-[30rem] rounded-full bg-primary/20 blur-3xl" />
-        <div className="absolute -bottom-40 right-0 w-96 h-96 rounded-full bg-sky/20 blur-3xl" />
-      </div>
+      <div className="absolute inset-0 bg-gradient-to-r from-[#0b1220]/80 via-[#0b1220]/40 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0b1220]/45 to-transparent" />
 
       <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-[1.15fr_1fr] gap-8 items-center">
+        <div className="grid lg:grid-cols-[1.3fr_1fr] gap-8 items-center">
           {/* Copy */}
           <div>
-            <h1 className="uppercase text-white/85 font-medium tracking-[0.16em] text-xs sm:text-sm animate-fade-in-up">
+            <p className="inline-flex items-center gap-2 uppercase text-white/90 font-bold tracking-[0.1em] sm:tracking-[0.16em] text-[10.5px] sm:text-xs animate-fade-in-up">
+              <span className="w-6 h-0.5 bg-primary rounded-full" />
               {HERO.eyebrow}
+            </p>
+
+            <h1 className="mt-3 text-[2.2rem] sm:text-[2.9rem] lg:text-[3.6rem] font-extrabold text-white leading-[1.08] [text-shadow:0_2px_18px_rgba(0,0,0,0.35)] animate-fade-in-up animation-delay-200">
+              Web, App &amp; Software
+              <span className="block text-primary-light">Development Company in India</span>
             </h1>
 
-            <h2 className="mt-3 text-2xl sm:text-3xl lg:text-4xl font-black text-white leading-[1.08] animate-fade-in-up animation-delay-200">
-              Where Innovation
-              <span className="block text-primary">Meets Imagination</span>
-            </h2>
-
-            <p className="hidden md:block mt-4 text-base text-white/70 leading-relaxed max-w-lg animate-fade-in-up animation-delay-400">
+            <p className="hidden md:block mt-5 text-[1.1875rem] leading-[1.6] text-white/90 [text-shadow:0_1px_10px_rgba(0,0,0,0.4)] max-w-xl animate-fade-in-up animation-delay-400">
               {HERO.body}
             </p>
 
             <div className="mt-6 flex flex-wrap gap-2.5 animate-fade-in-up animation-delay-600">
-              <button
-                onClick={() => navigate({ to: HERO.primaryCta.path })}
-                className="btn-primary text-sm px-6 py-2.5"
-              >
+              <button onClick={() => navigate({ to: HERO.primaryCta.path })} className="btn-primary">
                 {HERO.primaryCta.label}
               </button>
               <button
                 onClick={() => navigate({ to: HERO.secondaryCta.path })}
-                // White label over footage; the border carries the brand.
-                className="inline-flex items-center justify-center gap-2 px-6 py-2.5 border-2 border-primary text-white font-bold rounded-full hover:bg-primary transition-all duration-200 text-sm"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 border border-white/50 text-white text-sm font-semibold rounded-full backdrop-blur-sm bg-white/5 hover:bg-white hover:text-text-main transition-all duration-200"
               >
                 {HERO.secondaryCta.label}
               </button>
             </div>
           </div>
 
-          {/* Capability orbit */}
-          <HeroVisual />
+          {/* Live project dashboard */}
+          <HeroShowcase />
         </div>
       </div>
     </section>

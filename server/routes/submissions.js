@@ -18,19 +18,36 @@ const submitLimiter = rateLimit({
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-/** Shared validation for the three public forms. */
-function validate(body) {
+/**
+ * Shared validation for the public forms.
+ *
+ * Email is optional everywhere — the enquiry form collects a 10-digit mobile
+ * instead — and is only format-checked when present. `requirePhone10` is set
+ * for the enquiry form, where the phone number is the one required contact.
+ */
+function validate(body, { requirePhone10 = false } = {}) {
   const errors = {};
   const name = String(body.name ?? '').trim();
   const email = String(body.email ?? '').trim();
   const phone = String(body.phone ?? '').trim();
+  const digits = phone.replace(/\D/g, '');
 
   if (name.length < 2) errors.name = 'Please enter your name.';
-  if (!EMAIL.test(email)) errors.email = 'Please enter a valid email address.';
-  if (phone && phone.replace(/\D/g, '').length < 7) errors.phone = 'Please check the phone number.';
+  if (email && !EMAIL.test(email)) errors.email = 'Please enter a valid email address.';
+
+  if (requirePhone10) {
+    if (digits.length !== 10) errors.phone = 'Please enter a valid 10-digit mobile number.';
+  } else if (phone && digits.length < 7) {
+    errors.phone = 'Please check the phone number.';
+  }
 
   return { errors, clean: { name, email, phone } };
 }
+
+/** Per-form validation options. */
+const FORM_OPTS = {
+  enquiry: { requirePhone10: true },
+};
 
 /* ── Public: one endpoint per form ────────────────────────────────────── */
 
@@ -42,6 +59,7 @@ const PUBLIC_FORMS = {
   enquiry: (body) => ({
     message: String(body.brief ?? body.message ?? '').trim(),
     extra: {
+      service: String(body.service ?? '').trim(),
       budget: String(body.budget ?? '').trim(),
       nda: Boolean(body.nda),
     },
@@ -59,7 +77,14 @@ const PUBLIC_FORMS = {
 for (const [formType, shape] of Object.entries(PUBLIC_FORMS)) {
   submissionsRouter.post(`/${formType}`, submitLimiter, async (req, res, next) => {
     try {
-      const { errors, clean } = validate(req.body);
+      // Honeypot: a hidden field real visitors never see. Bots fill every
+      // input, so a non-empty value means a bot — answer 200 so it has no
+      // signal to adapt, but store nothing and send no alert.
+      if (String(req.body.company ?? '').trim()) {
+        return res.status(201).json({ ok: true, id: null });
+      }
+
+      const { errors, clean } = validate(req.body, FORM_OPTS[formType]);
       if (Object.keys(errors).length) {
         return res.status(422).json({ ok: false, errors });
       }

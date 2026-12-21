@@ -53,7 +53,7 @@ export default function PortfolioCarousel() {
       <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
         <div className="max-w-2xl">
           <span className="eyebrow">Our Diverse Portfolio</span>
-          <h2 className="mt-3 text-2xl md:text-3xl font-extrabold text-text-main leading-tight">
+          <h2 className="mt-3 text-[1.6rem] sm:text-[2rem] md:text-[2.75rem] font-extrabold text-text-main leading-tight">
             Our Excellence is Driven By Client Satisfaction
           </h2>
         </div>
@@ -77,7 +77,7 @@ export default function PortfolioCarousel() {
         </div>
       </div>
 
-      <div className="overflow-hidden" ref={emblaRef}>
+      <div className="overflow-hidden py-2 -my-2" ref={emblaRef}>
         <div className="flex gap-6">
           {PORTFOLIO.map((project) => (
             <article
@@ -101,11 +101,11 @@ export default function PortfolioCarousel() {
                   </div>
                 </div>
 
-                <div className="p-6 flex-1">
-                  <h3 className="font-bold text-text-main text-lg mb-2">
+                <div className="p-5 flex-1">
+                  <h3 className="font-bold text-text-main text-[1.25rem] mb-2">
                     {project.name}
                   </h3>
-                  <p className="text-text-sub text-sm leading-relaxed">
+                  <p className="text-text-sub text-[15px] leading-relaxed">
                     {project.description}
                   </p>
                 </div>
@@ -116,7 +116,7 @@ export default function PortfolioCarousel() {
       </div>
 
       {/* Progress dots */}
-      <div className="flex justify-center gap-2 mt-8">
+      <div className="flex justify-center gap-2 mt-6">
         {snaps.map((_, i) => (
           <button
             key={i}

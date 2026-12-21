@@ -22,7 +22,7 @@ export function Section({
   children: ReactNode;
 }) {
   return (
-    <section id={id} className={`py-12 ${BAND[band]} ${className}`}>
+    <section id={id} className={`py-9 lg:py-11 ${BAND[band]} ${className}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">{children}</div>
     </section>
   );
@@ -50,7 +50,7 @@ export function SectionHeading({
   return (
     <div
       ref={ref}
-      className={`reveal ${shown ? 'is-shown' : ''} mb-8 ${
+      className={`reveal ${shown ? 'is-shown' : ''} mb-7 ${
         align === 'center' ? 'text-center' : 'text-left'
       }`}
     >
@@ -58,7 +58,7 @@ export function SectionHeading({
         <span
           className={
             onDark
-              ? 'inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest bg-white/15 text-white border border-white/20'
+              ? 'inline-flex items-center gap-2 px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-[0.14em] bg-white/15 text-white border border-white/20'
               : 'eyebrow'
           }
         >
@@ -66,7 +66,7 @@ export function SectionHeading({
         </span>
       )}
       <h2
-        className={`mt-3 text-2xl md:text-3xl font-extrabold leading-tight ${
+        className={`mt-2.5 text-[1.6rem] sm:text-[2rem] md:text-[2.75rem] font-extrabold leading-[1.12] ${
           onDark ? 'text-white' : 'text-text-main'
         }`}
       >
@@ -74,9 +74,9 @@ export function SectionHeading({
       </h2>
       {subtitle && (
         <p
-          className={`mt-3 text-lg leading-relaxed ${
+          className={`mt-3 text-base md:text-[1.1875rem] leading-[1.6] ${
             align === 'center' ? 'max-w-3xl mx-auto' : 'max-w-3xl'
-          } ${onDark ? 'text-white/75' : 'text-text-sub'}`}
+          } ${onDark ? 'text-white/80' : 'text-text-body'}`}
         >
           {subtitle}
         </p>

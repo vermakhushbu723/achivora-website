@@ -30,16 +30,16 @@
         --c-surface-2: 250 252 251;
         --c-bg-soft: 243 243 243;
         --c-input-bg: 247 247 247;
-        --c-tint-blue: 238 250 255;
+        --c-tint-blue: 244 248 252;
         --c-tint-blue-2: 241 251 255;
         --c-tint-green: 233 249 240;
         --c-tint-green-2: 216 243 229;
 
         /* Ink */
-        --c-text-main: 27 29 33;
-        --c-text-body: 78 78 78;
-        --c-text-sub: 109 109 109;
-        --c-text-hint: 153 153 153;
+        --c-text-main: 22 15 20;
+        --c-text-body: 70 64 72;
+        --c-text-sub: 95 88 96;
+        --c-text-hint: 120 128 140;
 
         /* Tags / status */
         --c-job-tag-bg: 233 249 240;
@@ -58,10 +58,10 @@
         --c-hero-a: 27 29 33;
         --c-hero-b: 12 119 189;
         --c-hero-c: 41 171 226;
-        --c-band-dark: 25 25 25;
+        --c-band-dark: 12 22 48;
 
-        --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.07);
-        --shadow-card-hover: 0 8px 32px rgba(47, 158, 111, 0.18);
+        --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04), 0 4px 14px rgba(16, 24, 40, 0.05);
+        --shadow-card-hover: 0 14px 34px -10px rgba(16, 24, 40, 0.16), 0 6px 18px -6px rgba(47, 158, 111, 0.22);
 
         /* shadcn token bridge (oklch) */
         --background: 1 0 0;
@@ -213,7 +213,8 @@
     }
 
     body {
-        @apply bg-bg text-text-body font-sans antialiased;
+        @apply bg-bg text-text-body font-sans font-medium antialiased;
+        overflow-x: clip;
         /* Theme swaps should read as a dip, not a flash. */
         transition:
             background-color 0.3s ease,
@@ -223,6 +224,27 @@
     html {
         scroll-behavior: smooth;
         color-scheme: light;
+        /* Every rem-based size (text, padding, gaps) scales from here, so
+           this one value keeps the whole site compact. */
+        font-size: 15.5px;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        /* Slide-in reveals start off to the side; never let that widen the
+           page. `clip` (unlike `hidden`) keeps the sticky header working. */
+        overflow-x: clip;
+    }
+
+    @media (min-width: 1024px) {
+        html {
+            font-size: 16px;
+        }
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        @apply font-display text-text-main font-extrabold;
     }
 
     html.dark {
@@ -232,45 +254,57 @@
 
 @layer components {
     .btn-primary {
-        @apply inline-flex items-center justify-center gap-2 px-6 py-3
-               bg-primary-gradient text-white font-bold rounded-full
+        @apply inline-flex items-center justify-center gap-2 px-6 py-2.5 text-sm
+               bg-primary-gradient text-white font-semibold rounded-full
                shadow-cta transition-all duration-200
                hover:-translate-y-0.5 hover:brightness-105 active:translate-y-0;
     }
 
     .btn-sky {
-        @apply inline-flex items-center justify-center gap-2 px-6 py-3
-               bg-sky-gradient text-white font-bold rounded-full
+        @apply inline-flex items-center justify-center gap-2 px-6 py-2.5 text-sm
+               bg-sky-gradient text-white font-semibold rounded-full
                shadow-sky transition-all duration-200
                hover:-translate-y-0.5 hover:brightness-105 active:translate-y-0;
     }
 
     .btn-secondary {
-        @apply inline-flex items-center justify-center gap-2 px-6 py-3
-               border-2 border-primary text-primary font-bold rounded-full
+        @apply inline-flex items-center justify-center gap-2 px-6 py-2.5 text-sm
+               border-[1.5px] border-primary text-primary font-semibold rounded-full
                hover:bg-primary hover:text-white
                transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0;
     }
 
     .btn-white {
-        @apply inline-flex items-center justify-center gap-2 px-6 py-3
-               bg-surface text-primary font-bold rounded-full
+        @apply inline-flex items-center justify-center gap-2 px-6 py-2.5 text-sm
+               bg-surface text-primary font-semibold rounded-full
                hover:bg-tint-green
                transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0;
     }
 
     .section-title {
-        @apply text-2xl md:text-[2rem] font-extrabold text-text-main leading-[1.2];
+        @apply text-[1.6rem] sm:text-[2rem] md:text-[2.75rem] font-extrabold text-text-main leading-[1.12];
     }
 
     .section-subtitle {
         @apply text-base text-text-body max-w-2xl mx-auto;
     }
 
+    /* Software-product card: hairline border, soft lift on hover and a
+       brand accent that draws across the top edge. */
     .surface-card {
-        @apply bg-surface rounded-2xl border border-border shadow-card
-               hover:shadow-card-hover hover:border-primary/30
+        @apply relative bg-surface rounded-2xl border border-border shadow-card
+               hover:shadow-card-hover hover:border-primary/40 hover:-translate-y-1
                transition-all duration-300;
+    }
+
+    .surface-card::before {
+        content: '';
+        @apply absolute top-0 left-6 right-6 h-[3px] rounded-b-full bg-primary-gradient
+               origin-left scale-x-0 transition-transform duration-500 pointer-events-none;
+    }
+
+    .surface-card:hover::before {
+        @apply scale-x-100;
     }
 
     .tag {
@@ -498,8 +532,8 @@
 /* ── Section eyebrow used across the marketing sections ────────────────── */
 @layer components {
     .eyebrow {
-        @apply inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs
-               font-bold uppercase tracking-widest bg-job-tag-bg text-job-tag-txt;
+        @apply inline-flex items-center gap-2 px-2.5 py-1 rounded-md text-[11px]
+               font-bold uppercase tracking-[0.14em] bg-job-tag-bg text-job-tag-txt;
     }
 }
 
@@ -737,5 +771,51 @@
     .media-card:hover .media-card__img {
         animation: none;
         transform: none;
+    }
+}
+
+/* ── Card icon tile ────────────────────────────────────────────────────────
+   Tinted square that fills with the brand gradient when its card is
+   hovered; the glyph inside flips to white with it.                     */
+@layer components {
+    .icon-tile {
+        @apply w-16 h-16 rounded-2xl flex items-center justify-center shrink-0
+               bg-gradient-to-br from-tint-green to-tint-blue ring-1 ring-inset ring-primary/10
+               transition-all duration-300;
+    }
+
+    .icon-tile svg {
+        @apply w-10 h-10 transition-transform duration-300;
+    }
+
+    .group:hover .icon-tile {
+        @apply bg-tint-green ring-primary/40 shadow-card;
+    }
+
+    .group:hover .icon-tile svg {
+        @apply scale-110 -rotate-6;
+    }
+}
+
+/* ── Hero showcase badges ──────────────────────────────────────────────────
+   Each badge bobs on a slightly different phase (set inline), so the group
+   never moves in lockstep.                                                */
+@keyframes heroDrift {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0);
+    }
+    50% {
+        transform: translate3d(0, -10px, 0);
+    }
+}
+
+.hero-drift {
+    animation: heroDrift 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-drift {
+        animation: none;
     }
 }

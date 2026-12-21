@@ -21,8 +21,8 @@ export default function Industries() {
                 to={entryPath(industry)}
                 className="surface-card h-full flex items-center gap-3 p-4 hover:-translate-y-1 transition-all duration-300 group"
               >
-                <span className="w-10 h-10 rounded-xl bg-job-tag-bg flex items-center justify-center shrink-0 transition-colors group-hover:bg-primary">
-                  <Icon className="h-5 w-5 text-primary transition-colors group-hover:text-white" />
+                <span className="w-12 h-12 rounded-xl bg-gradient-to-br from-tint-green to-tint-blue ring-1 ring-inset ring-primary/10 flex items-center justify-center shrink-0 transition-all group-hover:ring-primary/40">
+                  <Icon className="h-8 w-8 transition-transform duration-300 group-hover:scale-110" />
                 </span>
                 <span className="text-text-main font-semibold text-sm leading-snug">{industry.label}</span>
               </Link>

@@ -17,7 +17,7 @@ function RoleScreens({ role, flip }: { role: AppRoleSpec; flip: boolean }) {
 
   return (
     <div
-      className={`grid lg:grid-cols-2 gap-8 items-center ${
+      className={`grid lg:grid-cols-2 gap-6 items-center ${
         flip ? 'lg:[&>*:first-child]:order-2' : ''
       }`}
     >
@@ -27,7 +27,7 @@ function RoleScreens({ role, flip }: { role: AppRoleSpec; flip: boolean }) {
           <RoleIcon className="h-3.5 w-3.5" />
           {role.title}
         </span>
-        <h3 className="mt-3 text-2xl md:text-3xl font-extrabold text-text-main leading-tight">
+        <h3 className="mt-3 text-[1.6rem] sm:text-[2rem] md:text-[2.75rem] font-extrabold text-text-main leading-tight">
           {role.title}
         </h3>
         <p className="mt-3 text-text-body leading-relaxed">{role.description}</p>

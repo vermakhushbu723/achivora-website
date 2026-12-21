@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en" class="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/png" href="/logo-mark.png" />
-    <meta name="theme-color" content="#2f9e6f" />
+    <meta name="theme-color" content="#ffffff" />
 
     <!--
       Theme is applied before the first paint. React mounts a frame or two
@@ -16,12 +16,12 @@
       (function () {
         try {
           var stored = localStorage.getItem('theme');
-          var theme = stored === 'light' || stored === 'dark' ? stored : 'dark';
+          var theme = stored === 'light' || stored === 'dark' ? stored : 'light';
           document.documentElement.classList.toggle('dark', theme === 'dark');
           document.documentElement.classList.toggle('light', theme === 'light');
           document.documentElement.style.colorScheme = theme;
         } catch (e) {
-          /* private mode: the dark default already on <html> stands */
+          /* private mode: the light default already on <html> stands */
         }
       })();
     </script>
@@ -41,7 +41,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
     <title>Achivora | Web & Software Development Company in Noida, India</title>
@@ -115,8 +115,8 @@
         ],
         "areaServed": { "@type": "Country", "name": "India" },
         "sameAs": [
-          "https://www.facebook.com/profile.php?id=61589471525251",
-          "https://www.instagram.com/achivora9026",
+          "https://www.facebook.com/profile.php?id=61595656210489",
+          "https://www.instagram.com/achivora9026/",
           "https://www.linkedin.com/company/achivora",
           "https://www.youtube.com/@achivora",
           "https://twitter.com/achivora"
@@ -133,8 +133,8 @@
         "publisher": { "@id": "https://achivora.com/#organization" }
       }
     </script>
-    <script type="module" crossorigin src="/assets/index-Ca-ce7_H.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-fh27KIlR.css">
+    <script type="module" crossorigin src="/assets/index-bDij7yaV.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CNa2CgVI.css">
   </head>
   <body>
     <div id="root"></div>

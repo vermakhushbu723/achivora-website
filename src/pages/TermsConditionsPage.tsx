@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { FileText } from 'lucide-react';
+import { FileText } from '@/components/ColorIcon';
 import { Card, CardContent } from '@/components/ui/card';
 import { SITE } from '@/constants/site';
 import HeroBackdrop from '@/components/media/HeroBackdrop';
@@ -161,10 +161,10 @@ export default function TermsConditionsPage() {
               <FileText className="h-10 w-10 text-white" />
             </div>
             <p className="text-white/60 text-sm font-semibold tracking-widest uppercase mb-3">Legal</p>
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white leading-[1.1] mb-5">
+            <h1 className="text-2xl sm:text-3xl lg:text-[2.4rem] font-bold text-white leading-[1.1] mb-5">
               Terms & <span className="text-primary-light">Conditions</span>
             </h1>
-            <p className="text-lg text-white/75 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-base text-white/75 max-w-2xl mx-auto leading-relaxed">
               Last Updated: January 16, 2026
             </p>
           </div>
@@ -177,10 +177,10 @@ export default function TermsConditionsPage() {
           <div className="max-w-4xl mx-auto">
             <Card className="border border-border bg-surface shadow-card mb-8">
               <CardContent className="p-6 md:p-12">
-                <p className="text-lg text-text-sub leading-relaxed mb-6">
+                <p className="text-base text-text-sub leading-relaxed mb-6">
                   Welcome to Achivora. These Terms and Conditions ("Terms") govern your use of our services and constitute a legally binding agreement between you and Achivora. Please read these terms carefully before using our services.
                 </p>
-                <p className="text-lg text-text-sub leading-relaxed">
+                <p className="text-base text-text-sub leading-relaxed">
                   By accessing or using our services, you acknowledge that you have read, understood, and agree to be bound by these Terms. If you do not agree to these Terms, you must not use our services.
                 </p>
               </CardContent>

@@ -3,7 +3,7 @@ import { Moon, Sun } from 'lucide-react';
 import { useTheme } from 'next-themes';
 
 /**
- * Light/dark switch. The site is dark by default; a visitor's choice is
+ * Light/dark switch. The site is light by default; a visitor's choice is
  * remembered under the `theme` key that the boot script in index.html reads
  * before the first paint.
  */

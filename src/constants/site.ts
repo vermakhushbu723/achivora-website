@@ -46,12 +46,6 @@ export const SITE = {
   whatsapp: `https://wa.me/${PHONE_ALT_E164.replace('+', '')}`,
 
   businessHours: 'Monday - Friday: 9:00 AM - 6:00 PM',
-  /**
-   * Hero background video. Drop an MP4 at `public/hero-bg.mp4` and it plays
-   * behind the headline; if the file is absent the brand gradient shows
-   * through instead, so the hero never renders empty.
-   */
-  heroVideo: '/hero-bg.mp4',
   offices: [
     {
       country: 'Head Office',
@@ -60,8 +54,8 @@ export const SITE = {
     },
   ],
   social: {
-    facebook: 'https://www.facebook.com/profile.php?id=61589471525251',
-    instagram: 'https://www.instagram.com/achivora9026',
+    facebook: 'https://www.facebook.com/profile.php?id=61595656210489',
+    instagram: 'https://www.instagram.com/achivora9026/',
     linkedin: 'https://www.linkedin.com/company/achivora',
     youtube: 'https://www.youtube.com/@achivora',
     twitter: 'https://twitter.com/achivora',
@@ -71,7 +65,9 @@ export const SITE = {
 /* ── Hero ────────────────────────────────────────────────────────────────── */
 
 export const HERO = {
-  eyebrow: 'Web & Software Development Company in Noida, India',
+  eyebrow: 'Where Innovation Meets Imagination',
+  /** Page H1 — the search phrase the home page targets, India-wide. */
+  h1: 'Web, App & Software Development Company in India',
   body:
     'Custom websites, mobile apps, AI solutions and business software — designed, built and supported by one in-house team.',
   primaryCta: { label: 'Our Services', path: '/services' },
@@ -84,7 +80,7 @@ export const VALUE_PROP = {
   eyebrow: 'About Achivora',
   title: 'Website, App & Software Development Company in India',
   paragraphs: [
-    'Achivora is a web design and software development company in Noida Sector 62. Since 2024 we have helped startups and growing businesses across India launch websites, mobile apps, AI tools and business software that customers actually enjoy using.',
+    'Achivora is a web design and software development company serving businesses across India. Since 2024 we have helped startups and growing businesses launch websites, mobile apps, AI tools and business software that customers actually enjoy using.',
     'We start with your business goal, design around it, and only then pick the technology — so what we build is fast, secure, SEO-ready and yours to own.',
   ],
   highlights: [
@@ -329,12 +325,22 @@ export const FAQS = [
   },
 ];
 
-/* ── Contact form ────────────────────────────────────────────────────────── */
+/* ── Enquiry form (same on Home and Contact) ─────────────────────────────── */
 
+/** Service the visitor is after. Required field. */
+export const SERVICE_OPTIONS = [
+  'Website',
+  'E-commerce',
+  'App',
+  'CRM/ERP',
+  'AI chatbot',
+  'SEO/Marketing',
+] as const;
+
+/** Budget band, in rupees. Optional field. */
 export const BUDGET_OPTIONS = [
-  'Below $10K',
-  '$10K - $25K',
-  '$25K - $50K',
-  '$50K - $100K',
-  'Above $100K',
-];
+  'Under ₹25,000',
+  '₹25,000 – 1 lakh',
+  '₹1 – 3 lakh',
+  'Above ₹3 lakh',
+] as const;

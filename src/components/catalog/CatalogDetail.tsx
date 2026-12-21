@@ -14,15 +14,38 @@ import PageHero from '@/components/PageHero';
 import ReachOut from '@/components/home/ReachOut';
 import { AppScreensSection } from '@/components/showcase/AppShowcase';
 import { resolveDomain } from '@/data/appDomains';
+import { ProjectScreensSection } from '@/components/showcase/ProjectShowcase';
+import { projectsFor } from '@/data/projects';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { useJsonLd, serviceLd } from '@/lib/jsonLd';
 
 /** One template for every service, solution and industry page. */
 export default function CatalogDetail({ entry }: { entry: CatalogEntry }) {
   const sectionLabel = SECTION_LABEL[entry.section];
   const domain = resolveDomain(entry.slug);
   const related = entriesIn(entry.section).filter((e) => e.slug !== entry.slug);
+  const path = entryPath(entry);
 
-  usePageMeta({ title: entry.title, description: entry.description, path: entryPath(entry) });
+  usePageMeta({
+    title: entry.metaTitle ?? entry.title,
+    description: entry.metaDescription ?? entry.description,
+    path,
+  });
+
+  // Service schema for service and solution pages (industries are not a
+  // single service, so they are left to the page's BreadcrumbList only).
+  const isService = entry.section === 'services' || entry.section === 'solutions';
+  useJsonLd(
+    'ld-service',
+    isService
+      ? serviceLd({
+          name: entry.title,
+          serviceType: entry.label,
+          description: entry.metaDescription ?? entry.description,
+          path,
+        })
+      : null,
+  );
 
   return (
     <div className="animate-fade-in">
@@ -40,9 +63,9 @@ export default function CatalogDetail({ entry }: { entry: CatalogEntry }) {
 
       {/* Overview and what is included */}
       <Section band="surface">
-        <div className="grid lg:grid-cols-2 gap-8 items-center mb-10">
+        <div className="grid lg:grid-cols-2 gap-6 items-center mb-10">
           <Reveal variant="left">
-            <h2 className="text-2xl md:text-3xl font-extrabold text-text-main leading-tight">
+            <h2 className="text-[1.6rem] sm:text-[2rem] md:text-[2.75rem] font-extrabold text-text-main leading-tight">
               {entry.label} by Achivora
             </h2>
             <p className="mt-4 text-text-body leading-relaxed">{entry.intro}</p>
@@ -56,7 +79,7 @@ export default function CatalogDetail({ entry }: { entry: CatalogEntry }) {
           </Reveal>
 
           <Reveal variant="right">
-            <div className="rounded-3xl overflow-hidden shadow-card-hover aspect-[4/3]">
+            <div className="rounded-2xl overflow-hidden shadow-card-hover aspect-[4/3]">
               <img
                 src={photo(entry.photo, 900)}
                 alt={entry.title}
@@ -70,12 +93,12 @@ export default function CatalogDetail({ entry }: { entry: CatalogEntry }) {
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {entry.offerings.map((item, i) => (
             <Reveal key={item.title} delay={i * 60}>
-              <div className="surface-card h-full p-5">
-                <span className="w-10 h-10 rounded-xl bg-job-tag-bg flex items-center justify-center mb-4">
+              <div className="surface-card h-full p-5 group">
+                <span className="icon-tile mb-4">
                   <Check className="h-5 w-5 text-primary" />
                 </span>
                 <h3 className="font-bold text-text-main text-base mb-2">{item.title}</h3>
-                <p className="text-text-sub text-sm leading-relaxed">{item.description}</p>
+                <p className="text-text-sub text-[15px] leading-relaxed">{item.description}</p>
               </div>
             </Reveal>
           ))}
@@ -94,12 +117,15 @@ export default function CatalogDetail({ entry }: { entry: CatalogEntry }) {
         </div>
       </Section>
 
+      {/* Screens from real projects shipped in this space */}
+      <ProjectScreensSection projects={projectsFor(entry.slug)} />
+
       {/* Product screens, for app and platform builds that have a set */}
       {domain.key !== 'default' && <AppScreensSection domain={domain} />}
 
       {/* FAQ + related pages */}
       <Section band="canvas">
-        <div className="grid lg:grid-cols-[1.4fr_1fr] gap-10 items-start">
+        <div className="grid lg:grid-cols-[1.4fr_1fr] gap-6 items-start">
           <div>
             <SectionHeading align="left" eyebrow="FAQ" title={`${entry.label} — common questions`} />
             <Accordion type="single" collapsible className="space-y-3">
@@ -112,7 +138,7 @@ export default function CatalogDetail({ entry }: { entry: CatalogEntry }) {
                   <AccordionTrigger className="text-left font-semibold text-text-main hover:text-primary hover:no-underline py-5">
                     {faq.q}
                   </AccordionTrigger>
-                  <AccordionContent className="text-text-sub text-sm leading-relaxed pb-5">
+                  <AccordionContent className="text-text-sub text-[15px] leading-relaxed pb-5">
                     {faq.a}
                   </AccordionContent>
                 </AccordionItem>

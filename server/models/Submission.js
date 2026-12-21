@@ -19,7 +19,10 @@ const submissionSchema = new mongoose.Schema(
     },
 
     name: { type: String, required: true, trim: true, maxlength: 120 },
-    email: { type: String, required: true, trim: true, lowercase: true, maxlength: 160 },
+    // Email is optional: the enquiry form collects a phone number instead, so
+    // not every lead carries an address. Contact and application forms still
+    // send one when they have it.
+    email: { type: String, required: false, trim: true, lowercase: true, maxlength: 160, default: '' },
     phone: { type: String, trim: true, maxlength: 40 },
     message: { type: String, trim: true, maxlength: 5000 },
 

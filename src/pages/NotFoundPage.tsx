@@ -39,10 +39,10 @@ export default function NotFoundPage() {
           <p className="text-[7rem] sm:text-[10rem] font-black text-white/15 leading-none select-none">
             404
           </p>
-          <h1 className="-mt-8 text-3xl sm:text-4xl font-black text-white leading-tight">
+          <h1 className="-mt-8 text-3xl sm:text-4xl font-bold text-white leading-tight">
             We could not find that page
           </h1>
-          <p className="mt-4 text-lg text-white/75 leading-relaxed">
+          <p className="mt-4 text-base text-white/75 leading-relaxed">
             The link may be outdated, or the page may have moved. Try one of these
             instead.
           </p>

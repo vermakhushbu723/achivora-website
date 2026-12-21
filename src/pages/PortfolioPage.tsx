@@ -39,8 +39,8 @@ export default function PortfolioPage() {
                 </div>
 
                 <div className="p-6 flex-1">
-                  <h2 className="font-bold text-text-main text-lg mb-2">{project.name}</h2>
-                  <p className="text-text-sub text-sm leading-relaxed">
+                  <h2 className="font-bold text-text-main text-[1.25rem] mb-2">{project.name}</h2>
+                  <p className="text-text-sub text-[15px] leading-relaxed">
                     {project.description}
                   </p>
                 </div>

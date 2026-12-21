@@ -10,9 +10,9 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 
 export default function HomePage() {
   usePageMeta({
-    title: 'Achivora | Web & Software Development Company in Noida, India',
+    title: 'Web, App & Software Development Company in India',
     description:
-      'Achivora builds custom websites, mobile apps, AI solutions and business software for Indian businesses. Based in Noida Sector 62, serving 20+ cities.',
+      'Achivora builds websites, mobile apps, AI tools and business software for businesses across India. Get a written estimate in two working days.',
     path: '/',
   });
 

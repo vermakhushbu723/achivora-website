@@ -5,6 +5,8 @@ import { photo, type PhotoKey } from '@/constants/media';
 import { icon } from '@/components/home/icons';
 import { Reveal, Section } from '@/components/home/Section';
 import BuildTogether from '@/components/home/BuildTogether';
+import { ProjectScreensSection } from '@/components/showcase/ProjectShowcase';
+import { PROJECTS } from '@/data/projects';
 import PageHero from '@/components/PageHero';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
@@ -12,7 +14,7 @@ const COPY: Record<CatalogSection, { title: string; description: string; image: 
   services: {
     title: 'Web, App & Digital Marketing Services',
     description:
-      'Website development, mobile apps, UI/UX design, SEO, digital marketing and cloud services from one team in Noida, India.',
+      'Website development, mobile apps, UI/UX design, SEO, digital marketing and cloud services for businesses across India.',
     image: 'teamDesk',
   },
   solutions: {
@@ -62,11 +64,11 @@ export default function CatalogIndex({ section }: { section: CatalogSection }) {
                   </span>
 
                   <span className="relative px-6 pb-6 -mt-7 flex flex-col flex-1">
-                    <span className="w-12 h-12 rounded-2xl bg-job-tag-bg border border-border flex items-center justify-center mb-3">
+                    <span className="icon-tile mb-3">
                       <Icon className="h-6 w-6 text-primary" />
                     </span>
-                    <h2 className="font-bold text-text-main text-lg mb-2 leading-snug">{entry.label}</h2>
-                    <p className="text-text-sub text-sm leading-relaxed flex-1">{entry.description}</p>
+                    <h2 className="font-bold text-text-main text-[1.25rem] mb-2 leading-snug">{entry.label}</h2>
+                    <p className="text-text-sub text-[15px] leading-relaxed flex-1">{entry.description}</p>
                     <span className="inline-flex items-center gap-1.5 text-primary text-sm font-bold mt-4">
                       Learn more
                       <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
@@ -78,6 +80,13 @@ export default function CatalogIndex({ section }: { section: CatalogSection }) {
           })}
         </div>
       </Section>
+
+      {section === 'industries' && (
+        <ProjectScreensSection
+          projects={PROJECTS}
+          title="Real apps we built across industries"
+        />
+      )}
 
       <BuildTogether />
     </div>

@@ -1,6 +1,13 @@
-import { ArrowRight, Check, Phone } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
+import { Phone, MapPin, Clock } from '@/components/ColorIcon';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from '@/components/ui/accordion';
 import { Link, useParams } from '@tanstack/react-router';
-import { CITIES } from '@/data/cities';
+import { CITIES, citySlug } from '@/data/cities';
 import { findEntry, entryPath } from '@/data/catalog';
 import { SITE } from '@/constants/site';
 import { icon } from '@/components/home/icons';
@@ -20,15 +27,36 @@ const CITY_SERVICES = [
   findEntry('services', 'digital-marketing'),
 ].filter((e) => e !== undefined);
 
+/** Noida is our home city, so its page carries real office content. */
+const NOIDA_SLUG = citySlug('Noida');
+
+const NOIDA_FAQS = [
+  {
+    q: 'Where is Achivora’s office in Noida?',
+    a: 'We are in A Block, Sector 62, Noida — easy to reach from across Delhi NCR. You are welcome to visit for a project discussion; a quick call or WhatsApp first helps us keep time for you.',
+  },
+  {
+    q: 'Can we meet in person before starting?',
+    a: 'Yes. For Noida and Delhi NCR clients we are happy to meet at our office or yours, walk through the brief and share a written estimate within two working days.',
+  },
+  {
+    q: 'Do you work with small businesses and startups in Noida?',
+    a: 'Absolutely. Much of our work is for Noida startups, local shops and growing businesses — from a first website to a full app or CRM — with fixed quotes agreed before work starts.',
+  },
+];
+
 export default function CityDetailPage() {
   const { slug } = useParams({ strict: false }) as { slug?: string };
   const entry = CITIES.find((c) => c.slug === slug);
+  const isNoida = slug === NOIDA_SLUG;
 
   usePageMeta({
     title: entry ? `Web Development Company in ${entry.city}` : 'Page not found',
-    description: entry
-      ? `Website design, web development, mobile app development, e-commerce, SEO and digital marketing for businesses in ${entry.city}, ${entry.state}.`
-      : '',
+    description: !entry
+      ? ''
+      : isNoida
+        ? 'Website, app and software development in Noida. Meet our team in Sector 62 and get a written estimate in two working days.'
+        : `Website design, web development, mobile app development, e-commerce, SEO and digital marketing for businesses in ${entry.city}, ${entry.state}.`,
     path: `/locations/${slug ?? ''}`,
   });
 
@@ -82,14 +110,14 @@ export default function CityDetailPage() {
                 to={entryPath(s)}
                 className="surface-card h-full p-5 flex gap-4 hover:-translate-y-1 transition-all duration-300 group"
               >
-                <span className="w-11 h-11 rounded-xl bg-job-tag-bg flex items-center justify-center shrink-0 transition-colors group-hover:bg-primary">
-                  <Icon className="h-5 w-5 text-primary transition-colors group-hover:text-white" />
+                <span className="w-12 h-12 rounded-xl bg-gradient-to-br from-tint-green to-tint-blue ring-1 ring-inset ring-primary/10 flex items-center justify-center shrink-0 transition-all group-hover:ring-primary/40">
+                  <Icon className="h-8 w-8 transition-transform duration-300 group-hover:scale-110" />
                 </span>
                 <span>
                   <span className="block font-bold text-text-main text-base mb-1">
                     {s.label} in {entry.city}
                   </span>
-                  <span className="block text-text-sub text-sm leading-relaxed">{s.intro.split('. ')[0].replace(/\.$/, '')}.</span>
+                  <span className="block text-text-sub text-[15px] leading-relaxed">{s.intro.split('. ')[0].replace(/\.$/, '')}.</span>
                 </span>
               </Link>
             );
@@ -105,6 +133,91 @@ export default function CityDetailPage() {
           ))}
         </ul>
       </Section>
+
+      {isNoida && (
+        <Section band="surface">
+          <SectionHeading
+            title="Meet our Noida team"
+            subtitle="We are based in Sector 62 and work in person with businesses across Noida and Delhi NCR."
+          />
+
+          <div className="grid lg:grid-cols-2 gap-6 items-stretch">
+            {/* Office details */}
+            <div className="surface-card p-6 flex flex-col gap-4">
+              <h3 className="text-xl font-bold text-text-main">Our Noida office</h3>
+              <ul className="space-y-3 text-sm text-text-main">
+                <li className="flex items-start gap-3">
+                  <MapPin className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                  <span>A Block, Sector 62, Noida, Uttar Pradesh 201301, India</span>
+                </li>
+                {SITE.phones.map((p) => (
+                  <li key={p.href} className="flex items-start gap-3">
+                    <Phone className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                    <a href={p.href} className="font-medium hover:text-primary transition-colors">
+                      {p.display}
+                    </a>
+                  </li>
+                ))}
+                <li className="flex items-start gap-3">
+                  <Clock className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                  <span>{SITE.businessHours}</span>
+                </li>
+              </ul>
+              <p className="text-text-sub text-[15px] leading-relaxed">
+                From startups and local shops to established Noida businesses, we have
+                delivered websites, mobile apps, e-commerce stores and custom software —
+                all built, supported and owned in-house.
+              </p>
+              <div className="mt-auto flex flex-wrap gap-3 pt-2">
+                <Link to="/contact" className="btn-primary px-6 py-3">
+                  Get a Free Quote
+                  <ArrowRight className="h-5 w-5" />
+                </Link>
+                <a
+                  href={SITE.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-border text-text-main font-semibold hover:border-primary/40 hover:text-primary transition-colors"
+                >
+                  Chat on WhatsApp
+                </a>
+              </div>
+            </div>
+
+            {/* Map */}
+            <div className="surface-card overflow-hidden min-h-[320px]">
+              <iframe
+                title="Achivora office in Noida Sector 62"
+                src="https://www.google.com/maps?q=A%20Block%2C%20Sector%2062%2C%20Noida&output=embed"
+                className="w-full h-full min-h-[320px] border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
+          </div>
+
+          {/* Local FAQs */}
+          <div className="mt-10 max-w-3xl mx-auto">
+            <SectionHeading align="center" eyebrow="FAQ" title="Noida — common questions" />
+            <Accordion type="single" collapsible className="space-y-3">
+              {NOIDA_FAQS.map((faq, i) => (
+                <AccordionItem
+                  key={faq.q}
+                  value={`noida-faq-${i}`}
+                  className="surface-card px-5 border border-border data-[state=open]:border-primary/40 transition-colors"
+                >
+                  <AccordionTrigger className="text-left font-semibold text-text-main hover:text-primary hover:no-underline py-5">
+                    {faq.q}
+                  </AccordionTrigger>
+                  <AccordionContent className="text-text-sub text-[15px] leading-relaxed pb-5">
+                    {faq.a}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
+        </Section>
+      )}
 
       <Section band="canvas">
         <SectionHeading title="Other cities we serve" />

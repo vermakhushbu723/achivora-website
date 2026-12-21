@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight, CalendarDays, Clock } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { CalendarDays, Clock } from '@/components/ColorIcon';
 import { useNavigate } from '@tanstack/react-router';
 import { BLOG_POSTS } from '@/data/blog';
 import { Reveal, Section } from '@/components/home/Section';
@@ -136,10 +137,10 @@ export default function InsightsPage() {
                         </span>
                       </div>
 
-                      <h2 className="font-bold text-text-main text-lg leading-snug mb-2 group-hover:text-primary transition-colors">
+                      <h2 className="font-bold text-text-main text-[1.25rem] leading-snug mb-2 group-hover:text-primary transition-colors">
                         {post.title}
                       </h2>
-                      <p className="text-text-sub text-sm leading-relaxed flex-1">
+                      <p className="text-text-sub text-[15px] leading-relaxed flex-1">
                         {post.excerpt}
                       </p>
 

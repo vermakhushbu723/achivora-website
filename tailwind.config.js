@@ -126,7 +126,8 @@ export default {
                 info: 'rgb(var(--c-sky) / <alpha-value>)'
             },
             fontFamily: {
-                sans: ['"Mulish"', '"Segoe UI"', 'system-ui', 'sans-serif']
+                sans: ['"Manrope"', '"Segoe UI"', 'system-ui', 'sans-serif'],
+                display: ['"Sora"', '"Manrope"', 'system-ui', 'sans-serif']
             },
             backgroundImage: {
                 'primary-gradient': 'linear-gradient(90deg, rgb(var(--c-primary)) 0%, rgb(var(--c-primary-dark)) 100%)',

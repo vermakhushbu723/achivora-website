@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Star } from 'lucide-react';
+import { Star } from '@/components/ColorIcon';
 import { photo, type PhotoKey } from '@/constants/media';
 import { techIconSrc } from '@/constants/techIcons';
 

@@ -21,12 +21,12 @@ export default function PageHero({
   children?: ReactNode;
 }) {
   return (
-    <section className="relative py-12 overflow-hidden bg-hero-gradient">
+    <section className="relative py-10 lg:py-12 overflow-hidden bg-hero-gradient">
       <HeroBackdrop image={image} intensity="strong" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {crumbs && (
-          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-sm text-white/60 mb-5">
+          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-white/70 mb-4">
             <Link to="/" className="hover:text-white transition-colors">
               Home
             </Link>
@@ -46,13 +46,13 @@ export default function PageHero({
         )}
 
         <div className="max-w-3xl">
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white leading-[1.1]">
+          <h1 className="text-[2rem] sm:text-[2.6rem] lg:text-[3.25rem] font-extrabold text-white leading-[1.1]">
             {title}
           </h1>
           {subtitle && (
-            <p className="mt-4 text-lg text-white/75 leading-relaxed">{subtitle}</p>
+            <p className="mt-4 text-base md:text-[1.1875rem] text-white/85 leading-relaxed">{subtitle}</p>
           )}
-          {children && <div className="flex flex-wrap gap-3 mt-7">{children}</div>}
+          {children && <div className="flex flex-wrap gap-2.5 mt-6">{children}</div>}
         </div>
       </div>
     </section>

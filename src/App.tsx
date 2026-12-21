@@ -12,9 +12,11 @@ import { Toaster } from '@/components/ui/sonner';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import FloatingActions from './components/FloatingActions';
+import SeoJsonLd from './components/SeoJsonLd';
 
 import HomePage from './pages/HomePage';
 import ContactPage from './pages/ContactPage';
+import ThankYouPage from './pages/ThankYouPage';
 
 import NotFoundPage from './pages/NotFoundPage';
 import { REDIRECTS } from './data/redirects';
@@ -23,6 +25,7 @@ import { REDIRECTS } from './data/redirects';
 function SiteLayout() {
   return (
     <div className="min-h-screen bg-bg">
+      <SeoJsonLd />
       <Header />
       <main>
         <Outlet />
@@ -105,6 +108,7 @@ const adminSettingsRoute = createRoute({
 const homeRoute = createRoute({ getParentRoute: () => siteRoute, path: '/', component: HomePage });
 const aboutRoute = createRoute({ getParentRoute: () => siteRoute, path: '/about', component: lazyRouteComponent(() => import('./pages/AboutPage')) });
 const contactRoute = createRoute({ getParentRoute: () => siteRoute, path: '/contact', component: ContactPage });
+const thankYouRoute = createRoute({ getParentRoute: () => siteRoute, path: '/thank-you', component: ThankYouPage });
 const faqRoute = createRoute({ getParentRoute: () => siteRoute, path: '/faq', component: lazyRouteComponent(() => import('./pages/FAQPage')) });
 const privacyRoute = createRoute({ getParentRoute: () => siteRoute, path: '/privacy-policy', component: lazyRouteComponent(() => import('./pages/PrivacyPolicyPage')) });
 const termsRoute = createRoute({ getParentRoute: () => siteRoute, path: '/terms-conditions', component: lazyRouteComponent(() => import('./pages/TermsConditionsPage')) });
@@ -129,6 +133,7 @@ const routeTree = rootRoute.addChildren([
   homeRoute,
   aboutRoute,
   contactRoute,
+  thankYouRoute,
   faqRoute,
   privacyRoute,
   termsRoute,
@@ -165,7 +170,7 @@ declare module '@tanstack/react-router' {
 
 function App() {
   return (
-    <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange={false}>
+    <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange={false}>
       <RouterProvider router={router} />
     </ThemeProvider>
   );

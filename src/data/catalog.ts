@@ -23,6 +23,10 @@ export interface CatalogEntry {
   label: string;
   /** Page H1, written around the search phrase the page targets. */
   title: string;
+  /** SEO <title>, when it should differ from the on-page H1. Falls back to `title`. */
+  metaTitle?: string;
+  /** SEO meta description, when it should differ from `description`. */
+  metaDescription?: string;
   icon: string;
   photo: PhotoKey;
   /** Hero line and meta description, so keep it under ~160 characters. */
@@ -41,6 +45,9 @@ export const CATALOG: readonly CatalogEntry[] = [
   /* ── Services ────────────────────────────────────────────────────────── */
   {
     slug: 'web-development',
+    metaTitle: 'Website Development Services in India | Achivora',
+    metaDescription:
+      'Fast, mobile-friendly business websites and web apps built to bring enquiries. Fixed quote agreed before work starts.',
     section: 'services',
     label: 'Web Development',
     title: 'Web Development Company in India',
@@ -97,6 +104,9 @@ export const CATALOG: readonly CatalogEntry[] = [
   },
   {
     slug: 'mobile-app-development',
+    metaTitle: 'Mobile App Development Company in India | Achivora',
+    metaDescription:
+      'Android, iOS, Flutter and React Native apps, from first idea to Play Store and App Store.',
     section: 'services',
     label: 'Mobile App Development',
     title: 'Mobile App Development Company in India',
@@ -148,6 +158,9 @@ export const CATALOG: readonly CatalogEntry[] = [
   },
   {
     slug: 'seo-services',
+    metaTitle: 'SEO Services Company in India | Achivora',
+    metaDescription:
+      'Technical SEO, local SEO, audits and link building for Indian businesses, with clear monthly reporting.',
     section: 'services',
     label: 'SEO Services',
     title: 'SEO Services Company in India',
@@ -288,6 +301,9 @@ export const CATALOG: readonly CatalogEntry[] = [
   },
   {
     slug: 'ai-agent-development',
+    metaTitle: 'AI Agent & Chatbot Development | Achivora',
+    metaDescription:
+      'AI agents and chatbots that answer enquiries and automate routine work for your business.',
     section: 'solutions',
     label: 'AI Agents & Chatbots',
     title: 'AI Agent & Chatbot Development',
@@ -340,6 +356,9 @@ export const CATALOG: readonly CatalogEntry[] = [
   },
   {
     slug: 'crm-development',
+    metaTitle: 'Custom CRM Software Development | Achivora',
+    metaDescription:
+      'Custom CRM software built around your sales process, with leads, follow-ups and reports in one place.',
     section: 'solutions',
     label: 'CRM Software',
     title: 'Custom CRM Software Development',

@@ -21,11 +21,11 @@ export default function ProcessSteps() {
                 <span className="relative z-10 mx-auto w-[4.5rem] h-[4.5rem] rounded-2xl bg-primary-gradient text-white font-black text-2xl flex items-center justify-center shadow-cta mb-5">
                   {String(i + 1).padStart(2, '0')}
                 </span>
-                <div className="surface-card p-6 h-[calc(100%-6.5rem)] hover:-translate-y-1 transition-all duration-300">
+                <div className="surface-card p-5 h-[calc(100%-6.5rem)] hover:-translate-y-1 transition-all duration-300">
                   <h3 className="font-bold text-text-main text-base mb-2">
                     {step.title}
                   </h3>
-                  <p className="text-text-sub text-sm leading-relaxed">
+                  <p className="text-text-sub text-[15px] leading-relaxed">
                     {step.description}
                   </p>
                 </div>

@@ -39,10 +39,10 @@ export function buildMessage(doc) {
     `New ${TYPE_LABEL[doc.formType] ?? 'Submission'} - Achivora`,
     '',
     `Name: ${doc.name}`,
-    `Email: ${doc.email}`,
   ];
 
   if (doc.phone) lines.push(`Phone: ${doc.phone}`);
+  if (doc.email) lines.push(`Email: ${doc.email}`);
 
   for (const [key, value] of Object.entries(doc.extra ?? {})) {
     if (value === '' || value === null || value === undefined) continue;

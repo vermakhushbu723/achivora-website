@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Shield } from 'lucide-react';
+import { Shield } from '@/components/ColorIcon';
 import { Card, CardContent } from '@/components/ui/card';
 import { SITE } from '@/constants/site';
 import HeroBackdrop from '@/components/media/HeroBackdrop';
@@ -123,10 +123,10 @@ export default function PrivacyPolicyPage() {
               <Shield className="h-10 w-10 text-white" />
             </div>
             <p className="text-white/60 text-sm font-semibold tracking-widest uppercase mb-3">Legal</p>
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white leading-[1.1] mb-5">
+            <h1 className="text-2xl sm:text-3xl lg:text-[2.4rem] font-bold text-white leading-[1.1] mb-5">
               Privacy <span className="text-primary-light">Policy</span>
             </h1>
-            <p className="text-lg text-white/75 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-base text-white/75 max-w-2xl mx-auto leading-relaxed">
               Last Updated: January 16, 2026
             </p>
           </div>
@@ -139,10 +139,10 @@ export default function PrivacyPolicyPage() {
           <div className="max-w-4xl mx-auto">
             <Card className="border border-border bg-surface shadow-card mb-8">
               <CardContent className="p-6 md:p-12">
-                <p className="text-lg text-text-sub leading-relaxed mb-6">
+                <p className="text-base text-text-sub leading-relaxed mb-6">
                   At Achivora, we take your privacy seriously. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our services. Please read this policy carefully to understand our practices regarding your personal data.
                 </p>
-                <p className="text-lg text-text-sub leading-relaxed">
+                <p className="text-base text-text-sub leading-relaxed">
                   By using our services, you agree to the collection and use of information in accordance with this policy. If you do not agree with our policies and practices, please do not use our services.
                 </p>
               </CardContent>

@@ -1,4 +1,5 @@
-import { MapPin } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { MapPin } from '@/components/ColorIcon';
 import { Link } from '@tanstack/react-router';
 import { CITIES } from '@/data/cities';
 import { Section } from '@/components/home/Section';
@@ -22,6 +23,29 @@ export default function LocationsPage() {
       />
 
       <Section band="canvas">
+        {/* Home city gets a prominent link to its own office page. */}
+        <Link
+          to="/locations/$slug"
+          params={{ slug: 'web-development-company-in-noida' }}
+          className="surface-card flex flex-col sm:flex-row sm:items-center gap-4 p-6 mb-8 border border-primary/20 hover:border-primary/50 transition-colors group"
+        >
+          <span className="w-12 h-12 rounded-xl bg-job-tag-bg flex items-center justify-center shrink-0">
+            <MapPin className="h-6 w-6 text-primary" />
+          </span>
+          <span className="flex-1">
+            <span className="block font-bold text-text-main text-lg group-hover:text-primary transition-colors">
+              Our head office — Noida, Sector 62
+            </span>
+            <span className="block text-text-sub text-sm mt-0.5">
+              Meet the team in person across Delhi NCR. See our Noida page for office details and a map.
+            </span>
+          </span>
+          <span className="inline-flex items-center gap-1.5 text-primary text-sm font-bold">
+            Visit Noida page
+            <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+          </span>
+        </Link>
+
         <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
           {CITIES.map((c) => (
             <li key={c.slug}>

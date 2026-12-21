@@ -1,4 +1,5 @@
-import { ArrowLeft, ArrowRight, CalendarDays, ChevronRight, Clock } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronRight } from 'lucide-react';
+import { CalendarDays, Clock } from '@/components/ColorIcon';
 import { useNavigate, useParams } from '@tanstack/react-router';
 import { BLOG_POSTS } from '@/data/blog';
 import { Reveal, Section, SectionHeading } from '@/components/home/Section';
@@ -56,7 +57,7 @@ export default function BlogPostPage() {
             {post.category}
           </span>
 
-          <h1 className="mt-5 text-2xl sm:text-3xl lg:text-4xl font-black text-white leading-[1.15]">
+          <h1 className="mt-5 text-2xl sm:text-3xl lg:text-[2.4rem] font-bold text-white leading-[1.15]">
             {post.title}
           </h1>
 
@@ -77,7 +78,7 @@ export default function BlogPostPage() {
       <Section band="surface">
         <div className="max-w-3xl mx-auto">
           <Reveal>
-            <div className="rounded-3xl overflow-hidden shadow-card-hover aspect-[16/9] mb-10">
+            <div className="rounded-2xl overflow-hidden shadow-card-hover aspect-[16/9] mb-10">
               <img
                 src={post.image}
                 alt={post.title}
@@ -147,7 +148,7 @@ export default function BlogPostPage() {
                   <h3 className="font-bold text-text-main text-base leading-snug mb-2 group-hover:text-primary transition-colors">
                     {item.title}
                   </h3>
-                  <p className="text-text-sub text-sm leading-relaxed">{item.excerpt}</p>
+                  <p className="text-text-sub text-[15px] leading-relaxed">{item.excerpt}</p>
                 </div>
               </button>
             </Reveal>
