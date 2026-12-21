@@ -28,9 +28,20 @@ export const env = {
      for what each provider needs. */
   whatsapp: {
     enabled: (process.env.WHATSAPP_ENABLED ?? 'true') !== 'false',
-    to: process.env.WHATSAPP_TO ?? '+918447049584',
+    // One or more recipients, comma-separated. Every new submission is sent
+    // to all of them.
+    to: (process.env.WHATSAPP_TO ?? '+919026170655,+918447049584')
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean),
     provider: process.env.WHATSAPP_PROVIDER ?? 'callmebot',
 
+    // CallMeBot needs a separate key per recipient; list the keys in the same
+    // order as WHATSAPP_TO. The single-key var is kept as a fallback for the
+    // first recipient.
+    callmebotKeys: (process.env.WHATSAPP_CALLMEBOT_KEYS ?? process.env.WHATSAPP_CALLMEBOT_KEY ?? '')
+      .split(',')
+      .map((s) => s.trim()),
     callmebotKey: process.env.WHATSAPP_CALLMEBOT_KEY ?? '',
 
     metaToken: process.env.WHATSAPP_META_TOKEN ?? '',

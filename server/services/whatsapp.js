@@ -36,7 +36,8 @@ function fieldLabel(key) {
 /** Human-readable alert, kept short enough to read in a notification. */
 export function buildMessage(doc) {
   const lines = [
-    `New ${TYPE_LABEL[doc.formType] ?? 'Submission'} - Achivora`,
+    `🔔 New ${TYPE_LABEL[doc.formType] ?? 'Submission'} — Achivora`,
+    'You have a new lead:',
     '',
     `Name: ${doc.name}`,
   ];
@@ -61,15 +62,15 @@ export function buildMessage(doc) {
 
 /* ── Providers ────────────────────────────────────────────────────────── */
 
-async function sendViaCallMeBot(to, text) {
-  if (!env.whatsapp.callmebotKey) {
-    throw new Error('WHATSAPP_CALLMEBOT_KEY is not set');
+async function sendViaCallMeBot(to, text, key) {
+  if (!key) {
+    throw new Error(`no CallMeBot key for ${to}`);
   }
   const url =
     'https://api.callmebot.com/whatsapp.php' +
     `?phone=${encodeURIComponent(to)}` +
     `&text=${encodeURIComponent(text)}` +
-    `&apikey=${encodeURIComponent(env.whatsapp.callmebotKey)}`;
+    `&apikey=${encodeURIComponent(key)}`;
 
   const res = await fetch(url, { method: 'GET' });
   const body = await res.text();
@@ -164,47 +165,78 @@ function missingCredentials(provider) {
  * Resolves either way — it never rejects.
  */
 export async function notifySubmission(doc) {
-  const { enabled, to, provider } = env.whatsapp;
+  const { enabled, to, provider, callmebotKeys } = env.whatsapp;
 
   if (!enabled) {
     return { status: 'disabled' };
   }
-  if (!to) {
+
+  const recipients = (Array.isArray(to) ? to : [to]).filter(Boolean);
+  if (!recipients.length) {
     console.warn('[whatsapp] WHATSAPP_TO is not set; skipping alert');
-    return { status: 'skipped', error: 'no recipient configured' };
+    return { status: 'skipped', error: 'no recipient configured', at: new Date() };
   }
 
   const send = PROVIDERS[provider];
   if (!send) {
     console.warn(`[whatsapp] unknown provider "${provider}"`);
-    return { status: 'failed', error: `unknown provider "${provider}"` };
+    return { status: 'failed', error: `unknown provider "${provider}"`, at: new Date() };
   }
 
-  // Not configured yet is a setup state, not a delivery failure — say so
-  // plainly once per submission rather than logging it as an error.
-  const missing = missingCredentials(provider);
-  if (missing) {
-    console.warn(`[whatsapp] not configured: ${missing}`);
-    return { status: 'skipped', error: missing, at: new Date() };
+  // meta/twilio use one set of credentials for every recipient, so check it
+  // once up front. CallMeBot uses a per-recipient key, handled in the loop.
+  if (provider !== 'callmebot') {
+    const missing = missingCredentials(provider);
+    if (missing) {
+      console.warn(`[whatsapp] not configured: ${missing}`);
+      return { status: 'skipped', error: missing, at: new Date() };
+    }
   }
 
   const text = buildMessage(doc);
 
-  // One retry: these gateways fail transiently often enough to be worth it,
-  // and a duplicate alert is a far smaller problem than a missed lead.
-  for (let attempt = 1; attempt <= 2; attempt += 1) {
-    try {
-      const result = await send(to, text);
-      console.log(`[whatsapp] alert sent via ${result.provider} for ${doc.formType} from ${doc.email}`);
-      return { status: 'sent', provider: result.provider, at: new Date() };
-    } catch (err) {
-      if (attempt === 2) {
-        console.error(`[whatsapp] alert failed for ${doc.email}: ${err.message}`);
-        return { status: 'failed', error: err.message.slice(0, 300), at: new Date() };
+  // Send to every recipient, one retry each: a flaky gateway is worth a
+  // second try, and a duplicate alert beats a missed lead.
+  const results = [];
+  for (let i = 0; i < recipients.length; i += 1) {
+    const phone = recipients[i];
+    const key = callmebotKeys[i] ?? callmebotKeys[0] ?? '';
+
+    if (provider === 'callmebot' && !key) {
+      console.warn(`[whatsapp] no CallMeBot key for ${phone}; skipping`);
+      results.push({ phone, status: 'skipped' });
+      continue;
+    }
+
+    let done = false;
+    for (let attempt = 1; attempt <= 2 && !done; attempt += 1) {
+      try {
+        const result = await send(phone, text, key);
+        console.log(`[whatsapp] alert sent via ${result.provider} to ${phone} for ${doc.formType}`);
+        results.push({ phone, status: 'sent' });
+        done = true;
+      } catch (err) {
+        if (attempt === 2) {
+          console.error(`[whatsapp] alert to ${phone} failed: ${err.message}`);
+          results.push({ phone, status: 'failed', error: err.message.slice(0, 160) });
+        } else {
+          await new Promise((r) => setTimeout(r, 1200));
+        }
       }
-      await new Promise((r) => setTimeout(r, 1200));
     }
   }
 
-  return { status: 'failed', error: 'unreachable' };
+  const anySent = results.some((r) => r.status === 'sent');
+  const allSkipped = results.every((r) => r.status === 'skipped');
+  const status = anySent ? 'sent' : allSkipped ? 'skipped' : 'failed';
+  const detail = results.map((r) => `${r.phone}: ${r.status}`).join(' | ');
+  console.log(`[whatsapp] ${doc.formType} -> ${detail}`);
+
+  return {
+    status,
+    provider,
+    // Keep the per-recipient outcome unless every send cleanly succeeded.
+    error: results.every((r) => r.status === 'sent') ? '' : detail,
+    at: new Date(),
+  };
 }
