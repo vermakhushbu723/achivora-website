@@ -8,6 +8,111 @@ import NotFoundPage from './NotFoundPage';
 import HeroBackdrop from '@/components/media/HeroBackdrop';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
+type NavigateFn = ReturnType<typeof useNavigate>;
+
+/** Render inline markdown: [text](url) links and **bold**. */
+function renderInline(text: string, navigate: NavigateFn): React.ReactNode[] {
+  const nodes: React.ReactNode[] = [];
+  const pattern = /\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*/;
+  let remaining = text;
+  let key = 0;
+  while (remaining.length) {
+    const m = remaining.match(pattern);
+    if (!m || m.index === undefined) {
+      nodes.push(remaining);
+      break;
+    }
+    if (m.index > 0) nodes.push(remaining.slice(0, m.index));
+    if (m[1] !== undefined) {
+      const label = m[1];
+      const url = m[2];
+      if (url.startsWith('/')) {
+        nodes.push(
+          <a
+            key={key++}
+            href={url}
+            onClick={(e) => {
+              e.preventDefault();
+              navigate({ to: url });
+            }}
+            className="text-primary font-medium hover:underline"
+          >
+            {label}
+          </a>,
+        );
+      } else {
+        nodes.push(
+          <a
+            key={key++}
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-primary font-medium hover:underline"
+          >
+            {label}
+          </a>,
+        );
+      }
+    } else if (m[3] !== undefined) {
+      nodes.push(
+        <strong key={key++} className="font-semibold text-text-main">
+          {m[3]}
+        </strong>,
+      );
+    }
+    remaining = remaining.slice(m.index + m[0].length);
+  }
+  return nodes;
+}
+
+/** Render one body block: ## / ### headings, "- " bullet lists, or a paragraph. */
+function BlogBlock({
+  block,
+  lead,
+  navigate,
+}: {
+  block: string;
+  lead: boolean;
+  navigate: NavigateFn;
+}) {
+  const text = block.trim();
+  if (text.startsWith('## ')) {
+    return (
+      <h2 className="text-2xl font-bold text-text-main mt-10 mb-4 leading-snug">
+        {renderInline(text.slice(3), navigate)}
+      </h2>
+    );
+  }
+  if (text.startsWith('### ')) {
+    return (
+      <h3 className="text-lg font-semibold text-text-main mt-8 mb-3">
+        {renderInline(text.slice(4), navigate)}
+      </h3>
+    );
+  }
+  if (text.startsWith('- ')) {
+    const items = text.split('\n').map((l) => l.replace(/^-\s+/, ''));
+    return (
+      <ul className="list-disc pl-6 mb-6 space-y-2 text-text-body leading-relaxed">
+        {items.map((it, j) => (
+          <li key={j}>{renderInline(it, navigate)}</li>
+        ))}
+      </ul>
+    );
+  }
+  return (
+    <p
+      className={
+        lead
+          ? 'text-xl text-text-main leading-relaxed font-medium mb-6'
+          : 'text-text-body leading-relaxed mb-6'
+      }
+    >
+      {renderInline(text, navigate)}
+    </p>
+  );
+}
+
 export default function BlogPostPage() {
   const { slug } = useParams({ strict: false }) as { slug?: string };
   const navigate = useNavigate();
@@ -88,17 +193,9 @@ export default function BlogPostPage() {
           </Reveal>
 
           <article>
-            {post.body.map((paragraph, i) => (
+            {post.body.map((raw, i) => (
               <Reveal key={i} delay={i * 40}>
-                <p
-                  className={
-                    i === 0
-                      ? 'text-xl text-text-main leading-relaxed font-medium mb-6'
-                      : 'text-text-body leading-relaxed mb-6'
-                  }
-                >
-                  {paragraph}
-                </p>
+                <BlogBlock block={raw} lead={i === 0} navigate={navigate} />
               </Reveal>
             ))}
           </article>
