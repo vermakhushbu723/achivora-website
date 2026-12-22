@@ -22,6 +22,7 @@ const FIELD =
 export default function EnquiryForm({ source = 'enquiry-form' }: { source?: string }) {
   const navigate = useNavigate();
   const [sending, setSending] = useState(false);
+  const [serviceChoice, setServiceChoice] = useState('');
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -34,7 +35,13 @@ export default function EnquiryForm({ source = 'enquiry-form' }: { source?: stri
       return;
     }
 
-    const service = String(data.get('service') ?? '');
+    const choice = String(data.get('service') ?? '');
+    const custom = String(data.get('serviceOther') ?? '').trim();
+    if (choice === 'Other' && !custom) {
+      toast.error('Please type the service you need.');
+      return;
+    }
+    const service = choice === 'Other' ? custom : choice;
     const budget = String(data.get('budget') ?? '');
     setSending(true);
 
@@ -98,16 +105,32 @@ export default function EnquiryForm({ source = 'enquiry-form' }: { source?: stri
           <label htmlFor="ef-service" className="block text-sm font-semibold text-text-main mb-2">
             Service <span className="text-error">*</span>
           </label>
-          <select id="ef-service" name="service" required defaultValue="" className={`${FIELD} cursor-pointer`}>
+          <select
+            id="ef-service"
+            name="service"
+            required
+            value={serviceChoice}
+            onChange={(e) => setServiceChoice(e.target.value)}
+            className={`${FIELD} cursor-pointer`}
+          >
             <option value="" disabled>
               Select a service
             </option>
             {SERVICE_OPTIONS.map((option) => (
               <option key={option} value={option}>
-                {option}
+                {option === 'Other' ? 'Other (type your own)' : option}
               </option>
             ))}
           </select>
+          {serviceChoice === 'Other' && (
+            <input
+              id="ef-service-other"
+              name="serviceOther"
+              required
+              placeholder="Which service do you need?"
+              className={`${FIELD} mt-3`}
+            />
+          )}
         </div>
         <div>
           <label htmlFor="ef-budget" className="block text-sm font-semibold text-text-main mb-2">

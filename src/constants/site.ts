@@ -335,6 +335,7 @@ export const SERVICE_OPTIONS = [
   'CRM/ERP',
   'AI chatbot',
   'SEO/Marketing',
+  'Other',
 ] as const;
 
 /** Budget band, in rupees. Optional field. */

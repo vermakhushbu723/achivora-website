@@ -12,8 +12,6 @@ import { icon } from '@/components/home/icons';
 import { Reveal, Section, SectionHeading } from '@/components/home/Section';
 import PageHero from '@/components/PageHero';
 import ReachOut from '@/components/home/ReachOut';
-import { AppScreensSection } from '@/components/showcase/AppShowcase';
-import { resolveDomain } from '@/data/appDomains';
 import { ProjectScreensSection } from '@/components/showcase/ProjectShowcase';
 import { projectsFor } from '@/data/projects';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -22,7 +20,6 @@ import { useJsonLd, serviceLd } from '@/lib/jsonLd';
 /** One template for every service, solution and industry page. */
 export default function CatalogDetail({ entry }: { entry: CatalogEntry }) {
   const sectionLabel = SECTION_LABEL[entry.section];
-  const domain = resolveDomain(entry.slug);
   const related = entriesIn(entry.section).filter((e) => e.slug !== entry.slug);
   const path = entryPath(entry);
 
@@ -119,9 +116,6 @@ export default function CatalogDetail({ entry }: { entry: CatalogEntry }) {
 
       {/* Screens from real projects shipped in this space */}
       <ProjectScreensSection projects={projectsFor(entry.slug)} />
-
-      {/* Product screens, for app and platform builds that have a set */}
-      {domain.key !== 'default' && <AppScreensSection domain={domain} />}
 
       {/* FAQ + related pages */}
       <Section band="canvas">
