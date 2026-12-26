@@ -30,7 +30,7 @@ export const env = {
     enabled: (process.env.WHATSAPP_ENABLED ?? 'true') !== 'false',
     // One or more recipients, comma-separated. Every new submission is sent
     // to all of them.
-    to: (process.env.WHATSAPP_TO ?? '+919026170655,+918447049584')
+    to: (process.env.WHATSAPP_TO ?? '+919026170655')
       .split(',')
       .map((s) => s.trim())
       .filter(Boolean),
