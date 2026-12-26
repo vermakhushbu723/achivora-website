@@ -4,6 +4,7 @@ export interface BlogPost {
   category: string;
   excerpt: string;
   date: string;
+  author?: string;
   readTime: string;
   image: string;
   body: readonly string[];
@@ -52,19 +53,59 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     ]
   },
   {
-    "slug": "importance-of-seo-for-business-in-india",
-    "title": "Importance of SEO for Business in India",
-    "category": "SEO",
-    "excerpt": "Why organic search still delivers the cheapest qualified traffic for Indian businesses.",
-    "date": "Aug 1, 2026",
-    "readTime": "5 min read",
-    "image": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1400&auto=format&fit=crop",
+    "slug": "how-to-rank-leads-lead-scoring-for-indian-small-businesses-2026",
+    "title": "How to rank leads: a simple lead scoring system for Indian small businesses (2026)",
+    "category": "Marketing",
+    "excerpt": "Score every enquiry out of 100 on fit and interest, then call hot leads within 15 minutes. A simple lead scoring system you can start in Excel today.",
+    "date": "Dec 24, 2026",
+    "author": "Priyansh",
+    "readTime": "8 min read",
+    "image": "https://images.unsplash.com/photo-1556745757-8d76bdb6984b?q=80&w=1400&auto=format&fit=crop",
     "body": [
-      "Why organic search still delivers the cheapest qualified traffic for Indian businesses. This piece walks through the practical side of it, based on what we see across client projects rather than what reads well on a slide.",
-      "The first thing worth saying is that most teams already know roughly what they should be doing here. What actually blocks progress is sequencing: which change to make first, how to measure whether it worked, and what to stop doing to make room for it.",
-      "Start by establishing a baseline. Without a number to compare against, every subsequent change becomes an argument about taste rather than a decision about results. Pick two or three metrics that map to revenue, and instrument them properly before touching anything else.",
-      "From there, work in small, reversible increments. Ship one change, give it enough time to produce a signal, then decide whether to keep it. Teams that batch a dozen changes into a single release almost never learn which one mattered.",
-      "Finally, write down what you learned. The compounding advantage here is not any single tactic, it is the institutional memory of what worked for your particular audience and what did not. That record is worth more than any checklist you will find online, including this one."
+      "## The short answer",
+      "To rank leads, give every new enquiry a score out of 100. Half the points come from fit (is this person a good match for your business?). The other half come from interest (are they ready to buy now?). Leads that score 70 or more are hot, 40 to 69 are warm, and below 40 are cold. Call hot leads within 15 minutes, warm leads the same day, and move cold leads to a slow follow up list.",
+      "Fit tells you who to chase. Interest tells you when to chase. You need both, because a perfect customer who is not ready wastes your week, and a keen buyer who cannot afford you wastes it too.",
+      "You can start today with an Excel sheet and five minutes of setup. When your enquiries grow, the same scoring moves into a CRM and runs by itself.",
+      "## Why ranking leads matters",
+      "Most small teams treat every enquiry the same. The first lead in the sheet gets the first call, even when the third lead is ready to pay this week. Speed decides a lot here. Sales studies often cited across the industry say that a reply within the first few minutes can lift conversion several times over compared with a reply a day later. The exact numbers vary by study, but the direction is the same everywhere: the faster you reach a ready buyer, the more likely you win. See the [speed to lead benchmarks from Chili Piper](https://chilipiper.com/blog/speed-to-lead-statistics) and the [response time summary on LeanData](https://leandata.com/blog/speed-to-lead-speed-is-the-key-to-lead-conversion/).",
+      "You cannot call everyone in five minutes. So you need a way to decide who goes first. That is all lead ranking is.",
+      "Here is what changes when you rank leads:",
+      "- Your best leads get your best hours, not the leftover ones.\n- Weak leads stop eating your day.\n- Your team stops arguing about who is serious and who is not, because the score decides.\n- You learn which ad, page or source brings buyers, and which only brings clicks.",
+      "This matters even more if you run Meta ads. Ads bring a mix of curious people and real buyers in the same form. Without a score, both wait in the same queue.",
+      "## The 100 point model: fit plus interest",
+      "Good scoring models keep two ideas apart. Fit is who the lead is, and it changes slowly. Interest is what the lead is doing, and it changes fast. Practitioners recommend scoring them separately and then adding them, as explained in [this guide on fit and engagement scoring](https://www.pedowitzgroup.com/how-do-you-define-fit-vs.-engagement-scoring).",
+      "For a small Indian business, keep it simple:",
+      "- Fit score: up to 50 points. Budget, need, location, and who is asking.\n- Interest score: up to 50 points. How they found you, what they asked, and how fast they reply.",
+      "Add both for a total out of 100. Do not go beyond 8 to 10 signals. A short model that your team actually uses beats a clever one that nobody opens.",
+      "Use negative points too. A lead who gives a fake number, asks for a job, or wants a website for 2,000 rupees should lose points. Models that only add points get inflated scores and stop being useful.",
+      "## The score table: points for each signal",
+      "Copy this table into your sheet. Change the points to match your own business. The example below suits a company that sells websites, apps or software in India.",
+      "| Group | Signal | Points |\n| Fit | Budget is above your minimum price | Plus 20 |\n| Fit | Clear need (a named project, not just “prices?”) | Plus 15 |\n| Fit | Decision maker or owner is the one asking | Plus 10 |\n| Fit | Business is in a city or sector you serve well | Plus 5 |\n| Interest | Asked for a call, quote or demo | Plus 20 |\n| Interest | Wants to start within 30 days | Plus 15 |\n| Interest | Replied to your first message in 24 hours | Plus 10 |\n| Interest | Visited pricing or services pages more than once | Plus 5 |\n| Negative | Fake or unreachable phone number | Minus 30 |\n| Negative | Student, job seeker or competitor | Minus 30 |\n| Negative | Budget far below your minimum | Minus 20 |\n| Negative | No reply for 7 days after two follow ups | Minus 15 |",
+      "The plus points add up to 100 at most. Negative points pull the total down. A lead who asks for a quote and wants to start next month but gave a fake number might add up to 70 on paper and fall to 40 after the penalty. That is the right result: verify before you spend time.",
+      "## Hot, warm and cold: what to do with each",
+      "A score is only useful if it changes what you do. Link every band to one clear action and one deadline.",
+      "| Band | Score | First action | Deadline | Owner |\n| Hot | 70 to 100 | Phone call, then WhatsApp summary | Within 15 minutes in working hours | Senior sales person or founder |\n| Warm | 40 to 69 | WhatsApp message with a useful link, then a call | Same day | Any sales person |\n| Cold | Below 40 | Add to a slow list: one helpful message a week for four weeks | Within 2 days | Automation or junior team member |",
+      "Two small rules make this work better.",
+      "1. Reply fast to every lead with one short WhatsApp message, even before you score it. A quick hello keeps the lead warm while you decide who calls.\n2. Re score after every touch. A cold lead who suddenly asks for a quote should jump to hot the same day.",
+      "## Set it up in 5 steps: Excel first, CRM later",
+      "1. **Write your ideal customer in three lines.** Who buys, what budget, and what problem. This decides your fit points.\n2. **Add three columns to your lead sheet.** Fit score, Interest score, Total. Add a fourth column called Band that shows Hot, Warm or Cold.\n3. **Use a formula for the band.** If your total is in column H, type =IF(H2>=70,\"Hot\",IF(H2>=40,\"Warm\",\"Cold\")) in the Band column and copy it down.\n4. **Sort every morning.** Sort by Band, then by Total, highest first. Work from the top.\n5. **Review monthly.** Look at the leads you won. Did they score high? If not, change the points. Models that are never checked slowly stop working, as this [guide on scoring rules that last](https://breadcrumbs.io/blog/lead-scoring-best-practices/) explains.",
+      "When you reach about 50 enquiries a week, a sheet becomes slow and easy to forget. That is the time to move to a CRM, where the score updates itself, hot leads trigger an alert, and no one has to sort anything. If you also run a WhatsApp chatbot, it can collect the answers (budget, timeline, need) and fill in the score before a person even picks up the phone.",
+      "Achivora builds this kind of system for Indian businesses: a [custom CRM with lead scoring](/solutions/crm-development) and an [AI agent for WhatsApp](/solutions/ai-agent-development), with a fixed quote in writing before work starts.",
+      "## Common mistakes and quick answers",
+      "**Mistake 1: scoring only on activity.** A person who clicks a lot but has no budget is not a good lead. Always score fit too. Reports on scoring warn that over weighting behaviour inflates the number of “good” leads without adding sales.",
+      "**Mistake 2: too many rules.** Ten signals is plenty. If your team cannot explain the score in one breath, cut it.",
+      "**Mistake 3: never using negative points.** Spam, fake numbers and job seekers will fill your hot list.",
+      "**Mistake 4: scoring without acting.** If hot leads wait in the same queue as cold ones, the score did nothing.",
+      "**Mistake 5: setting the points once and forgetting them.** Check your won deals every month and adjust.",
+      "**What is a good score to call hot?** Start at 70 and move it. If your sales team says too many hot leads are weak, raise it. If good leads are slipping through, lower it.",
+      "**Can I rank leads without a CRM?** Yes. An Excel or Google Sheet with the formula above works well up to a few hundred leads a month.",
+      "**Does this work for Meta lead ads?** Yes, and it helps most there. Add two or three qualifying questions to your instant form (budget, timeline, what they need). Those answers fill most of your score before the first call.",
+      "**How many questions should the form have?** Keep it to three or four. More questions give better scores but fewer leads, so test both.",
+      "## Conclusion",
+      "You do not need more leads first. You need to know which ones to call first. Score fit and interest out of 100, call hot leads within 15 minutes, and check the results every month. Start with a sheet this week.",
+      "Want the scoring built into a CRM with WhatsApp alerts for hot leads? [Talk to Achivora](/contact) for a fixed quote in writing and a written estimate within two working days.",
+      "## Sources",
+      "- [Speed to lead statistics, Chili Piper](https://chilipiper.com/blog/speed-to-lead-statistics)\n- [Speed to lead guide, LeanData](https://leandata.com/blog/speed-to-lead-speed-is-the-key-to-lead-conversion/)\n- [Fit vs engagement scoring, Pedowitz Group](https://www.pedowitzgroup.com/how-do-you-define-fit-vs.-engagement-scoring)\n- [Lead scoring best practices, Breadcrumbs](https://breadcrumbs.io/blog/lead-scoring-best-practices/)\n- [Lead scoring best practices, TechTarget](https://www.techtarget.com/enterprise-software/tip/10-lead-scoring-best-practices-to-improve-sales-efficiency)\n- [Fit vs intent scoring, Rework](https://resources.rework.com/libraries/marketing-sales-alignment/fit-vs-intent-scoring)"
     ]
   },
   {

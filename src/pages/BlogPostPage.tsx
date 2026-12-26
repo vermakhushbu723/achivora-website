@@ -65,7 +65,7 @@ function renderInline(text: string, navigate: NavigateFn): React.ReactNode[] {
   return nodes;
 }
 
-/** Render one body block: ## / ### headings, "- " bullet lists, or a paragraph. */
+/** Render one body block: ## / ### headings, "- " / "1. " lists, "| a | b |" tables (first row is the header), or a paragraph. */
 function BlogBlock({
   block,
   lead,
@@ -98,6 +98,47 @@ function BlogBlock({
           <li key={j}>{renderInline(it, navigate)}</li>
         ))}
       </ul>
+    );
+  }
+  if (/^\d+\. /.test(text)) {
+    const items = text.split('\n').map((l) => l.replace(/^\d+\.\s+/, ''));
+    return (
+      <ol className="list-decimal pl-6 mb-6 space-y-2 text-text-body leading-relaxed">
+        {items.map((it, j) => (
+          <li key={j}>{renderInline(it, navigate)}</li>
+        ))}
+      </ol>
+    );
+  }
+  if (text.startsWith('| ')) {
+    const [head, ...rows] = text
+      .split('\n')
+      .map((l) => l.replace(/^\|\s*|\s*\|$/g, '').split(/\s*\|\s*/));
+    return (
+      <div className="overflow-x-auto mb-6 rounded-xl border border-border">
+        <table className="w-full min-w-[30rem] text-left text-[15px] text-text-body">
+          <thead className="bg-surface-2 text-text-main">
+            <tr>
+              {head.map((cell, j) => (
+                <th key={j} scope="col" className="px-4 py-3 font-semibold">
+                  {renderInline(cell, navigate)}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row, r) => (
+              <tr key={r} className="border-t border-border align-top">
+                {row.map((cell, j) => (
+                  <td key={j} className="px-4 py-3">
+                    {renderInline(cell, navigate)}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     );
   }
   return (
@@ -171,6 +212,7 @@ export default function BlogPostPage() {
               <CalendarDays className="h-4 w-4" />
               {post.date}
             </span>
+            {post.author && <span>By {post.author}</span>}
             <span className="inline-flex items-center gap-2">
               <Clock className="h-4 w-4" />
               {post.readTime}
@@ -194,7 +236,7 @@ export default function BlogPostPage() {
 
           <article>
             {post.body.map((raw, i) => (
-              <Reveal key={i} delay={i * 40}>
+              <Reveal key={i} delay={Math.min(i, 5) * 40}>
                 <BlogBlock block={raw} lead={i === 0} navigate={navigate} />
               </Reveal>
             ))}
