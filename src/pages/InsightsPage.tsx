@@ -33,7 +33,7 @@ export default function InsightsPage() {
   const [featured, ...rest] = posts;
 
   return (
-    <div className="animate-fade-in">
+    <div>
       <PageHero
         crumbs={[{ label: 'Blog' }]}
         title="Blog"

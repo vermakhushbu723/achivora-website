@@ -3,29 +3,23 @@ import { SITE } from '@/constants/site';
 import { REVIEWS } from '@/data/reviews';
 import { Section, SectionHeading } from './Section';
 
-/** Real Google reviews once there are any; until then, only the invitation. */
+/** Star ratings clients sent us directly, and the invitation to review on Google. */
 export default function Reviews() {
   return (
     <Section id="reviews" band="surface">
-      {REVIEWS.length > 0 && (
-        <>
-          <SectionHeading title="What our clients say" />
-          <ul className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-            {REVIEWS.map((r) => (
-              <li key={r.name + r.text} className="surface-card p-6">
-                <p className="flex gap-1" role="img" aria-label={`${r.rating} out of 5 stars`}>
-                  {Array.from({ length: r.rating }, (_, i) => (
-                    <Star key={i} className="h-4 w-4 fill-[#f6b73c] text-[#f6b73c]" />
-                  ))}
-                </p>
-                <blockquote className="mt-3 text-text-main leading-relaxed">{r.text}</blockquote>
-                <p className="mt-4 font-bold text-text-main">{r.name}</p>
-                {r.detail && <p className="text-sm text-text-sub">{r.detail}</p>}
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
+      <SectionHeading title="Rated 5 stars by our clients" subtitle="Ratings our clients sent us by message." />
+      <ul className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mb-8">
+        {REVIEWS.map((r) => (
+          <li key={r.name} className="surface-card p-4 sm:p-6 text-center">
+            <p className="font-bold text-text-main sm:text-lg">{r.name}</p>
+            <p className="mt-2 flex justify-center gap-1" role="img" aria-label={`${r.rating} out of 5 stars`}>
+              {Array.from({ length: r.rating }, (_, i) => (
+                <Star key={i} className="h-4 w-4 sm:h-5 sm:w-5 fill-[#f6b73c] text-[#f6b73c]" />
+              ))}
+            </p>
+          </li>
+        ))}
+      </ul>
 
       <div className="rounded-2xl bg-tint-green border border-primary/20 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
         <div>

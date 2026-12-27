@@ -16,7 +16,7 @@ export default function ProcessSteps() {
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-6">
           {PROCESS.map((step, i) => (
-            <Reveal key={step.title} delay={i * 110}>
+            <Reveal key={step.title} delay={i * 110} className="sm:last:col-span-2 lg:last:col-span-1">
               <div className="relative text-center h-full">
                 <span className="relative z-10 mx-auto w-[4.5rem] h-[4.5rem] rounded-2xl bg-primary-gradient text-white font-black text-2xl flex items-center justify-center shadow-cta mb-5">
                   {String(i + 1).padStart(2, '0')}

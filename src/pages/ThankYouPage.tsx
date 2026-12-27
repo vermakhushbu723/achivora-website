@@ -26,7 +26,7 @@ export default function ThankYouPage() {
 
   return (
     <section className="py-20 bg-surface">
-      <div className="max-w-xl mx-auto px-4 text-center animate-fade-in">
+      <div className="max-w-xl mx-auto px-4 text-center">
         <span className="inline-flex w-16 h-16 rounded-full bg-job-tag-bg items-center justify-center shadow-card mb-6">
           <CheckCircle2 className="h-9 w-9 text-success" />
         </span>

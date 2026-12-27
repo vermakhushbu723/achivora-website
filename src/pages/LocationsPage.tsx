@@ -15,7 +15,7 @@ export default function LocationsPage() {
   });
 
   return (
-    <div className="animate-fade-in">
+    <div>
       <PageHero
         crumbs={[{ label: 'Locations' }]}
         title="Serving Businesses Across India"

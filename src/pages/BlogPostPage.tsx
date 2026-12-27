@@ -184,7 +184,7 @@ export default function BlogPostPage() {
   const more = related.length ? related : fallback;
 
   return (
-    <div className="animate-fade-in">
+    <div>
       {/* Hero */}
       <section className="relative pt-12 pb-12 overflow-hidden bg-hero-gradient">
         <HeroBackdrop />

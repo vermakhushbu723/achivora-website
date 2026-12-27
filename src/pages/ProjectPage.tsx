@@ -32,7 +32,7 @@ export default function ProjectPage() {
   ].filter((s) => s.text);
 
   return (
-    <div className="animate-fade-in">
+    <div>
       <PageHero
         title={project.name}
         subtitle={project.summary}

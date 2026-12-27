@@ -1,14 +1,20 @@
 /**
- * Client reviews, copied word for word from the Google Business Profile.
- * Add one only when it can be read there. While this list is empty the home
- * page shows the "Review us on Google" invitation alone, with no rating.
+ * Clients who sent us a 5-star rating by message (list supplied by the owner,
+ * 27 Dec 2026). These are not Google reviews and must not be presented as
+ * such, nor put in rating schema. Add words only if the client wrote them.
  */
 export interface Review {
   name: string;
-  /** Company or city, if the reviewer gives one. */
-  detail?: string;
   rating: 1 | 2 | 3 | 4 | 5;
-  text: string;
 }
 
-export const REVIEWS: readonly Review[] = [];
+export const REVIEWS: readonly Review[] = [
+  'Ram',
+  'Surendra',
+  'Vinod',
+  'Jagdish Prasad',
+  'Meena',
+  'Pratibha',
+  'Pooja',
+  'Monica',
+].map((name) => ({ name, rating: 5 }));

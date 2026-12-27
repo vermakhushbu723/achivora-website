@@ -13,6 +13,7 @@ import { SITE } from '@/constants/site';
 import { icon } from '@/components/home/icons';
 import { Section, SectionHeading } from '@/components/home/Section';
 import BuildTogether from '@/components/home/BuildTogether';
+import OfficeMap from '@/components/OfficeMap';
 import PageHero from '@/components/PageHero';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import NotFoundPage from './NotFoundPage';
@@ -71,7 +72,7 @@ export default function CityDetailPage() {
   ];
 
   return (
-    <div className="animate-fade-in">
+    <div>
       <PageHero
         title={
           <>
@@ -183,13 +184,7 @@ export default function CityDetailPage() {
 
             {/* Map */}
             <div className="surface-card overflow-hidden min-h-[320px]">
-              <iframe
-                title="Achivora office in Noida Sector 62"
-                src={SITE.mapEmbed}
-                className="w-full h-full min-h-[320px] border-0"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
+              <OfficeMap className="h-full min-h-[320px]" />
             </div>
           </div>
 

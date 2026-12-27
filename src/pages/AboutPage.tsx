@@ -36,7 +36,7 @@ export default function AboutPage() {
   });
 
   return (
-    <div className="animate-fade-in">
+    <div>
       <PageHero
         title="About Achivora"
         crumbs={[{ label: 'About' }]}

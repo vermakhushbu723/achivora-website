@@ -27,7 +27,7 @@ import { redirectFor } from './data/redirects';
 /** Public marketing shell: header, footer and the floating contact rail. */
 function SiteLayout({ children }: { children?: ReactNode }) {
   return (
-    <div className="min-h-screen bg-bg pb-[calc(3.75rem+1px+env(safe-area-inset-bottom))] lg:pb-0">
+    <div className="min-h-screen bg-bg pb-[calc(3rem+1px+env(safe-area-inset-bottom))] xl:pb-0">
       <SeoJsonLd />
       <OfferBar />
       <Header />

@@ -2,6 +2,7 @@ import { Send } from 'lucide-react';
 import { Mail, Phone, MapPin, Clock, MessageCircle } from '@/components/BrandIcon';
 import { Card, CardContent } from '@/components/ui/card';
 import { PRICE_NOTE, SITE } from '@/constants/site';
+import OfficeMap from '@/components/OfficeMap';
 import PageHero from '@/components/PageHero';
 import EnquiryForm from '@/components/EnquiryForm';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -23,7 +24,7 @@ export default function ContactPage() {
   ];
 
   return (
-    <div className="animate-fade-in">
+    <div>
       <PageHero
         title="Contact Us"
         crumbs={[{ label: 'Contact' }]}
@@ -75,13 +76,7 @@ export default function ContactPage() {
                   </li>
                 ))}
               </ul>
-              <iframe
-                title="Map of Sector 62, Noida"
-                src={SITE.mapEmbed}
-                className="mt-6 w-full h-72 rounded-2xl border border-border"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
+              <OfficeMap className="mt-6 h-72 rounded-2xl border border-border" />
               <a href={SITE.mapLink} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-primary text-sm font-bold hover:underline">
                 Open in Google Maps
               </a>

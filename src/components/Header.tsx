@@ -92,8 +92,8 @@ export default function Header() {
     }`;
 
   return (
-    <header ref={navRef} className="sticky top-0 z-50">
-      {/* ── Utility strip ── */}
+    <>
+      {/* ── Utility strip: scrolls away with the page ── */}
       <div className="hidden lg:block bg-[rgb(var(--c-band-dark))] text-white/85 text-[13px]">
         <div className="max-w-7xl mx-auto px-8 h-9 flex items-center justify-between">
           <div className="flex items-center gap-5">
@@ -116,6 +116,7 @@ export default function Header() {
         </div>
       </div>
 
+      <header ref={navRef} className="sticky top-0 z-50">
       {/* ── Main bar ── */}
       <div
         className={`bg-surface border-b border-border transition-shadow duration-300 ${
@@ -307,6 +308,7 @@ export default function Header() {
           </div>
         </div>
       )}
-    </header>
+      </header>
+    </>
   );
 }

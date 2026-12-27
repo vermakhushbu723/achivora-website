@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react';
 import { Link } from '@tanstack/react-router';
 import { PROJECTS } from '@/data/projects';
 import ProjectCard from '@/components/showcase/ProjectCard';
+import GridFiller from '@/components/home/GridFiller';
 import { Section, SectionHeading } from './Section';
 
 /** Home page portfolio: every card is a shipped project and opens its case study. */
@@ -17,6 +18,7 @@ export default function PortfolioGrid() {
         {PROJECTS.slice(0, 3).map((project, i) => (
           <ProjectCard key={project.key} project={project} index={i} />
         ))}
+        <GridFiller count={3} />
       </div>
       <div className="text-center mt-8">
         <Link to="/portfolio" className="inline-flex items-center gap-1.5 text-primary font-bold text-sm">

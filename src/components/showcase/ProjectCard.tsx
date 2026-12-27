@@ -26,9 +26,9 @@ export function ProjectCover({ project, index = 0 }: { project: Project; index?:
       {project.desktop && (
         <img
           src={smallShot(project.desktop.src)}
-          loading={index ? 'lazy' : 'eager'}
+          fetchPriority={index ? 'low' : 'auto'}
           alt={`${project.name}: ${project.desktop.label} screen`}
-          className="absolute left-[5%] top-[12%] w-[90%] rounded-md border border-black/10 shadow-lg bg-white"
+          className="absolute left-[5%] top-[12%] w-[90%] rounded-md border border-black/10 shadow-lg bg-[#dfe8f5]"
         />
       )}
       <div className={`absolute inset-x-0 flex justify-center gap-[4%] ${project.desktop ? 'top-[40%]' : 'top-[12%]'}`}>
@@ -36,11 +36,11 @@ export function ProjectCover({ project, index = 0 }: { project: Project; index?:
           <img
             key={s.src}
             src={smallShot(s.src)}
-            loading={index ? 'lazy' : 'eager'}
+            fetchPriority={index ? 'low' : 'auto'}
             alt={`${project.name}: ${s.label} screen`}
             width={480}
             height={940}
-            className={`w-[25%] h-auto rounded-[8%/4%] border-[3px] border-[#111827] shadow-xl bg-white ${
+            className={`w-[25%] h-auto rounded-[8%/4%] border-[3px] border-[#111827] shadow-xl bg-[#dfe8f5] ${
               phones.length === 3 && i !== 1 ? 'mt-[6%]' : ''
             }`}
           />

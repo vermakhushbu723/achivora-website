@@ -22,6 +22,11 @@ export const REDIRECTS: Record<string, string> = {
   '/career': '/careers',
   '/services/ecommerce-development': '/industries/e-commerce-development',
   '/services/e-commerce-development': '/industries/e-commerce-development',
+  // Listed on the services page, but the pages live under /solutions.
+  '/services/crm-development': '/solutions/crm-development',
+  '/services/whatsapp-crm': '/solutions/whatsapp-crm',
+  '/services/custom-software-development': '/solutions/custom-software-development',
+  '/services/custom-erp-software': '/solutions/custom-erp-software',
   '/solutions/hrms-payroll': '/solutions/hr-management-system',
 };
 

@@ -37,7 +37,7 @@ export default function CareerPage() {
   });
 
   return (
-    <div className="animate-fade-in">
+    <div>
       <PageHero
         crumbs={[{ label: 'Careers' }]}
         title="Careers at Achivora"

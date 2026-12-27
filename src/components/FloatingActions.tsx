@@ -4,7 +4,7 @@ import { SiWhatsapp } from 'react-icons/si';
 import { Link } from '@tanstack/react-router';
 import { SITE } from '@/constants/site';
 
-const BAR_ITEM = 'flex items-center justify-center gap-2 h-[3.75rem] text-sm font-bold';
+const BAR_ITEM = 'flex items-center justify-center gap-2 h-12 text-sm font-bold';
 
 /**
  * Quick contact. Phones and tablets get a bottom bar (the site layout pads
@@ -25,7 +25,7 @@ export default function FloatingActions() {
     <>
       <nav
         aria-label="Quick contact"
-        className="lg:hidden fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 bg-surface border-t border-border pb-[env(safe-area-inset-bottom)] shadow-[0_-6px_20px_-10px_rgba(16,24,40,0.3)]"
+        className="xl:hidden fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 bg-surface border-t border-border pb-[env(safe-area-inset-bottom)] shadow-[0_-6px_20px_-10px_rgba(16,24,40,0.3)]"
       >
         <a href={SITE.phoneHref} className={`${BAR_ITEM} text-text-main`}>
           <Phone className="h-5 w-5 text-primary" />
@@ -41,7 +41,7 @@ export default function FloatingActions() {
         </Link>
       </nav>
 
-      <div className="hidden lg:flex fixed right-4 bottom-4 z-40 flex-col gap-3">
+      <div className="hidden xl:flex fixed right-4 bottom-4 z-40 flex-col gap-3">
         {showTop && (
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}

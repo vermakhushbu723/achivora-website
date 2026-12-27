@@ -30,7 +30,7 @@ export default function FAQPage() {
   });
 
   return (
-    <div className="animate-fade-in">
+    <div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: FAQ_SCHEMA }} />
 
       <PageHero

@@ -66,7 +66,7 @@ export const SITE = {
    * was empty, so they are left out until there is something to open.
    */
   social: {
-    facebook: 'https://www.facebook.com/profile.php?id=61595656210489',
+    facebook: 'https://www.facebook.com/people/Achivora/61595656210489/',
     instagram: 'https://www.instagram.com/achivora9026/',
   },
 };
@@ -106,7 +106,7 @@ export const FACTS = [
   { value: '2024', label: 'Building since' },
   { value: String(PROJECTS.length), label: 'Case studies to open' },
   { value: '2 days', label: 'To a written estimate' },
-  { value: '100%', label: 'Code owned by you' },
+  { value: 'Yours', label: 'Code, design and hosting' },
 ];
 
 /* ── Services (home page cards) ──────────────────────────────────────────── */

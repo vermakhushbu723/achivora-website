@@ -1,12 +1,13 @@
 import { ArrowRight } from 'lucide-react';
 import { Link } from '@tanstack/react-router';
-import { entriesIn, entryPath, type CatalogSection } from '@/data/catalog';
+import { entriesIn, findEntry, entryPath, type CatalogSection } from '@/data/catalog';
 import Art from '@/components/media/Art';
 import { icon } from '@/components/home/icons';
 import { Reveal, Section } from '@/components/home/Section';
 import BuildTogether from '@/components/home/BuildTogether';
 import { ProjectScreensSection } from '@/components/showcase/ProjectShowcase';
 import { PROJECTS } from '@/data/projects';
+import GridFiller from '@/components/home/GridFiller';
 import PageHero from '@/components/PageHero';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
@@ -29,14 +30,23 @@ const COPY: Record<CatalogSection, { title: string; description: string }> = {
 };
 
 /** Card grid listing one section of the catalogue. */
+/** Business software people look for under "services"; the pages live in solutions. */
+const SOFTWARE_SERVICES = [
+  'crm-development',
+  'whatsapp-crm',
+  'custom-software-development',
+  'custom-erp-software',
+].flatMap((slug) => findEntry('solutions', slug) ?? []);
+
 export default function CatalogIndex({ section }: { section: CatalogSection }) {
   const { title, description } = COPY[section];
-  const entries = entriesIn(section);
+  const entries =
+    section === 'services' ? [...entriesIn('services'), ...SOFTWARE_SERVICES] : entriesIn(section);
 
   usePageMeta({ title, description, path: `/${section}` });
 
   return (
-    <div className="animate-fade-in">
+    <div>
       <PageHero title={title} subtitle={description} />
 
       <Section band="canvas">
@@ -68,6 +78,7 @@ export default function CatalogIndex({ section }: { section: CatalogSection }) {
               </Reveal>
             );
           })}
+          <GridFiller count={entries.length} />
         </div>
       </Section>
 

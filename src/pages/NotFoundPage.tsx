@@ -25,7 +25,7 @@ export default function NotFoundPage() {
   ];
 
   return (
-    <div className="animate-fade-in">
+    <div>
       <section className="relative min-h-[80vh] flex items-center justify-center overflow-hidden bg-hero-gradient pt-12 pb-12">
         <HeroBackdrop />
         <div className="absolute inset-0 pointer-events-none overflow-hidden">

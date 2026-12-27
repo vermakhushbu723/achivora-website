@@ -46,11 +46,16 @@ export default function CatalogDetail({ entry }: { entry: CatalogEntry }) {
   );
 
   return (
-    <div className="animate-fade-in">
+    <div>
       <PageHero
         title={entry.title}
         subtitle={entry.description}
         crumbs={[{ label: sectionLabel, to: `/${entry.section}` }, { label: entry.label }]}
+        visual={
+          <div className="rounded-2xl overflow-hidden shadow-2xl aspect-[16/10]">
+            <Art scene={entry.scene} label={`Illustration for ${entry.title}`} />
+          </div>
+        }
       >
         <Link to="/contact" className="btn-white text-base px-8 py-3.5">
           Get a Free Consultation
@@ -60,13 +65,11 @@ export default function CatalogDetail({ entry }: { entry: CatalogEntry }) {
 
       {/* Overview and what is included */}
       <Section band="surface">
-        <div className="grid lg:grid-cols-2 gap-6 items-center mb-10">
+        <div className="grid lg:grid-cols-2 gap-6 lg:gap-12 mb-10">
           <Reveal variant="left">
             <h2 className="text-[1.6rem] sm:text-[2rem] md:text-[2.75rem] font-extrabold text-text-main leading-tight">
               {`${entry.label} by Achivora`}
             </h2>
-            <p className="mt-4 text-text-body leading-relaxed">{entry.intro}</p>
-
             {entry.merged.length > 0 && (
               <p className="mt-5 text-sm text-text-sub leading-relaxed">
                 <span className="font-semibold text-text-main">Also covers: </span>
@@ -76,7 +79,9 @@ export default function CatalogDetail({ entry }: { entry: CatalogEntry }) {
           </Reveal>
 
           <Reveal variant="right">
-            <div className="rounded-2xl overflow-hidden shadow-card-hover aspect-[16/10]">
+            <p className="text-text-body lg:text-lg leading-relaxed">{entry.intro}</p>
+            {/* Wide screens show this picture in the banner instead. */}
+            <div className="lg:hidden mt-6 rounded-2xl overflow-hidden shadow-card-hover aspect-[16/10]">
               <Art scene={entry.scene} label={`Illustration for ${entry.title}`} />
             </div>
           </Reveal>

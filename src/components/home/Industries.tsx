@@ -12,7 +12,7 @@ export default function Industries() {
         subtitle="Domain knowledge that means we are not learning your business on your budget"
       />
 
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 max-md:[&>:last-child:nth-child(odd)]:col-span-2">
         {entriesIn('industries').map((industry, i) => {
           const Icon = icon(industry.icon);
           return (

@@ -9,6 +9,7 @@ export default function PageHero({
   subtitle,
   crumbs,
   children,
+  visual,
 }: {
   title: ReactNode;
   subtitle?: string;
@@ -16,6 +17,8 @@ export default function PageHero({
   crumbs?: { label: string; to?: string }[];
   /** CTAs under the subtitle. */
   children?: ReactNode;
+  /** Picture beside the title on wide screens. */
+  visual?: ReactNode;
 }) {
   return (
     <section className="relative py-10 lg:py-12 overflow-hidden bg-hero-gradient">
@@ -42,6 +45,7 @@ export default function PageHero({
           </nav>
         )}
 
+        <div className={visual ? 'lg:grid lg:grid-cols-[1.15fr_1fr] lg:gap-12 lg:items-center' : undefined}>
         <div className="max-w-3xl">
           <h1 className="text-[2rem] sm:text-[2.6rem] lg:text-[3.25rem] font-extrabold text-white leading-[1.1]">
             {title}
@@ -50,6 +54,8 @@ export default function PageHero({
             <p className="mt-4 text-base md:text-[1.1875rem] text-white/85 leading-relaxed">{subtitle}</p>
           )}
           {children && <div className="flex flex-wrap gap-2.5 mt-6">{children}</div>}
+        </div>
+        {visual && <div className="hidden lg:block">{visual}</div>}
         </div>
       </div>
     </section>

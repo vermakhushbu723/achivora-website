@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { CheckCircle2 } from '@/components/BrandIcon';
-import type { Project } from '@/data/projects';
+import { smallShot, type Project } from '@/data/projects';
 import { Reveal, Section, SectionHeading } from '@/components/home/Section';
 
 type Shot = { src: string; label: string };
@@ -83,8 +83,8 @@ function Phone({ shot, onOpen }: { shot: Shot; onOpen: () => void }) {
       aria-label={`View ${shot.label} full size`}
     >
       <div className="rounded-[1.75rem] bg-[#111827] p-[5px] shadow-[0_18px_40px_-18px_rgba(16,24,40,0.55)] transition-transform duration-300 group-hover/phone:-translate-y-1.5">
-        <div className="relative rounded-[1.45rem] overflow-hidden bg-white aspect-[480/940]">
-          <img src={shot.src} alt={`${shot.label} screen`} loading="lazy" className="w-full h-full object-cover object-top" />
+        <div className="relative rounded-[1.45rem] overflow-hidden bg-[#dfe8f5] aspect-[480/940]">
+          <img src={shot.src} srcSet={`${smallShot(shot.src)} 320w, ${shot.src} 480w`} sizes="200px" alt={`${shot.label} screen`} loading="lazy" className="w-full h-full object-cover object-top" />
         </div>
       </div>
       <p className="mt-2.5 text-center text-sm font-semibold text-text-main">{shot.label}</p>
@@ -138,7 +138,7 @@ export function ProjectBlock({ project }: { project: Project }) {
                   <span className="w-2.5 h-2.5 rounded-full bg-[#febc2e]" />
                   <span className="w-2.5 h-2.5 rounded-full bg-[#28c840]" />
                 </div>
-                <img src={project.desktop.src} alt={project.desktop.label} loading="lazy" className="w-full bg-white" />
+                <img src={project.desktop.src} alt={project.desktop.label} width={1400} height={428} className="w-full h-auto bg-[#dfe8f5]" />
               </div>
               <p className="mt-2.5 text-center text-sm font-semibold text-text-main">{project.desktop.label}</p>
             </button>

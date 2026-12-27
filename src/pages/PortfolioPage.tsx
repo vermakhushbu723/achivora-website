@@ -1,6 +1,7 @@
 import { PROJECTS } from '@/data/projects';
 import { Section } from '@/components/home/Section';
 import BuildTogether from '@/components/home/BuildTogether';
+import GridFiller from '@/components/home/GridFiller';
 import PageHero from '@/components/PageHero';
 import ProjectCard from '@/components/showcase/ProjectCard';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -14,7 +15,7 @@ export default function PortfolioPage() {
   });
 
   return (
-    <div className="animate-fade-in">
+    <div>
       <PageHero
         title="Our Portfolio"
         subtitle="Apps and software we have built, shown with their own screens. Open any project for its case study."
@@ -26,6 +27,7 @@ export default function PortfolioPage() {
           {PROJECTS.map((project, i) => (
             <ProjectCard key={project.key} project={project} index={i} />
           ))}
+          <GridFiller count={PROJECTS.length} />
         </div>
       </Section>
 
