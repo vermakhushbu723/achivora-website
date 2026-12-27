@@ -41,6 +41,16 @@ export default function AboutPage() {
         title="About Achivora"
         crumbs={[{ label: 'About' }]}
         subtitle="A web, app and software development team in Noida, building digital products for businesses across India."
+        visual={
+          <dl className="grid grid-cols-2 gap-4">
+            {FACTS.map((s) => (
+              <div key={s.label} className="flex flex-col-reverse justify-end rounded-2xl bg-white/10 ring-1 ring-white/15 p-6">
+                <dt className="mt-1.5 text-sm text-white/80">{s.label}</dt>
+                <dd className="font-display text-4xl font-extrabold text-white">{s.value}</dd>
+              </div>
+            ))}
+          </dl>
+        }
       />
 
       <Section band="surface">
@@ -63,7 +73,8 @@ export default function AboutPage() {
 
             <p className="mt-4 text-sm font-semibold text-text-main">{`${SITE.legalName}, ${SITE.address}`}</p>
 
-            <dl className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-7">
+            {/* Wide screens show these in the banner instead. */}
+            <dl className="lg:hidden grid grid-cols-2 sm:grid-cols-4 gap-4 mt-7">
               {FACTS.map((s) => (
                 <div key={s.label}>
                   <dt className="sr-only">{s.label}</dt>

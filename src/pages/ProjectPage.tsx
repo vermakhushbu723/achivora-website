@@ -11,6 +11,10 @@ import { ProjectBlock } from '@/components/showcase/ProjectShowcase';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import NotFoundPage from './NotFoundPage';
 
+/** Shown on every case study, in the owner's own words. */
+const PRIVACY_NOTE =
+  'Client privacy ke kaaran is project ka live link share nahi kiya gaya hai. Project ki detail aur screenshots yahin diye gaye hain.';
+
 /** Case study for one shipped project. */
 export default function ProjectPage() {
   const { slug } = useParams({ strict: false }) as { slug?: string };
@@ -39,6 +43,7 @@ export default function ProjectPage() {
       <PageHero
         title={project.name}
         subtitle={project.summary}
+        note={!project.liveUrl && <span lang="hi-Latn">{PRIVACY_NOTE}</span>}
         crumbs={[{ label: 'Portfolio', to: '/portfolio' }, { label: project.name }]}
       >
         {project.liveUrl && (

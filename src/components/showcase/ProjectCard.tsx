@@ -14,13 +14,15 @@ const COVER = [
 /**
  * 16:10 cover made from the project's own screenshots. With both kinds it
  * shows the web screen and a phone together; an app without a web screen
- * shows three phones, and a website without phone screens stands alone.
+ * shows three phones, and a website without phone screens stands alone. An
+ * app with a single screen has two parts of that screen enlarged beside it.
  */
 export function ProjectCover({ project, index = 0 }: { project: Project; index?: number }) {
   // Splash screens say nothing about the product, so they never lead a cover.
   const phones = project.screens
     .filter((s) => !/splash/i.test(s.label))
     .slice(0, project.desktop ? 1 : 3);
+  const single = !project.desktop && phones.length === 1 ? phones[0] : undefined;
   const priority = index ? 'low' : 'auto';
 
   return (
@@ -41,6 +43,22 @@ export function ProjectCover({ project, index = 0 }: { project: Project; index?:
           />
         </div>
       )}
+      {single &&
+        (
+          [
+            ['left-[5%] top-[16%] aspect-[480/420]', '50% 14%'],
+            ['right-[5%] bottom-[14%] aspect-[480/350]', '50% 86%'],
+          ] as const
+        ).map(([place, objectPosition]) => (
+          <img
+            key={objectPosition}
+            src={single.src}
+            alt=""
+            fetchPriority="low"
+            style={{ objectPosition }}
+            className={`absolute w-[36%] object-cover rounded-lg border border-black/10 shadow-lg bg-[#dfe8f5] ${place}`}
+          />
+        ))}
       <div
         className={
           project.desktop

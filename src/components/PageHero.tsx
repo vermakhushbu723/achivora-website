@@ -9,6 +9,7 @@ export default function PageHero({
   subtitle,
   crumbs,
   children,
+  note,
   visual,
 }: {
   title: ReactNode;
@@ -17,6 +18,8 @@ export default function PageHero({
   crumbs?: { label: string; to?: string }[];
   /** CTAs under the subtitle. */
   children?: ReactNode;
+  /** Small print directly under the subtitle. */
+  note?: ReactNode;
   /** Picture beside the title on wide screens. */
   visual?: ReactNode;
 }) {
@@ -52,6 +55,9 @@ export default function PageHero({
           </h1>
           {subtitle && (
             <p className="mt-4 text-base md:text-[1.1875rem] text-white/85 leading-relaxed">{subtitle}</p>
+          )}
+          {note && (
+            <p className="mt-4 border-l-2 border-[#4fd1a0] pl-3.5 text-sm md:text-[15px] text-white/80 leading-relaxed">{note}</p>
           )}
           {children && <div className="flex flex-wrap gap-2.5 mt-6">{children}</div>}
         </div>
