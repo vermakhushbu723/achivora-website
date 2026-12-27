@@ -12,38 +12,53 @@ const COVER = [
 ];
 
 /**
- * 16:10 cover made from the project's own screenshots: the admin screen when
- * there is one, with up to three phone screens standing in front of it.
+ * 16:10 cover made from the project's own screenshots. With both kinds it
+ * shows the web screen and a phone together; an app without a web screen
+ * shows three phones, and a website without phone screens stands alone.
  */
 export function ProjectCover({ project, index = 0 }: { project: Project; index?: number }) {
-  // A website is best shown by its own page, uncovered.
   // Splash screens say nothing about the product, so they never lead a cover.
   const phones = project.screens
     .filter((s) => !/splash/i.test(s.label))
-    .slice(0, project.webScreens ? 0 : project.desktop ? 2 : 3);
+    .slice(0, project.desktop ? 1 : 3);
+  const priority = index ? 'low' : 'auto';
 
   return (
     <div className={`relative w-full h-full overflow-hidden bg-gradient-to-br ${COVER[index % COVER.length]}`}>
       {project.desktop && (
-        <img
-          src={smallShot(project.desktop.src)}
-          fetchPriority={index ? 'low' : 'auto'}
-          alt={`${project.name}: ${project.desktop.label} screen`}
-          className="absolute left-[5%] top-[12%] w-[90%] h-auto rounded-md border border-black/10 shadow-lg bg-[#dfe8f5]"
-        />
+        <div
+          className={`absolute left-[5%] top-1/2 -translate-y-1/2 aspect-[1400/750] overflow-hidden rounded-md border border-black/10 shadow-lg bg-[#dfe8f5] ${
+            phones.length ? 'w-[80%]' : 'w-[90%]'
+          }`}
+        >
+          <img
+            src={smallShot(project.desktop.src)}
+            fetchPriority={priority}
+            alt={`${project.name}: ${project.desktop.label} screen`}
+            width={1400}
+            height={project.desktop.height}
+            className="w-full h-full object-cover object-left-top"
+          />
+        </div>
       )}
-      <div className={`absolute inset-x-0 flex justify-center gap-[4%] ${project.desktop ? 'top-[40%]' : 'top-[12%]'}`}>
+      <div
+        className={
+          project.desktop
+            ? 'absolute right-[4%] bottom-[6%] w-[23%]'
+            : 'absolute inset-x-0 top-[12%] flex justify-center gap-[4%]'
+        }
+      >
         {phones.map((s, i) => (
           <img
             key={s.src}
             src={smallShot(s.src)}
-            fetchPriority={index ? 'low' : 'auto'}
+            fetchPriority={priority}
             alt={`${project.name}: ${s.label} screen`}
             width={480}
             height={940}
-            className={`w-[25%] h-auto rounded-[8%/4%] border-[3px] border-[#111827] shadow-xl bg-[#dfe8f5] ${
-              phones.length === 3 && i !== 1 ? 'mt-[6%]' : ''
-            }`}
+            className={`h-auto rounded-[8%/4%] border-[3px] border-[#111827] shadow-xl bg-[#dfe8f5] ${
+              project.desktop ? 'w-full' : 'w-[25%]'
+            } ${phones.length === 3 && i !== 1 ? 'mt-[6%]' : ''}`}
           />
         ))}
       </div>

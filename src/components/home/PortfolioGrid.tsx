@@ -5,7 +5,7 @@ import { ProjectCover } from '@/components/showcase/ProjectCard';
 import HeroBackdrop from '@/components/media/HeroBackdrop';
 
 /** Shown on the home page; the portfolio page has them all. */
-const FEATURED = ['iceclub', 'mybillwill', 'acharika', 'rai-group-erp', 'roomrd', 'gahna'].flatMap(
+const FEATURED = ['iceclub', 'mybillwill', 'subkamyaab', 'jyotessa', 'acharika', 'rai-group-erp'].flatMap(
   (key) => PROJECTS.find((p) => p.key === key) ?? [],
 );
 

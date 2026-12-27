@@ -1,0 +1,1 @@
+import{j as o}from"./index-BcjwAbIT.js";import{S as s}from"./SubmissionTable-DLY1vWB8.js";import"./inbox-CrAu0ff1.js";import"./chevron-left-BdhDU_oH.js";function n(){return o.jsx(s,{})}export{n as default};
