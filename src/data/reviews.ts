@@ -17,4 +17,7 @@ export const REVIEWS: readonly Review[] = [
   'Pratibha',
   'Pooja',
   'Monica',
+  'Ankush',
+  'Priyanshu',
+  'Aman',
 ].map((name) => ({ name, rating: 5 }));

@@ -10,7 +10,7 @@ export default function PortfolioPage() {
   usePageMeta({
     title: 'Portfolio — Websites, Apps & Software We Have Built',
     description:
-      'Real Achivora projects with real screenshots: an employee portal and CRM, a shopping app, a jobs marketplace, dealer order management and a WhatsApp campaign tool.',
+      'Real Achivora projects with real screenshots: online stores, a room and flatmate finder, an employee portal and CRM, a jobs marketplace, order management and a WhatsApp tool.',
     path: '/portfolio',
   });
 
@@ -18,7 +18,7 @@ export default function PortfolioPage() {
     <div>
       <PageHero
         title="Our Portfolio"
-        subtitle="Apps and software we have built, shown with their own screens. Open any project for its case study."
+        subtitle="Websites, apps and software we have built, shown with their own screens. Open any project for its case study."
         crumbs={[{ label: 'Portfolio' }]}
       />
 

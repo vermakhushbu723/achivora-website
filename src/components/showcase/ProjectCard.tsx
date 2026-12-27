@@ -28,7 +28,7 @@ export function ProjectCover({ project, index = 0 }: { project: Project; index?:
           src={smallShot(project.desktop.src)}
           fetchPriority={index ? 'low' : 'auto'}
           alt={`${project.name}: ${project.desktop.label} screen`}
-          className="absolute left-[5%] top-[12%] w-[90%] rounded-md border border-black/10 shadow-lg bg-[#dfe8f5]"
+          className="absolute left-[5%] top-[12%] w-[90%] h-auto rounded-md border border-black/10 shadow-lg bg-[#dfe8f5]"
         />
       )}
       <div className={`absolute inset-x-0 flex justify-center gap-[4%] ${project.desktop ? 'top-[40%]' : 'top-[12%]'}`}>

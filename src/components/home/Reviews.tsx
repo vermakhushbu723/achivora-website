@@ -8,9 +8,9 @@ export default function Reviews() {
   return (
     <Section id="reviews" band="surface">
       <SectionHeading title="Rated 5 stars by our clients" subtitle="Ratings our clients sent us by message." />
-      <ul className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mb-8">
+      <ul className="flex flex-wrap justify-center gap-3 sm:gap-5 mb-8">
         {REVIEWS.map((r) => (
-          <li key={r.name} className="surface-card p-4 sm:p-6 text-center">
+          <li key={r.name} className="surface-card w-[calc(50%-0.375rem)] sm:w-[calc(33.333%-0.85rem)] lg:w-[calc(25%-0.95rem)] p-4 sm:p-6 text-center">
             <p className="font-bold text-text-main sm:text-lg">{r.name}</p>
             <p className="mt-2 flex justify-center gap-1" role="img" aria-label={`${r.rating} out of 5 stars`}>
               {Array.from({ length: r.rating }, (_, i) => (

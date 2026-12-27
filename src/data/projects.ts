@@ -1,5 +1,7 @@
+type WideShot = { src: string; label: string; height: number };
+
 /**
- * Real apps Achivora has shipped, with screenshots from the live builds.
+ * Real apps and websites Achivora has built, with their own screenshots.
  * Each project lists the catalogue slugs it is shown on; the Industries index
  * shows all of them. Screenshots live in public/showcase/projects and have
  * any customer names, phone numbers, GST numbers and addresses blurred.
@@ -12,8 +14,10 @@ export interface Project {
   platforms: string[];
   highlights: string[];
   screens: { src: string; label: string }[];
-  /** Optional wide admin/web screenshot. */
-  desktop?: { src: string; label: string };
+  /** Optional wide admin/web screenshot, with its pixel height at 1400 wide. */
+  desktop?: WideShot;
+  /** More wide screenshots, for projects that are websites. */
+  webScreens?: WideShot[];
   slugs: string[];
   /* Case-study facts only the client or owner can confirm. A section shows on
      the page once its field is filled in; nothing here is ever guessed. */
@@ -22,6 +26,8 @@ export interface Project {
   result?: string;
   liveUrl?: string;
 }
+
+const wide = (file: string, label: string, height: number): WideShot => ({ ...shot(file, label), height });
 
 const shot = (file: string, label: string) => ({ src: `/showcase/projects/${file}.webp`, label });
 
@@ -46,7 +52,7 @@ export const PROJECTS: Project[] = [
       shot('employee-portal-2', 'Assigned work'),
       shot('employee-portal-5', 'App menu'),
     ],
-    desktop: shot('employee-portal-admin', 'Admin dashboard'),
+    desktop: wide('employee-portal-admin', 'Admin dashboard', 428),
     slugs: ['custom-software-development', 'hr-management-system', 'crm-development', 'whatsapp-crm', 'finance-insurance', 'small-business-website-design'],
   },
   {
@@ -96,6 +102,69 @@ export const PROJECTS: Project[] = [
       shot('subkamyaab-5', 'Chat'),
     ],
     slugs: ['on-demand-app-development', 'software-product-development', 'mobile-app-development'],
+  },
+  {
+    key: 'acharika',
+    name: 'Acharika',
+    industry: 'E-commerce · Homemade Pickles',
+    summary:
+      'An online store for homemade pickles with product search, combo packs, a shopping cart and order tracking. Traditional flavours meet modern web design.',
+    platforms: ['Website'],
+    highlights: [
+      'Shop menu, combo packs and product search',
+      'Shopping cart and secure checkout',
+      'Order tracking page for customers',
+      'Food pairing and "how it is made" sections in Hinglish',
+    ],
+    screens: [],
+    desktop: wide('acharika-1', 'Acharika home page', 691),
+    webScreens: [
+      wide('acharika-3', 'Food pairing guide', 694),
+      wide('acharika-2', 'How the pickle is made', 682),
+    ],
+    slugs: ['e-commerce-development', 'small-business-website-design', 'web-development', 'web-design'],
+  },
+  {
+    key: 'gahna',
+    name: 'Gahna',
+    industry: 'E-commerce · Jewellery',
+    summary:
+      'A jewellery store website with gold, diamond and bridal collections, category browsing, wishlist and shopping bag.',
+    platforms: ['Website'],
+    highlights: [
+      'Menu by gold, diamond, bridal and gifting',
+      'Category pages for necklaces, earrings, rings, bangles and bracelets',
+      'New arrivals with metal type, price and discount on every card',
+      'Search, customer account, wishlist and bag',
+    ],
+    screens: [],
+    desktop: wide('gahna-1', 'Gahna home page', 620),
+    webScreens: [
+      wide('gahna-2', 'Shop by category', 623),
+      wide('gahna-3', 'New arrivals', 623),
+    ],
+    slugs: ['e-commerce-development', 'web-development', 'web-design'],
+  },
+  {
+    key: 'roomrd',
+    name: 'ROOMRD',
+    industry: 'Rooms & Flatmates',
+    summary:
+      'A room and flatmate finder where people explore available rooms, check rent and details, match with a flatmate and chat in the app.',
+    platforms: ['Mobile app', 'Installable web app'],
+    highlights: [
+      'Rooms with monthly rent, area, furnishing and bathroom details',
+      'Match percentage based on lifestyle, such as food, sleep and pets',
+      'Like or skip profiles, with a match when both sides agree',
+      'In-app chat, plus location and filter options',
+    ],
+    screens: [
+      shot('roomrd-2', 'Discover rooms'),
+      shot('roomrd-1', 'Welcome'),
+      shot('roomrd-3', 'Match'),
+      shot('roomrd-4', 'Chat'),
+    ],
+    slugs: ['real-estate-web-development', 'mobile-app-development', 'on-demand-app-development'],
   },
   {
     key: 'dealer-orders',

@@ -12,13 +12,13 @@ export default function PortfolioGrid() {
       <SectionHeading
         eyebrow="Our Work"
         title="Real projects, real screens"
-        subtitle="Every picture below is a screenshot from an app we built. Open one to see how it works."
+        subtitle="Every picture below is a screenshot from an app or website we built. Open one to see how it works."
       />
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {PROJECTS.slice(0, 3).map((project, i) => (
+        {PROJECTS.slice(0, 6).map((project, i) => (
           <ProjectCard key={project.key} project={project} index={i} />
         ))}
-        <GridFiller count={3} />
+        <GridFiller count={6} />
       </div>
       <div className="text-center mt-8">
         <Link to="/portfolio" className="inline-flex items-center gap-1.5 text-primary font-bold text-sm">

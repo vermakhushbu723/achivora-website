@@ -92,8 +92,40 @@ function Phone({ shot, onOpen }: { shot: Shot; onOpen: () => void }) {
   );
 }
 
+/** Wide screenshot inside a browser window frame. */
+function Browser({ shot, onOpen }: { shot: Shot & { height: number }; onOpen: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      className="group/desk self-center text-left"
+      aria-label={`View ${shot.label} full size`}
+    >
+      <div className="rounded-xl border border-border bg-[#111827] shadow-[0_18px_40px_-18px_rgba(16,24,40,0.55)] overflow-hidden transition-transform duration-300 group-hover/desk:-translate-y-1">
+        <div className="flex gap-1.5 px-3 py-2">
+          <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f57]" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#febc2e]" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#28c840]" />
+        </div>
+        <img
+          src={shot.src}
+          srcSet={`${smallShot(shot.src)} 800w, ${shot.src} 1400w`}
+          sizes="(min-width: 1024px) 600px, 92vw"
+          alt={`${shot.label} screen`}
+          loading="lazy"
+          width={1400}
+          height={shot.height}
+          className="w-full h-auto bg-[#dfe8f5]"
+        />
+      </div>
+      <p className="mt-2.5 text-center text-sm font-semibold text-text-main">{shot.label}</p>
+    </button>
+  );
+}
+
 export function ProjectBlock({ project }: { project: Project }) {
-  const all: Shot[] = project.desktop ? [project.desktop, ...project.screens] : project.screens;
+  const web = project.webScreens ?? [];
+  const all: Shot[] = [...(project.desktop ? [project.desktop] : []), ...web, ...project.screens];
   const [open, setOpen] = useState<number | null>(null);
 
   return (
@@ -126,31 +158,26 @@ export function ProjectBlock({ project }: { project: Project }) {
           </div>
 
           {project.desktop && (
-            <button
-              type="button"
-              onClick={() => setOpen(0)}
-              className="group/desk self-center text-left"
-              aria-label={`View ${project.desktop.label} full size`}
-            >
-              <div className="rounded-xl border border-border bg-[#111827] shadow-[0_18px_40px_-18px_rgba(16,24,40,0.55)] overflow-hidden transition-transform duration-300 group-hover/desk:-translate-y-1">
-                <div className="flex gap-1.5 px-3 py-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f57]" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#febc2e]" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#28c840]" />
-                </div>
-                <img src={project.desktop.src} alt={project.desktop.label} width={1400} height={428} className="w-full h-auto bg-[#dfe8f5]" />
-              </div>
-              <p className="mt-2.5 text-center text-sm font-semibold text-text-main">{project.desktop.label}</p>
-            </button>
+            <Browser shot={project.desktop} onOpen={() => setOpen(0)} />
           )}
         </div>
 
+        {web.length > 0 && (
+          <div className="mt-7 grid sm:grid-cols-2 gap-5">
+            {web.map((s) => (
+              <Browser key={s.src} shot={s} onOpen={() => setOpen(all.indexOf(s))} />
+            ))}
+          </div>
+        )}
+
         {/* Phone screens: swipe on mobile, scroll on desktop */}
-        <div className="mt-7 -mx-5 sm:-mx-7 px-5 sm:px-7 flex gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory pb-3 [scrollbar-width:thin]">
-          {project.screens.map((s, i) => (
-            <Phone key={s.src} shot={s} onOpen={() => setOpen(project.desktop ? i + 1 : i)} />
-          ))}
-        </div>
+        {project.screens.length > 0 && (
+          <div className="mt-7 -mx-5 sm:-mx-7 px-5 sm:px-7 flex gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory pb-3 [scrollbar-width:thin]">
+            {project.screens.map((s) => (
+              <Phone key={s.src} shot={s} onOpen={() => setOpen(all.indexOf(s))} />
+            ))}
+          </div>
+        )}
       </article>
 
       {open !== null && <Lightbox shots={all} start={open} onClose={() => setOpen(null)} />}

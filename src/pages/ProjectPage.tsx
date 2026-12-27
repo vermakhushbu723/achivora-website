@@ -25,6 +25,9 @@ export default function ProjectPage() {
   if (!project) return <NotFoundPage />;
 
   const related = CATALOG.filter((e) => project.slugs.includes(e.slug));
+  // The next four in the list, wrapping round, so every project gets linked.
+  const at = PROJECTS.indexOf(project);
+  const more = [...PROJECTS.slice(at + 1), ...PROJECTS.slice(0, at)].slice(0, 4);
   const story = [
     { title: 'Client', text: project.client },
     { title: 'The problem', text: project.problem },
@@ -91,7 +94,9 @@ export default function ProjectPage() {
       <Section band="surface">
         <SectionHeading title="More projects" />
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {PROJECTS.map((p, i) => (p.key === project.key ? null : <ProjectCard key={p.key} project={p} index={i} />))}
+          {more.map((p) => (
+            <ProjectCard key={p.key} project={p} index={PROJECTS.indexOf(p)} />
+          ))}
         </div>
       </Section>
 
