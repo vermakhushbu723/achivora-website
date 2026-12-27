@@ -1,0 +1,1 @@
+import{j as t}from"./index-S7xe3W7R.js";import{S as o}from"./SubmissionTable-CVS7SgDc.js";import"./inbox-DP9gi-cO.js";import"./chevron-left-B2DTdunv.js";function a(){return t.jsx(o,{formType:"contact"})}export{a as default};

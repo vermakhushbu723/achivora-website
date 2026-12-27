@@ -93,7 +93,7 @@ export default function ProjectPage() {
 
       <Section band="surface">
         <SectionHeading title="More projects" />
-        <div className="grid sm:grid-cols-2 gap-5 lg:gap-6 max-w-4xl mx-auto">
+        <div className="grid sm:grid-cols-2 gap-5 lg:gap-6">
           {more.map((p) => (
             <ProjectCard key={p.key} project={p} index={PROJECTS.indexOf(p)} />
           ))}

@@ -16,7 +16,7 @@ function FeaturedCard({ project, index }: { project: Project; index: number }) {
       to={projectPath(project)}
       className="group snap-start shrink-0 w-[82%] sm:w-auto flex flex-col rounded-2xl p-2 bg-white/[0.07] ring-1 ring-white/15 transition duration-300 hover:-translate-y-1.5 hover:bg-white/[0.12] hover:ring-[#4fd1a0]/70 hover:shadow-[0_24px_50px_-20px_rgba(47,191,138,0.55)]"
     >
-      <span className="block aspect-[16/10] rounded-xl overflow-hidden">
+      <span className="block aspect-[16/10] lg:aspect-[2/1] rounded-xl overflow-hidden">
         <span className="block h-full transition-transform duration-500 group-hover:scale-[1.05]">
           <ProjectCover project={project} index={index} />
         </span>
@@ -56,7 +56,7 @@ export default function PortfolioGrid() {
           </p>
         </div>
 
-        <div className="mt-7 lg:mt-9 -mx-4 px-4 sm:mx-auto sm:px-0 sm:max-w-4xl flex sm:grid sm:grid-cols-2 gap-4 lg:gap-5 overflow-x-auto sm:overflow-visible snap-x snap-mandatory scroll-px-4 py-2 sm:py-0 [scrollbar-width:none]">
+        <div className="mt-7 lg:mt-9 -mx-4 px-4 sm:mx-0 sm:px-0 flex sm:grid sm:grid-cols-2 gap-4 lg:gap-6 overflow-x-auto sm:overflow-visible snap-x snap-mandatory scroll-px-4 py-2 sm:py-0 [scrollbar-width:none]">
           {FEATURED.map((project, i) => (
             <FeaturedCard key={project.key} project={project} index={i} />
           ))}

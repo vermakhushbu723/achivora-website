@@ -23,7 +23,7 @@ export default function PortfolioPage() {
       />
 
       <Section band="canvas">
-        <div className="grid sm:grid-cols-2 gap-5 lg:gap-6 max-w-4xl mx-auto">
+        <div className="grid sm:grid-cols-2 gap-5 lg:gap-6">
           {PROJECTS.map((project, i) => (
             <ProjectCard key={project.key} project={project} index={i} />
           ))}

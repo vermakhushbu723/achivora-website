@@ -28,7 +28,7 @@ export function ProjectCover({ project, index = 0 }: { project: Project; index?:
       {project.desktop && (
         <div
           className={`absolute left-[5%] top-1/2 -translate-y-1/2 aspect-[1400/750] overflow-hidden rounded-md border border-black/10 shadow-lg bg-[#dfe8f5] ${
-            phones.length ? 'w-[80%]' : 'w-[90%]'
+            phones.length ? 'w-[80%] lg:w-[74%]' : 'w-[90%] lg:w-[84%] lg:left-[8%]'
           }`}
         >
           <img
@@ -44,7 +44,7 @@ export function ProjectCover({ project, index = 0 }: { project: Project; index?:
       <div
         className={
           project.desktop
-            ? 'absolute right-[4%] bottom-[6%] w-[23%]'
+            ? 'absolute right-[4%] bottom-[6%] w-[23%] lg:w-[21%]'
             : 'absolute inset-x-0 top-[12%] flex justify-center gap-[4%]'
         }
       >
@@ -70,7 +70,7 @@ export function ProjectCover({ project, index = 0 }: { project: Project; index?:
 export default function ProjectCard({ project, index = 0 }: { project: Project; index?: number }) {
   return (
     <Link to={projectPath(project)} className="surface-card h-full overflow-hidden flex flex-col group">
-      <span className="block aspect-[16/10]">
+      <span className="block aspect-[16/10] lg:aspect-[2/1]">
         <ProjectCover project={project} index={index} />
       </span>
       <span className="p-5 flex-1 flex flex-col">
