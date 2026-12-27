@@ -86,6 +86,33 @@ export const PROJECTS: Project[] = [
     slugs: ['mobile-app-development', 'on-demand-app-development', 'transportation-logistics', 'custom-software-development'],
   },
   {
+    key: 'rai-group-erp',
+    name: 'Rai Group ERP',
+    industry: 'Custom Software · Multi-company ERP',
+    summary:
+      'Custom ERP software that runs several manufacturing and bullion companies from one login, covering production, stock, dispatch, accounts and staff.',
+    platforms: ['Web software', 'Installable web app'],
+    highlights: [
+      'One dashboard for all companies, with new companies added any time',
+      'Production, stock and warehouse, sales, dispatch and bag tracking',
+      'Customer ledgers with credit limits, payments, purchases and expenses',
+      'Employee and gold bullion records, on desktop and phone',
+    ],
+    screens: [
+      shot('rai-erp-app-1', 'Dashboard on phone'),
+      shot('rai-erp-app-2', 'Sales & dispatch'),
+      shot('rai-erp-app-3', 'Customers'),
+      shot('rai-erp-app-4', 'Companies'),
+      shot('rai-erp-app-5', 'Add customer'),
+    ],
+    desktop: wide('rai-erp-admin', 'Group dashboard', 748),
+    webScreens: [
+      wide('rai-erp-customers', 'Customers and credit limits', 748),
+      wide('rai-erp-stock', 'Add stock item', 748),
+    ],
+    slugs: ['custom-software-development', 'custom-erp-software', 'manufacturing-website-design'],
+  },
+  {
     key: 'jyotessa',
     name: 'Jyotessa',
     industry: 'E-commerce · Handmade Candles',

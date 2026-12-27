@@ -5,7 +5,7 @@ import ProjectCard from '@/components/showcase/ProjectCard';
 import { Section, SectionHeading } from './Section';
 
 /** Shown on the home page; the portfolio page has them all. */
-const FEATURED = ['iceclub', 'acharika', 'roomrd', 'gahna'].flatMap(
+const FEATURED = ['iceclub', 'rai-group-erp', 'acharika', 'roomrd'].flatMap(
   (key) => PROJECTS.find((p) => p.key === key) ?? [],
 );
 

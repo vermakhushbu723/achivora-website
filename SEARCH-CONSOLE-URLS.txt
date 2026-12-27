@@ -1,4 +1,4 @@
-Achivora - all indexable URLs (114)
+Achivora - all indexable URLs (115)
 
 The sitemap at https://achivora.com/sitemap.xml submits every URL below
 to Google automatically. Search Console's 'Request Indexing' button is
@@ -65,6 +65,7 @@ https://achivora.com/industries/small-business-website-design
 == Case studies (5) ==
 https://achivora.com/portfolio/employee-portal
 https://achivora.com/portfolio/iceclub
+https://achivora.com/portfolio/rai-group-erp
 https://achivora.com/portfolio/jyotessa
 https://achivora.com/portfolio/subkamyaab
 https://achivora.com/portfolio/acharika
