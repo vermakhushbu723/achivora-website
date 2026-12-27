@@ -185,11 +185,11 @@ export function ProjectBlock({ project }: { project: Project }) {
   );
 }
 
-/** "Real apps we built" band: one block per shipped project. */
+/** "Projects we have built" band: one block per shipped project. */
 export function ProjectScreensSection({
   projects,
-  title = 'Real apps we have built',
-  subtitle = 'Screens from apps we built. Tap any screen to see it full size.',
+  title = 'Projects we have built',
+  subtitle = 'Screens from our projects. Open any screen to see it full size.',
 }: {
   projects: Project[];
   title?: string;

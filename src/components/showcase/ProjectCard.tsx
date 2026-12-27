@@ -16,10 +16,11 @@ const COVER = [
  * there is one, with up to three phone screens standing in front of it.
  */
 export function ProjectCover({ project, index = 0 }: { project: Project; index?: number }) {
+  // A website is best shown by its own page, uncovered.
   // Splash screens say nothing about the product, so they never lead a cover.
   const phones = project.screens
     .filter((s) => !/splash/i.test(s.label))
-    .slice(0, project.desktop ? 2 : 3);
+    .slice(0, project.webScreens ? 0 : project.desktop ? 2 : 3);
 
   return (
     <div className={`relative w-full h-full overflow-hidden bg-gradient-to-br ${COVER[index % COVER.length]}`}>

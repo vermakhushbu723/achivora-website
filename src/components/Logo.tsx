@@ -10,8 +10,11 @@
 
 import { useTheme } from 'next-themes';
 
-const LOCKUP = '/logo.webp';
-const LOCKUP_DARK = '/logo-dark.webp';
+// Small copies: under Vite's 4 KB limit they are built into the page itself, so
+// the logo needs no download and is there on the first paint. Keep them small.
+import LOCKUP from '@/assets/logo.webp';
+import LOCKUP_DARK from '@/assets/logo-dark.webp';
+
 const MARK = '/logo-mark.png';
 
 /** Square glyph on its own — favicon-sized slots, avatars, tight bars. */
@@ -70,7 +73,7 @@ export default function Logo({
       height={291}
       className={`${height} w-auto object-contain ${className}`}
       loading="eager"
-      decoding="async"
+      decoding="sync"
     />
   );
 }

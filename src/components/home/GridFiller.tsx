@@ -4,12 +4,12 @@ import { CTA_LABEL } from '@/constants/site';
 
 /**
  * Invitation card that completes the last row of a 2-column (tablet) and
- * 3-column (desktop) card grid. It renders only at the widths where `count`
+ * 3-column (desktop) card grid, or of one that stays at 2 `columns`. It renders only at the widths where `count`
  * cards would otherwise leave an empty cell.
  */
-export default function GridFiller({ count }: { count: number }) {
+export default function GridFiller({ count, columns = 3 }: { count: number; columns?: 2 | 3 }) {
   const tablet = count % 2 ? 'sm:flex' : '';
-  const desktop = ['lg:hidden', 'lg:flex lg:col-span-2', 'lg:flex'][count % 3];
+  const desktop = columns === 2 ? '' : ['lg:hidden', 'lg:flex lg:col-span-2', 'lg:flex'][count % 3];
 
   return (
     <Link

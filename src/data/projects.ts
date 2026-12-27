@@ -108,21 +108,25 @@ export const PROJECTS: Project[] = [
     name: 'Acharika',
     industry: 'E-commerce · Homemade Pickles',
     summary:
-      'An online store for homemade pickles with product search, combo packs, a shopping cart and order tracking. Traditional flavours meet modern web design.',
-    platforms: ['Website'],
+      'An online store and app for homemade pickles with product search, combo packs, a shopping cart and order tracking. Traditional flavours meet modern web design.',
+    platforms: ['Website', 'Mobile app'],
     highlights: [
       'Shop menu, combo packs and product search',
-      'Shopping cart and secure checkout',
-      'Order tracking page for customers',
+      'Checkout without an account, plus WhatsApp support',
+      'Shopping cart and order tracking',
       'Food pairing and "how it is made" sections in Hinglish',
     ],
-    screens: [],
+    screens: [
+      shot('acharika-app-1', 'App home'),
+      shot('acharika-app-2', 'Food pairing in the app'),
+      shot('acharika-app-3', 'Process in the app'),
+    ],
     desktop: wide('acharika-1', 'Acharika home page', 691),
     webScreens: [
       wide('acharika-3', 'Food pairing guide', 694),
       wide('acharika-2', 'How the pickle is made', 682),
     ],
-    slugs: ['e-commerce-development', 'small-business-website-design', 'web-development', 'web-design'],
+    slugs: ['e-commerce-development', 'mobile-app-development', 'small-business-website-design', 'web-development', 'web-design'],
   },
   {
     key: 'gahna',

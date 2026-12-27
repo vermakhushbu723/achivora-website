@@ -13,9 +13,9 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 
 const COPY: Record<CatalogSection, { title: string; description: string }> = {
   services: {
-    title: 'Web, App & Digital Marketing Services',
+    title: 'Web, App, CRM & Digital Marketing Services',
     description:
-      'Website development, mobile apps, UI/UX design, SEO, digital marketing and cloud services for businesses across India.',
+      'Website and mobile app development, CRM, WhatsApp CRM, custom software, UI/UX design, SEO, digital marketing and cloud for businesses across India.',
   },
   solutions: {
     title: 'Business Software & AI Solutions',
@@ -29,7 +29,6 @@ const COPY: Record<CatalogSection, { title: string; description: string }> = {
   },
 };
 
-/** Card grid listing one section of the catalogue. */
 /** Business software people look for under "services"; the pages live in solutions. */
 const SOFTWARE_SERVICES = [
   'crm-development',
@@ -38,6 +37,7 @@ const SOFTWARE_SERVICES = [
   'custom-erp-software',
 ].flatMap((slug) => findEntry('solutions', slug) ?? []);
 
+/** Card grid listing one section of the catalogue. */
 export default function CatalogIndex({ section }: { section: CatalogSection }) {
   const { title, description } = COPY[section];
   const entries =
@@ -85,7 +85,7 @@ export default function CatalogIndex({ section }: { section: CatalogSection }) {
       {section === 'industries' && (
         <ProjectScreensSection
           projects={PROJECTS}
-          title="Real apps we built across industries"
+          title="Apps and websites we built across industries"
         />
       )}
 

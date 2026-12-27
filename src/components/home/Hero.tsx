@@ -40,7 +40,7 @@ export default function Hero() {
           </div>
 
           <p className="mt-4 text-sm text-white/85">
-            {`${PROJECTS.length} real projects to open. Written estimate in 2 working days.`}
+            {`${PROJECTS.length} projects to open. Written estimate in 2 working days.`}
             {offerIsLive() && (
               <>
                 {' '}

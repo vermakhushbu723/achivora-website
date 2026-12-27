@@ -10,7 +10,7 @@ export default function PortfolioPage() {
   usePageMeta({
     title: 'Portfolio — Websites, Apps & Software We Have Built',
     description:
-      'Real Achivora projects with real screenshots: online stores, a room and flatmate finder, an employee portal and CRM, a jobs marketplace, order management and a WhatsApp tool.',
+      'Achivora projects shown with their own screenshots: online stores, a room and flatmate finder, an employee portal and CRM, a jobs marketplace, order management and a WhatsApp tool.',
     path: '/portfolio',
   });
 
@@ -23,11 +23,11 @@ export default function PortfolioPage() {
       />
 
       <Section band="canvas">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid sm:grid-cols-2 gap-6 lg:gap-8">
           {PROJECTS.map((project, i) => (
             <ProjectCard key={project.key} project={project} index={i} />
           ))}
-          <GridFiller count={PROJECTS.length} />
+          <GridFiller count={PROJECTS.length} columns={2} />
         </div>
       </Section>
 

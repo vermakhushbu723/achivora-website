@@ -11,6 +11,7 @@ import ThemeToggle from './ThemeToggle';
 const MENU_INTRO: Record<string, string> = {
   Services: 'Websites, mobile apps, AI and custom software, designed, built and supported by one in-house team.',
   Industries: 'Software shaped around how your industry actually works, from first sketch to scale.',
+  Portfolio: 'Websites, apps and software we have built, shown with their own screens.',
 };
 
 /** Utility links in the slim strip above the main bar. */
@@ -202,7 +203,7 @@ export default function Header() {
                     to={menu.path} onClick={closeMenus}
                     className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-primary group"
                   >
-                    View all {menu.label.toLowerCase()}
+                    {menu.viewAll ?? `View all ${menu.label.toLowerCase()}`}
                     <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
                   </Link>
                 </div>
@@ -281,7 +282,7 @@ export default function Header() {
                         to={menu.path} onClick={closeMenus}
                         className="mx-3 my-1 text-primary text-sm font-bold text-left inline-flex items-center gap-1.5"
                       >
-                        View all {menu.label.toLowerCase()}
+                        {menu.viewAll ?? `View all ${menu.label.toLowerCase()}`}
                         <ArrowRight className="h-3.5 w-3.5" />
                       </Link>
                     </div>
