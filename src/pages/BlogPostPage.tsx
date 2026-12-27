@@ -1,17 +1,18 @@
 import { ArrowLeft, ArrowRight, ChevronRight } from 'lucide-react';
-import { CalendarDays, Clock } from '@/components/ColorIcon';
-import { useNavigate, useParams } from '@tanstack/react-router';
+import { CalendarDays, Clock } from '@/components/BrandIcon';
+import { Link, useParams } from '@tanstack/react-router';
 import { BLOG_POSTS } from '@/data/blog';
+import { postMeta } from '@/data/postMeta';
+import Art from '@/components/media/Art';
+import { ORIGIN, useJsonLd } from '@/lib/jsonLd';
 import { Reveal, Section, SectionHeading } from '@/components/home/Section';
 import BuildTogether from '@/components/home/BuildTogether';
 import NotFoundPage from './NotFoundPage';
 import HeroBackdrop from '@/components/media/HeroBackdrop';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
-type NavigateFn = ReturnType<typeof useNavigate>;
-
 /** Render inline markdown: [text](url) links and **bold**. */
-function renderInline(text: string, navigate: NavigateFn): React.ReactNode[] {
+function renderInline(text: string): React.ReactNode[] {
   const nodes: React.ReactNode[] = [];
   const pattern = /\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*/;
   let remaining = text;
@@ -28,17 +29,9 @@ function renderInline(text: string, navigate: NavigateFn): React.ReactNode[] {
       const url = m[2];
       if (url.startsWith('/')) {
         nodes.push(
-          <a
-            key={key++}
-            href={url}
-            onClick={(e) => {
-              e.preventDefault();
-              navigate({ to: url });
-            }}
-            className="text-primary font-medium hover:underline"
-          >
+          <Link key={key++} to={url} className="text-primary font-medium hover:underline">
             {label}
-          </a>,
+          </Link>,
         );
       } else {
         nodes.push(
@@ -69,24 +62,22 @@ function renderInline(text: string, navigate: NavigateFn): React.ReactNode[] {
 function BlogBlock({
   block,
   lead,
-  navigate,
 }: {
   block: string;
   lead: boolean;
-  navigate: NavigateFn;
 }) {
   const text = block.trim();
   if (text.startsWith('## ')) {
     return (
       <h2 className="text-2xl font-bold text-text-main mt-10 mb-4 leading-snug">
-        {renderInline(text.slice(3), navigate)}
+        {renderInline(text.slice(3))}
       </h2>
     );
   }
   if (text.startsWith('### ')) {
     return (
       <h3 className="text-lg font-semibold text-text-main mt-8 mb-3">
-        {renderInline(text.slice(4), navigate)}
+        {renderInline(text.slice(4))}
       </h3>
     );
   }
@@ -95,7 +86,7 @@ function BlogBlock({
     return (
       <ul className="list-disc pl-6 mb-6 space-y-2 text-text-body leading-relaxed">
         {items.map((it, j) => (
-          <li key={j}>{renderInline(it, navigate)}</li>
+          <li key={j}>{renderInline(it)}</li>
         ))}
       </ul>
     );
@@ -105,7 +96,7 @@ function BlogBlock({
     return (
       <ol className="list-decimal pl-6 mb-6 space-y-2 text-text-body leading-relaxed">
         {items.map((it, j) => (
-          <li key={j}>{renderInline(it, navigate)}</li>
+          <li key={j}>{renderInline(it)}</li>
         ))}
       </ol>
     );
@@ -121,7 +112,7 @@ function BlogBlock({
             <tr>
               {head.map((cell, j) => (
                 <th key={j} scope="col" className="px-4 py-3 font-semibold">
-                  {renderInline(cell, navigate)}
+                  {renderInline(cell)}
                 </th>
               ))}
             </tr>
@@ -131,7 +122,7 @@ function BlogBlock({
               <tr key={r} className="border-t border-border align-top">
                 {row.map((cell, j) => (
                   <td key={j} className="px-4 py-3">
-                    {renderInline(cell, navigate)}
+                    {renderInline(cell)}
                   </td>
                 ))}
               </tr>
@@ -149,23 +140,42 @@ function BlogBlock({
           : 'text-text-body leading-relaxed mb-6'
       }
     >
-      {renderInline(text, navigate)}
+      {renderInline(text)}
     </p>
   );
 }
 
 export default function BlogPostPage() {
   const { slug } = useParams({ strict: false }) as { slug?: string };
-  const navigate = useNavigate();
   const post = BLOG_POSTS.find((p) => p.slug === slug);
 
   usePageMeta({
     title: post?.title ?? 'Article not found',
     description: post?.excerpt ?? '',
-    path: `/insights/${slug ?? ''}`,
+    path: `/blog/${slug ?? ''}`,
   });
 
+  useJsonLd(
+    'ld-article',
+    post
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'BlogPosting',
+          headline: post.title,
+          description: post.excerpt,
+          datePublished: new Date(`${post.date} 12:00 UTC`).toISOString().slice(0, 10),
+          author: post.author
+            ? { '@type': 'Person', name: post.author }
+            : { '@id': `${ORIGIN}/#organization` },
+          publisher: { '@id': `${ORIGIN}/#organization` },
+          mainEntityOfPage: `${ORIGIN}/blog/${post.slug}`,
+        }
+      : null,
+  );
+
   if (!post) return <NotFoundPage />;
+
+  const meta = postMeta(post);
 
   const related = BLOG_POSTS.filter(
     (p) => p.category === post.category && p.slug !== post.slug,
@@ -177,26 +187,20 @@ export default function BlogPostPage() {
     <div className="animate-fade-in">
       {/* Hero */}
       <section className="relative pt-12 pb-12 overflow-hidden bg-hero-gradient">
-        <HeroBackdrop image="reading" intensity="medium" />
+        <HeroBackdrop />
         <div className="absolute inset-0 z-0 overflow-hidden">
-          <img
-            src={post.image}
-            alt=""
-            aria-hidden="true"
-            className="w-full h-full object-cover opacity-20 mix-blend-overlay"
-          />
           <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/25 rounded-full blur-3xl" />
         </div>
 
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <nav className="flex items-center gap-2 text-sm text-white/60 mb-6">
-            <button onClick={() => navigate({ to: '/' })} className="hover:text-white transition-colors">
+            <Link to="/" className="hover:text-white transition-colors">
               Home
-            </button>
+            </Link>
             <ChevronRight className="h-3.5 w-3.5" />
-            <button onClick={() => navigate({ to: '/insights' })} className="hover:text-white transition-colors">
+            <Link to="/blog" className="hover:text-white transition-colors">
               Blog
-            </button>
+            </Link>
           </nav>
 
           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest bg-white/15 text-white border border-white/20">
@@ -212,7 +216,7 @@ export default function BlogPostPage() {
               <CalendarDays className="h-4 w-4" />
               {post.date}
             </span>
-            {post.author && <span>By {post.author}</span>}
+            <span>{`By ${meta.author}`}</span>
             <span className="inline-flex items-center gap-2">
               <Clock className="h-4 w-4" />
               {post.readTime}
@@ -225,38 +229,43 @@ export default function BlogPostPage() {
       <Section band="surface">
         <div className="max-w-3xl mx-auto">
           <Reveal>
-            <div className="rounded-2xl overflow-hidden shadow-card-hover aspect-[16/9] mb-10">
-              <img
-                src={post.image}
-                alt={post.title}
-                className="w-full h-full object-cover"
-              />
+            <div className="rounded-2xl overflow-hidden shadow-card-hover aspect-[16/10] mb-10">
+              <Art scene={postMeta(post).scene} label={`Illustration for the article: ${post.title}`} />
             </div>
           </Reveal>
 
           <article>
             {post.body.map((raw, i) => (
               <Reveal key={i} delay={Math.min(i, 5) * 40}>
-                <BlogBlock block={raw} lead={i === 0} navigate={navigate} />
+                <BlogBlock block={raw} lead={i === 0} />
               </Reveal>
             ))}
           </article>
 
+          <aside className="mt-10 rounded-2xl bg-tint-green border border-primary/20 p-6">
+            <h2 className="text-lg font-bold text-text-main">{`Need help with this? See our ${meta.service.label} page`}</h2>
+            <p className="mt-2 text-text-sub leading-relaxed">{meta.service.description}</p>
+            <Link to={meta.servicePath} className="mt-3 inline-flex items-center gap-1.5 text-primary font-bold hover:underline">
+              {meta.service.title}
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </aside>
+
           <div className="flex flex-col sm:flex-row gap-3 mt-10 pt-8 border-t border-border">
-            <button
-              onClick={() => navigate({ to: '/insights' })}
+            <Link
+              to="/blog"
               className="btn-secondary text-base px-6 py-3"
             >
               <ArrowLeft className="h-5 w-5" />
-              All Insights
-            </button>
-            <button
-              onClick={() => navigate({ to: '/contact' })}
+              All articles
+            </Link>
+            <Link
+              to="/contact"
               className="btn-primary text-base px-6 py-3"
             >
               Talk To Our Experts
               <ArrowRight className="h-5 w-5" />
-            </button>
+            </Link>
           </div>
         </div>
       </Section>
@@ -268,17 +277,12 @@ export default function BlogPostPage() {
         <div className="grid md:grid-cols-3 gap-6">
           {more.map((item, i) => (
             <Reveal key={item.slug} delay={i * 80}>
-              <button
-                onClick={() => navigate({ to: `/insights/${item.slug}` })}
+              <Link
+                to="/blog/$slug" params={{ slug: item.slug }}
                 className="surface-card h-full w-full overflow-hidden flex flex-col text-left group hover:-translate-y-1.5 transition-all duration-300"
               >
                 <div className="relative aspect-[16/10] overflow-hidden">
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    loading="lazy"
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                  />
+                  <Art scene={postMeta(item).scene} label={`Illustration for the article: ${item.title}`} />
                   <span className="absolute top-4 left-4 tag bg-white/90 text-primary backdrop-blur-sm">
                     {item.category}
                   </span>
@@ -289,7 +293,7 @@ export default function BlogPostPage() {
                   </h3>
                   <p className="text-text-sub text-[15px] leading-relaxed">{item.excerpt}</p>
                 </div>
-              </button>
+              </Link>
             </Reveal>
           ))}
         </div>

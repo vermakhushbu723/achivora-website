@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
-import { CheckCircle2 } from '@/components/ColorIcon';
+import { CheckCircle2 } from '@/components/BrandIcon';
 import type { Project } from '@/data/projects';
 import { Reveal, Section, SectionHeading } from '@/components/home/Section';
 
@@ -84,7 +84,7 @@ function Phone({ shot, onOpen }: { shot: Shot; onOpen: () => void }) {
     >
       <div className="rounded-[1.75rem] bg-[#111827] p-[5px] shadow-[0_18px_40px_-18px_rgba(16,24,40,0.55)] transition-transform duration-300 group-hover/phone:-translate-y-1.5">
         <div className="relative rounded-[1.45rem] overflow-hidden bg-white aspect-[480/940]">
-          <img src={shot.src} alt={shot.label} loading="lazy" className="w-full h-full object-cover object-top" />
+          <img src={shot.src} alt={`${shot.label} screen`} loading="lazy" className="w-full h-full object-cover object-top" />
         </div>
       </div>
       <p className="mt-2.5 text-center text-sm font-semibold text-text-main">{shot.label}</p>
@@ -92,7 +92,7 @@ function Phone({ shot, onOpen }: { shot: Shot; onOpen: () => void }) {
   );
 }
 
-function ProjectBlock({ project }: { project: Project }) {
+export function ProjectBlock({ project }: { project: Project }) {
   const all: Shot[] = project.desktop ? [project.desktop, ...project.screens] : project.screens;
   const [open, setOpen] = useState<number | null>(null);
 
@@ -162,7 +162,7 @@ function ProjectBlock({ project }: { project: Project }) {
 export function ProjectScreensSection({
   projects,
   title = 'Real apps we have built',
-  subtitle = 'Screens from live client projects. Tap any screen to see it full size.',
+  subtitle = 'Screens from apps we built. Tap any screen to see it full size.',
 }: {
   projects: Project[];
   title?: string;

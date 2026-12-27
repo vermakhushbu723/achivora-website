@@ -8,7 +8,7 @@
     "dev:client": "vite --port 3000",
     "dev:server": "nodemon --watch server server/index.js",
     "start:server": "node server/index.js",
-    "build": "node scripts/generate-seo.mjs && vite build",
+    "build": "node scripts/generate-seo.mjs && node scripts/build.mjs",
     "preview": "vite preview",
     "lint": "eslint src --ext .ts,.tsx,.js,.jsx",
     "lint:fix": "eslint src --ext .ts,.tsx,.js,.jsx --fix",

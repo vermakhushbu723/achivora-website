@@ -51,7 +51,7 @@ export default function ServicesGrid() {
                   to={service.path}
                   className="inline-flex items-center gap-1.5 text-primary text-sm font-semibold self-start"
                 >
-                  Learn more
+                  {`More on ${service.title}`}
                   <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </article>

@@ -1,4 +1,4 @@
-import type { PhotoKey } from '@/constants/media';
+import type { Scene } from '@/components/media/Art';
 
 /**
  * Every service, solution and industry page on the site.
@@ -28,10 +28,13 @@ export interface CatalogEntry {
   /** SEO meta description, when it should differ from `description`. */
   metaDescription?: string;
   icon: string;
-  photo: PhotoKey;
+  /** Illustration for this page's card and overview. */
+  scene: Scene;
   /** Hero line and meta description, so keep it under ~160 characters. */
   description: string;
   intro: string;
+  /** Everyday problems the page's product removes. Shown as their own block. */
+  problems?: readonly string[];
   offerings: readonly CatalogItem[];
   tech: readonly string[];
   faqs: readonly { q: string; a: string }[];
@@ -52,7 +55,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     label: 'Web Development',
     title: 'Web Development Company in India',
     icon: 'Globe',
-    photo: 'code',
+    scene: 'site',
     description:
       'Custom website and web application development in Noida, India — React, Next.js, Laravel, PHP and Node.js, built fast, secure and SEO-ready.',
     intro:
@@ -84,7 +87,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     label: 'Web & UI/UX Design',
     title: 'Website Design & UI/UX Design Services',
     icon: 'Palette',
-    photo: 'designReview',
+    scene: 'design',
     description:
       'Website design, UI/UX design and brand identity for startups and businesses in India — clean, mobile-first layouts built to convert visitors.',
     intro:
@@ -111,7 +114,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     label: 'Mobile App Development',
     title: 'Mobile App Development Company in India',
     icon: 'Smartphone',
-    photo: 'mobileApp',
+    scene: 'mobile',
     description:
       'Android, iOS, Flutter and React Native app development in Noida, India. Native and cross-platform mobile apps from idea to Play Store and App Store.',
     intro:
@@ -139,7 +142,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     label: 'WordPress & CMS',
     title: 'WordPress, WooCommerce & CMS Development',
     icon: 'Layout',
-    photo: 'laptopWork',
+    scene: 'cms',
     description:
       'WordPress website development, WooCommerce stores and custom CMS builds that your team can update without a developer.',
     intro:
@@ -165,7 +168,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     label: 'SEO Services',
     title: 'SEO Services Company in India',
     icon: 'TrendingUp',
-    photo: 'growth',
+    scene: 'search',
     description:
       'Technical SEO, local SEO, SEO audits and link building that grow organic traffic and leads for Indian businesses. Transparent monthly reporting.',
     intro:
@@ -195,7 +198,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     label: 'Digital Marketing',
     title: 'Digital Marketing Agency in India',
     icon: 'Megaphone',
-    photo: 'analytics',
+    scene: 'ads',
     description:
       'Social media marketing, Google and Meta ads, content and email marketing that bring measurable leads. Digital marketing agency in Noida.',
     intro:
@@ -226,7 +229,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     label: 'Cloud & DevOps',
     title: 'Cloud Consulting, Migration & DevOps Services',
     icon: 'Cloud',
-    photo: 'cloud',
+    scene: 'cloud',
     description:
       'AWS and Google Cloud consulting, cloud migration and DevOps automation — lower hosting costs, faster deployments and fewer outages.',
     intro:
@@ -249,7 +252,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     label: 'QA & Testing',
     title: 'Software Testing & QA Services',
     icon: 'CheckCircle2',
-    photo: 'dualScreens',
+    scene: 'tests',
     description:
       'Manual and automated software testing for web and mobile apps — functional, performance and security testing before every release.',
     intro:
@@ -269,12 +272,84 @@ export const CATALOG: readonly CatalogEntry[] = [
 
   /* ── Solutions ───────────────────────────────────────────────────────── */
   {
+    slug: 'whatsapp-crm',
+    metaTitle: 'WhatsApp CRM Development Company in Noida | Achivora',
+    metaDescription:
+      'WhatsApp CRM built in Noida: one shared inbox, leads, follow-ups and approved campaigns on the official WhatsApp Cloud API.',
+    section: 'solutions',
+    label: 'WhatsApp CRM',
+    title: 'WhatsApp CRM Development in Noida',
+    icon: 'MessageCircle',
+    scene: 'inbox',
+    description:
+      'One shared WhatsApp inbox for your whole team, with leads, follow-ups and campaigns on the official WhatsApp Cloud API.',
+    intro:
+      'Most enquiries in India start on WhatsApp, and most get lost there too. We build a CRM around your business number, so every chat has an owner, a stage and a next step. Our office is in Sector 62, and we can sit with your team in Noida or Delhi NCR to map how you handle leads today.',
+    problems: [
+      'Leads sit in one person’s phone, and leave when that person does.',
+      'Nobody knows which customer is waiting for a reply.',
+      'Follow-ups depend on memory, so warm leads go cold.',
+      'Bulk messages from ordinary WhatsApp get the number blocked.',
+    ],
+    offerings: [
+      { title: 'Shared Team Inbox', description: 'One number, many team members. Assign chats and see who replied.' },
+      { title: 'Leads From Every Source', description: 'Website forms, ads and WhatsApp chats land in one pipeline.' },
+      { title: 'Follow-ups & Reminders', description: 'Set the next step on each lead and get reminded on time.' },
+      { title: 'Approved Campaigns', description: 'Send Meta-approved templates, and see what was delivered and read.' },
+    ],
+    tech: ['WhatsApp Cloud API', 'React', 'Node.js', 'MongoDB', 'PostgreSQL'],
+    faqs: [
+      { q: 'Do you use the official WhatsApp API?', a: 'Yes. We build on the WhatsApp Cloud API from Meta, not on unofficial tools that can get your number blocked.' },
+      { q: 'Can I keep my current WhatsApp number?', a: 'Often, yes. A number has to be registered with the WhatsApp API, and we check what that means for your current app before anything is moved.' },
+      { q: 'Does WhatsApp charge for messages?', a: 'Meta charges for some message types, such as marketing templates. Those charges are paid to Meta and are separate from our development cost.' },
+      { q: 'What does a WhatsApp CRM cost?', a: 'It depends on the number of users, the lead sources and any software it has to connect to. Send us your requirement and you get a written estimate within two working days.' },
+      { q: 'Can we meet you in Noida?', a: 'Yes. We work from A Block, Sector 62, Noida, and meet clients across Delhi NCR.' },
+    ],
+    merged: [],
+  },
+  {
+    slug: 'custom-software-development',
+    metaTitle: 'Custom Software Development Company in Noida | Achivora',
+    metaDescription:
+      'Custom business software built in Noida for teams that have outgrown Excel. Fixed written quote, regular demos, and you own the code.',
+    section: 'solutions',
+    label: 'Custom Software',
+    title: 'Custom Software Development Company in Noida',
+    icon: 'Code2',
+    scene: 'saas',
+    description:
+      'Software built around the way your team works: approvals, orders, staff, stock and reports in one place.',
+    intro:
+      'When spreadsheets, WhatsApp groups and three different tools run your business, small mistakes cost real money. We study how the work moves through your company, then build one system for it, starting with the part that hurts most. Our team is in Sector 62, Noida, so we can come and see the process ourselves.',
+    problems: [
+      'The same data is typed into Excel, Tally and WhatsApp.',
+      'Reports take days, and two people get two different totals.',
+      'Approvals wait because nobody can see where they are stuck.',
+      'Ready-made software charges per user and still does not fit.',
+    ],
+    offerings: [
+      { title: 'Workflow & Approvals', description: 'Requests move to the right person, with a record of who approved what.' },
+      { title: 'Roles & Permissions', description: 'Each team member sees only the screens and data they need.' },
+      { title: 'Reports & Dashboards', description: 'Live figures from one database, ready to export to Excel or PDF.' },
+      { title: 'Integrations', description: 'Connect Tally, payment gateways, WhatsApp and your current tools.' },
+    ],
+    tech: ['React', 'Node.js', 'Laravel', 'PostgreSQL', 'MongoDB', 'Flutter'],
+    faqs: [
+      { q: 'Should I buy ready-made software or build my own?', a: 'If a ready-made tool covers your process, buy it, and we will tell you so. Building makes sense when your process is your own, or when licence fees keep growing with your team.' },
+      { q: 'Can we start with one module?', a: 'Yes. We usually build the most painful part first, put it into daily use and add the rest in stages.' },
+      { q: 'Can you move our Excel data?', a: 'Yes. We clean and import your existing sheets so your team does not start from an empty system.' },
+      { q: 'What does custom software cost?', a: 'It depends on the modules, users and integrations. You get a written, itemised estimate within two working days, and the price is fixed before work starts.' },
+      { q: 'Who owns the code?', a: 'You do, once the project is paid for. There is no lock-in.' },
+    ],
+    merged: [],
+  },
+  {
     slug: 'ai-software-development',
     section: 'solutions',
     label: 'AI Development',
     title: 'AI Software Development Company in India',
     icon: 'Brain',
-    photo: 'network',
+    scene: 'ai',
     description:
       'Custom AI app development, AI integration, automation, machine learning and LLM solutions that make your business software smarter.',
     intro:
@@ -308,7 +383,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     label: 'AI Agents & Chatbots',
     title: 'AI Agent & Chatbot Development',
     icon: 'Bot',
-    photo: 'devices',
+    scene: 'chat',
     description:
       'AI chatbots and autonomous AI agents for customer support, sales and operations — on your website, WhatsApp and internal tools.',
     intro:
@@ -333,7 +408,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     label: 'SaaS & Product Development',
     title: 'Software Product, SaaS & MVP Development',
     icon: 'Boxes',
-    photo: 'teamWhiteboard',
+    scene: 'saas',
     description:
       'MVP development, SaaS application development and enterprise software for startups and growing companies — from idea to launch and scale.',
     intro:
@@ -363,7 +438,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     label: 'CRM Software',
     title: 'Custom CRM Software Development',
     icon: 'Users',
-    photo: 'dataChart',
+    scene: 'crm',
     description:
       'Custom CRM software for sales and customer management — lead tracking, pipelines, follow-up automation and WhatsApp integration.',
     intro:
@@ -385,7 +460,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     label: 'ERP Software',
     title: 'Custom ERP Software Development',
     icon: 'Building2',
-    photo: 'manufacturing',
+    scene: 'erp',
     description:
       'Custom ERP software for inventory, purchase, production, accounts and GST — one connected system for Indian manufacturers, traders and distributors.',
     intro:
@@ -407,7 +482,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     label: 'HRMS & Payroll',
     title: 'HR Management System & Payroll Software',
     icon: 'UserCog',
-    photo: 'teamStandup',
+    scene: 'people',
     description:
       'HRMS software for attendance, leave, payroll, PF/ESI and employee self-service — custom-built for Indian companies.',
     intro:
@@ -429,7 +504,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     label: 'POS Software',
     title: 'POS Software Development',
     icon: 'CreditCard',
-    photo: 'ecommerce',
+    scene: 'pos',
     description:
       'Point of sale software for retail stores and restaurants — billing, GST invoices, inventory, loyalty and multi-store reports.',
     intro:
@@ -451,7 +526,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     label: 'Blockchain',
     title: 'Blockchain Development Company',
     icon: 'Link',
-    photo: 'security',
+    scene: 'chain',
     description:
       'Smart contract development, Web3 apps, token and NFT platforms built with security audits and clear, practical use cases.',
     intro:
@@ -473,7 +548,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     label: 'Hire Developers',
     title: 'Hire Dedicated Developers — IT Staff Augmentation',
     icon: 'Briefcase',
-    photo: 'officeMeeting',
+    scene: 'code',
     description:
       'Hire dedicated React, Node.js, Flutter, Laravel and Python developers from India on a monthly basis. Scale your team up or down anytime.',
     intro:
@@ -497,7 +572,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     label: 'E-commerce',
     title: 'E-commerce Website & App Development',
     icon: 'ShoppingCart',
-    photo: 'ecommerce',
+    scene: 'shop',
     description:
       'E-commerce website development, Shopify stores and multi-vendor marketplaces with Indian payment gateways, shipping and GST invoicing.',
     intro:
@@ -523,7 +598,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     label: 'Healthcare',
     title: 'Healthcare Software, Website & App Development',
     icon: 'HeartPulse',
-    photo: 'healthcare',
+    scene: 'health',
     description:
       'Websites and apps for hospitals, clinics and dentists — online appointments, telemedicine, patient portals and medicine delivery apps.',
     intro:
@@ -551,7 +626,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     label: 'Real Estate',
     title: 'Real Estate Website & App Development',
     icon: 'Building',
-    photo: 'realEstate',
+    scene: 'property',
     description:
       'Real estate and construction websites, property listing portals and builder CRMs with map search, virtual tours and lead capture.',
     intro:
@@ -576,7 +651,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     label: 'Education & E-Learning',
     title: 'E-Learning, LMS & Education App Development',
     icon: 'GraduationCap',
-    photo: 'education',
+    scene: 'course',
     description:
       'E-learning websites, LMS software and education apps for schools, coaching institutes and edtech startups — live classes, tests and fee payments.',
     intro:
@@ -601,7 +676,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     label: 'Travel & Hospitality',
     title: 'Travel Website & Booking App Development',
     icon: 'Plane',
-    photo: 'travel',
+    scene: 'travel',
     description:
       'Travel agency websites, tour booking engines and hotel booking apps with payment gateways, itineraries and supplier APIs.',
     intro:
@@ -626,7 +701,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     label: 'Logistics & Taxi',
     title: 'Logistics, Fleet & Taxi App Development',
     icon: 'Truck',
-    photo: 'logistics',
+    scene: 'route',
     description:
       'Logistics software, fleet management systems and taxi booking apps like Uber and Ola — live tracking, dispatch and driver apps.',
     intro:
@@ -655,7 +730,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     label: 'Finance & FinTech',
     title: 'FinTech, Finance & Insurance Software Development',
     icon: 'Landmark',
-    photo: 'finance',
+    scene: 'finance',
     description:
       'FinTech app development for lending, payments, wallets and insurance — secure, compliant and built for the Indian market.',
     intro:
@@ -680,7 +755,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     label: 'Food & Grocery Delivery',
     title: 'Food Delivery, Grocery & Restaurant App Development',
     icon: 'UtensilsCrossed',
-    photo: 'officeSpace',
+    scene: 'food',
     description:
       'Food delivery apps like Zomato and Swiggy, grocery delivery apps and restaurant websites with online ordering and live order tracking.',
     intro:
@@ -705,7 +780,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     label: 'On-Demand Services',
     title: 'On-Demand Service App Development',
     icon: 'Zap',
-    photo: 'mobileApp',
+    scene: 'booking',
     description:
       'On-demand service apps for home services, laundry, utilities and bookings — like Urban Company — with provider, customer and admin apps.',
     intro:
@@ -731,7 +806,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     label: 'Media, OTT & Gaming',
     title: 'Media, OTT, Gaming & Social App Development',
     icon: 'Clapperboard',
-    photo: 'devices',
+    scene: 'media',
     description:
       'OTT streaming apps, social media apps, sports and gaming platforms with subscriptions, live streaming and community features.',
     intro:
@@ -758,7 +833,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     label: 'Fitness & Gym',
     title: 'Fitness App & Gym Website Development',
     icon: 'Dumbbell',
-    photo: 'growth',
+    scene: 'fitness',
     description:
       'Fitness apps and gym websites with memberships, class booking, workout plans, trainer apps and online payments.',
     intro:
@@ -779,7 +854,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     label: 'Matrimonial & Dating',
     title: 'Matrimonial Website & Dating App Development',
     icon: 'Heart',
-    photo: 'mobileApp',
+    scene: 'match',
     description:
       'Matrimonial websites and dating apps with verified profiles, smart matchmaking, chat and paid memberships.',
     intro:
@@ -804,7 +879,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     label: 'Manufacturing & B2B',
     title: 'Manufacturing, B2B & Industrial Website Development',
     icon: 'Factory',
-    photo: 'manufacturing',
+    scene: 'factory',
     description:
       'Websites and software for manufacturers, B2B suppliers, agriculture and energy companies — product catalogues, dealer portals and RFQs.',
     intro:
@@ -830,7 +905,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     label: 'IoT',
     title: 'IoT App Development',
     icon: 'Radio',
-    photo: 'serverRoom',
+    scene: 'iot',
     description:
       'IoT app development for smart devices, sensors and industrial monitoring — real-time dashboards, alerts and device control.',
     intro:
@@ -852,7 +927,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     label: 'Small Business',
     title: 'Small Business Website Design',
     icon: 'Store',
-    photo: 'laptopWork',
+    scene: 'store',
     description:
       'Affordable, professional websites for small businesses, law firms, jewellers, NGOs, temples and local brands — mobile-friendly and SEO-ready.',
     intro:

@@ -1,33 +1,33 @@
 import { Send } from 'lucide-react';
-import { Mail, Phone, MapPin, Clock, MessageCircle } from '@/components/ColorIcon';
+import { Mail, Phone, MapPin, Clock, MessageCircle } from '@/components/BrandIcon';
 import { Card, CardContent } from '@/components/ui/card';
-import { SITE } from '@/constants/site';
+import { PRICE_NOTE, SITE } from '@/constants/site';
 import PageHero from '@/components/PageHero';
 import EnquiryForm from '@/components/EnquiryForm';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
 export default function ContactPage() {
   usePageMeta({
-    title: 'Contact Achivora | Get a Free Project Quote',
+    title: 'Contact Achivora | Get a Free Consultation',
     description:
       'Call, WhatsApp or write to us from anywhere in India. Get a written estimate within two working days.',
     path: '/contact',
   });
 
   const contactInfo = [
-    ...SITE.phones.map((p) => ({ icon: Phone, value: p.display, link: p.href })),
-    { icon: MessageCircle, value: 'Chat on WhatsApp', link: SITE.whatsapp },
+    { icon: Phone, value: `Call ${SITE.phone}`, link: SITE.phoneHref },
+    { icon: MessageCircle, value: `WhatsApp ${SITE.phone}`, link: SITE.whatsapp },
     { icon: Mail, value: SITE.email, link: SITE.emailHref },
-    { icon: MapPin, value: SITE.offices[0].address, link: null },
+    { icon: MapPin, value: SITE.address, link: SITE.mapLink },
     { icon: Clock, value: SITE.businessHours, link: null },
   ];
 
   return (
     <div className="animate-fade-in">
       <PageHero
-        image="officeMeeting"
         title="Contact Us"
-        subtitle="Tell us about your project and get a written estimate within two working days."
+        crumbs={[{ label: 'Contact' }]}
+        subtitle={PRICE_NOTE}
       />
 
       {/* Contact Form and Info */}
@@ -75,6 +75,16 @@ export default function ContactPage() {
                   </li>
                 ))}
               </ul>
+              <iframe
+                title="Map of Sector 62, Noida"
+                src={SITE.mapEmbed}
+                className="mt-6 w-full h-72 rounded-2xl border border-border"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+              <a href={SITE.mapLink} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-primary text-sm font-bold hover:underline">
+                Open in Google Maps
+              </a>
             </div>
           </div>
         </div>

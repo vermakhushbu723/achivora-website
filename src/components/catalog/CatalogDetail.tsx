@@ -1,4 +1,4 @@
-import { ArrowRight, Check } from 'lucide-react';
+import { ArrowRight, Check, X } from 'lucide-react';
 import { Link } from '@tanstack/react-router';
 import {
   Accordion,
@@ -7,7 +7,8 @@ import {
   AccordionTrigger,
 } from '@/components/ui/accordion';
 import { SECTION_LABEL, entriesIn, entryPath, type CatalogEntry } from '@/data/catalog';
-import { photo } from '@/constants/media';
+import Art from '@/components/media/Art';
+import OfferSection from '@/components/offer/OfferSection';
 import { icon } from '@/components/home/icons';
 import { Reveal, Section, SectionHeading } from '@/components/home/Section';
 import PageHero from '@/components/PageHero';
@@ -47,13 +48,12 @@ export default function CatalogDetail({ entry }: { entry: CatalogEntry }) {
   return (
     <div className="animate-fade-in">
       <PageHero
-        image={entry.photo}
         title={entry.title}
         subtitle={entry.description}
         crumbs={[{ label: sectionLabel, to: `/${entry.section}` }, { label: entry.label }]}
       >
         <Link to="/contact" className="btn-white text-base px-8 py-3.5">
-          Get a Free Quote
+          Get a Free Consultation
           <ArrowRight className="h-5 w-5" />
         </Link>
       </PageHero>
@@ -63,7 +63,7 @@ export default function CatalogDetail({ entry }: { entry: CatalogEntry }) {
         <div className="grid lg:grid-cols-2 gap-6 items-center mb-10">
           <Reveal variant="left">
             <h2 className="text-[1.6rem] sm:text-[2rem] md:text-[2.75rem] font-extrabold text-text-main leading-tight">
-              {entry.label} by Achivora
+              {`${entry.label} by Achivora`}
             </h2>
             <p className="mt-4 text-text-body leading-relaxed">{entry.intro}</p>
 
@@ -76,16 +76,25 @@ export default function CatalogDetail({ entry }: { entry: CatalogEntry }) {
           </Reveal>
 
           <Reveal variant="right">
-            <div className="rounded-2xl overflow-hidden shadow-card-hover aspect-[4/3]">
-              <img
-                src={photo(entry.photo, 900)}
-                alt={entry.title}
-                loading="lazy"
-                className="w-full h-full object-cover"
-              />
+            <div className="rounded-2xl overflow-hidden shadow-card-hover aspect-[16/10]">
+              <Art scene={entry.scene} label={`Illustration for ${entry.title}`} />
             </div>
           </Reveal>
         </div>
+
+        {entry.problems && (
+          <div className="mb-10 rounded-2xl bg-tint-blue border border-border p-6 sm:p-8">
+            <h2 className="text-xl md:text-2xl font-bold text-text-main">Does this sound familiar?</h2>
+            <ul className="mt-4 grid sm:grid-cols-2 gap-x-8 gap-y-3">
+              {entry.problems.map((p) => (
+                <li key={p} className="flex items-start gap-3 text-text-main leading-relaxed">
+                  <X className="h-5 w-5 text-error shrink-0 mt-0.5" />
+                  {p}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {entry.offerings.map((item, i) => (
@@ -113,6 +122,8 @@ export default function CatalogDetail({ entry }: { entry: CatalogEntry }) {
           ))}
         </div>
       </Section>
+
+      <OfferSection service={entry.label} />
 
       {/* Screens from real projects shipped in this space */}
       <ProjectScreensSection projects={projectsFor(entry.slug)} />

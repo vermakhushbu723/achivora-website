@@ -1,0 +1,1 @@
+import{j as r}from"./index-BUQoBEab.js";import{S as i}from"./SubmissionTable-Cg6KmW-Q.js";import"./inbox-DC0LkHNf.js";import"./chevron-left-CS_7CDX-.js";function e(){return r.jsx(i,{formType:"enquiry"})}export{e as default};

@@ -15,6 +15,14 @@ export const REDIRECTS: Record<string, string> = {
   '/app-development': '/services/mobile-app-development',
   '/software-solutions': '/solutions/software-product-development',
   '/sitemap': '/',
+
+  // Addresses renamed so they match their menu labels. Old blog post
+  // addresses are forwarded by pattern in `redirectFor`.
+  '/insights': '/blog',
+  '/career': '/careers',
+  '/services/ecommerce-development': '/industries/e-commerce-development',
+  '/services/e-commerce-development': '/industries/e-commerce-development',
+  '/solutions/hrms-payroll': '/solutions/hr-management-system',
 };
 
 for (const entry of CATALOG) {
@@ -34,4 +42,11 @@ for (const prefix of OLD_CITY_PREFIXES) {
   for (const area of MERGED_INTO_DELHI) {
     REDIRECTS[`/locations/${prefix}-in-${area}`] = delhi;
   }
+}
+
+/** Where an old address now lives, or undefined when the address is current. */
+export function redirectFor(pathname: string): string | undefined {
+  const path = pathname.replace(/\/$/, '') || '/';
+  if (path.startsWith('/insights/')) return path.replace('/insights/', '/blog/');
+  return REDIRECTS[path];
 }

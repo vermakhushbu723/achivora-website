@@ -1,24 +1,26 @@
-Achivora - all indexable URLs (100)
+Achivora - all indexable URLs (110)
 
 The sitemap at https://achivora.com/sitemap.xml submits every URL below
 to Google automatically. Search Console's 'Request Indexing' button is
 capped at roughly 10-12 URLs per day, so use it only for the pages that
 matter most - the rest arrive through the sitemap on their own.
 
-== Main pages (13) ==
+== Main pages (15) ==
 https://achivora.com/
 https://achivora.com/about
 https://achivora.com/services
 https://achivora.com/solutions
 https://achivora.com/industries
 https://achivora.com/portfolio
-https://achivora.com/insights
+https://achivora.com/blog
 https://achivora.com/locations
-https://achivora.com/career
+https://achivora.com/careers
 https://achivora.com/contact
+https://achivora.com/new-year-offer
 https://achivora.com/faq
 https://achivora.com/privacy-policy
 https://achivora.com/terms-conditions
+https://achivora.com/refund-policy
 
 == Services (8) ==
 https://achivora.com/services/web-development
@@ -30,7 +32,9 @@ https://achivora.com/services/digital-marketing
 https://achivora.com/services/cloud-consulting
 https://achivora.com/services/quality-assurance
 
-== Solutions (9) ==
+== Solutions (11) ==
+https://achivora.com/solutions/whatsapp-crm
+https://achivora.com/solutions/custom-software-development
 https://achivora.com/solutions/ai-software-development
 https://achivora.com/solutions/ai-agent-development
 https://achivora.com/solutions/software-product-development
@@ -57,6 +61,13 @@ https://achivora.com/industries/matrimonial-website-design
 https://achivora.com/industries/manufacturing-website-design
 https://achivora.com/industries/iot-app-development
 https://achivora.com/industries/small-business-website-design
+
+== Case studies (5) ==
+https://achivora.com/portfolio/employee-portal
+https://achivora.com/portfolio/jyotessa
+https://achivora.com/portfolio/subkamyaab
+https://achivora.com/portfolio/dealer-orders
+https://achivora.com/portfolio/whatsapp-sender
 
 == Locations (25) ==
 https://achivora.com/locations/web-development-company-in-delhi
@@ -85,34 +96,35 @@ https://achivora.com/locations/web-development-company-in-patna
 https://achivora.com/locations/web-development-company-in-kochi
 https://achivora.com/locations/web-development-company-in-dehradun
 
-== Insights (30) ==
-https://achivora.com/insights/how-to-rank-leads-lead-scoring-for-indian-small-businesses-2026
-https://achivora.com/insights/crm-vs-excel-for-indian-small-businesses-2026
-https://achivora.com/insights/web-design-trends-shaping-2026
-https://achivora.com/insights/why-every-business-needs-a-website-in-2026
-https://achivora.com/insights/ai-in-web-development-where-it-actually-helps
-https://achivora.com/insights/latest-seo-trends-you-should-not-ignore
-https://achivora.com/insights/content-marketing-trends-for-indian-brands
-https://achivora.com/insights/iot-in-web-development-connecting-the-physical-world
-https://achivora.com/insights/php-8-what-changed-and-why-it-matters
-https://achivora.com/insights/e-commerce-web-development-solutions-explained
-https://achivora.com/insights/blockchain-technology-and-its-business-applications
-https://achivora.com/insights/retargeting-vs-remarketing-what-is-the-difference
-https://achivora.com/insights/what-is-seo-in-digital-marketing
-https://achivora.com/insights/what-are-lsi-keywords-and-do-they-still-matter
-https://achivora.com/insights/understanding-cost-per-click-and-how-to-lower-it
-https://achivora.com/insights/social-media-marketing-tips-for-small-businesses
-https://achivora.com/insights/what-a-full-service-digital-agency-actually-does
-https://achivora.com/insights/advantages-of-wordpress-for-business-websites
-https://achivora.com/insights/choosing-the-right-web-development-framework
-https://achivora.com/insights/how-to-make-your-website-fully-responsive
-https://achivora.com/insights/how-to-build-an-e-commerce-website-step-by-step
-https://achivora.com/insights/the-website-design-process-step-by-step
-https://achivora.com/insights/digital-marketing-for-real-estate-in-india
-https://achivora.com/insights/how-to-create-a-website-for-your-business
-https://achivora.com/insights/best-wordpress-plugins-for-e-commerce
-https://achivora.com/insights/website-performance-optimization-techniques
-https://achivora.com/insights/web-content-accessibility-guidelines-made-simple
-https://achivora.com/insights/what-is-a-single-page-application
-https://achivora.com/insights/how-to-hire-the-right-web-developers
-https://achivora.com/insights/enterprise-email-marketing-that-does-not-get-ignored
+== Blog (31) ==
+https://achivora.com/blog/how-much-does-a-website-cost-in-india-in-2026
+https://achivora.com/blog/how-to-rank-leads-lead-scoring-for-indian-small-businesses-2026
+https://achivora.com/blog/crm-vs-excel-for-indian-small-businesses-2026
+https://achivora.com/blog/web-design-trends-shaping-2026
+https://achivora.com/blog/why-every-business-needs-a-website-in-2026
+https://achivora.com/blog/ai-in-web-development-where-it-actually-helps
+https://achivora.com/blog/latest-seo-trends-you-should-not-ignore
+https://achivora.com/blog/content-marketing-trends-for-indian-brands
+https://achivora.com/blog/iot-in-web-development-connecting-the-physical-world
+https://achivora.com/blog/php-8-what-changed-and-why-it-matters
+https://achivora.com/blog/e-commerce-web-development-solutions-explained
+https://achivora.com/blog/blockchain-technology-and-its-business-applications
+https://achivora.com/blog/retargeting-vs-remarketing-what-is-the-difference
+https://achivora.com/blog/what-is-seo-in-digital-marketing
+https://achivora.com/blog/what-are-lsi-keywords-and-do-they-still-matter
+https://achivora.com/blog/understanding-cost-per-click-and-how-to-lower-it
+https://achivora.com/blog/social-media-marketing-tips-for-small-businesses
+https://achivora.com/blog/what-a-full-service-digital-agency-actually-does
+https://achivora.com/blog/advantages-of-wordpress-for-business-websites
+https://achivora.com/blog/choosing-the-right-web-development-framework
+https://achivora.com/blog/how-to-make-your-website-fully-responsive
+https://achivora.com/blog/how-to-build-an-e-commerce-website-step-by-step
+https://achivora.com/blog/the-website-design-process-step-by-step
+https://achivora.com/blog/digital-marketing-for-real-estate-in-india
+https://achivora.com/blog/how-to-create-a-website-for-your-business
+https://achivora.com/blog/best-wordpress-plugins-for-e-commerce
+https://achivora.com/blog/website-performance-optimization-techniques
+https://achivora.com/blog/web-content-accessibility-guidelines-made-simple
+https://achivora.com/blog/what-is-a-single-page-application
+https://achivora.com/blog/how-to-hire-the-right-web-developers
+https://achivora.com/blog/enterprise-email-marketing-that-does-not-get-ignored

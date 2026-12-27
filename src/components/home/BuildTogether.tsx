@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import { Link } from '@tanstack/react-router';
+import { PRICE_NOTE } from '@/constants/site';
 
 /** Closing call-to-action band used at the bottom of inner pages. */
 export default function BuildTogether() {
@@ -15,11 +16,10 @@ export default function BuildTogether() {
           Have a project in mind?
         </h2>
         <p className="mt-3 text-base text-white/75 leading-relaxed">
-          Tell us what you need — website, app, software or marketing — and get a
-          written estimate within two working days.
+          {PRICE_NOTE}
         </p>
         <Link to="/contact" className="btn-white text-base px-8 py-3.5 mt-7">
-          Get a Free Quote
+          Get a Free Consultation
           <ArrowRight className="h-5 w-5" />
         </Link>
       </div>

@@ -15,6 +15,12 @@ export interface Project {
   /** Optional wide admin/web screenshot. */
   desktop?: { src: string; label: string };
   slugs: string[];
+  /* Case-study facts only the client or owner can confirm. A section shows on
+     the page once its field is filled in; nothing here is ever guessed. */
+  client?: string;
+  problem?: string;
+  result?: string;
+  liveUrl?: string;
 }
 
 const shot = (file: string, label: string) => ({ src: `/showcase/projects/${file}.webp`, label });
@@ -41,7 +47,7 @@ export const PROJECTS: Project[] = [
       shot('employee-portal-5', 'App menu'),
     ],
     desktop: shot('employee-portal-admin', 'Admin dashboard'),
-    slugs: ['hr-management-system', 'crm-development', 'finance-insurance', 'small-business-website-design'],
+    slugs: ['custom-software-development', 'hr-management-system', 'crm-development', 'whatsapp-crm', 'finance-insurance', 'small-business-website-design'],
   },
   {
     key: 'jyotessa',
@@ -109,7 +115,7 @@ export const PROJECTS: Project[] = [
       shot('dealer-orders-2', 'Company list'),
       shot('dealer-orders-3', 'Messages'),
     ],
-    slugs: ['manufacturing-website-design', 'custom-erp-software', 'crm-development'],
+    slugs: ['custom-software-development', 'manufacturing-website-design', 'custom-erp-software', 'crm-development'],
   },
   {
     key: 'whatsapp-sender',
@@ -125,8 +131,13 @@ export const PROJECTS: Project[] = [
       'Social media post planner and task calendar',
     ],
     screens: [shot('whatsapp-sender-1', 'Send campaign')],
-    slugs: ['digital-marketing', 'small-business-website-design'],
+    slugs: ['whatsapp-crm', 'digital-marketing', 'small-business-website-design'],
   },
 ];
+
+/** Smaller copy of a screenshot, for cards and thumbnails. */
+export const smallShot = (src: string) => src.replace('/projects/', '/projects/sm/');
+
+export const projectPath = (p: Pick<Project, 'key'>) => `/portfolio/${p.key}`;
 
 export const projectsFor = (slug: string) => PROJECTS.filter((p) => p.slugs.includes(slug));

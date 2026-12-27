@@ -1,15 +1,12 @@
 import { ArrowRight } from 'lucide-react';
-import { Clock, Heart, Mail, MapPin, MessageCircle, Phone } from '@/components/ColorIcon';
-import { SiFacebook, SiInstagram, SiLinkedin, SiX, SiYoutube } from 'react-icons/si';
-import { useNavigate } from '@tanstack/react-router';
+import { Clock, Mail, MapPin, MessageCircle, Phone } from '@/components/BrandIcon';
+import { SiFacebook, SiInstagram } from 'react-icons/si';
+import { Link } from '@tanstack/react-router';
 import Logo from './Logo';
 import { SITE } from '@/constants/site';
 import { MEGA_MENUS } from '@/constants/megaMenu';
 
 const SOCIALS = [
-  { Icon: SiYoutube, href: SITE.social.youtube, label: 'YouTube' },
-  { Icon: SiX, href: SITE.social.twitter, label: 'X' },
-  { Icon: SiLinkedin, href: SITE.social.linkedin, label: 'LinkedIn' },
   { Icon: SiInstagram, href: SITE.social.instagram, label: 'Instagram' },
   { Icon: SiFacebook, href: SITE.social.facebook, label: 'Facebook' },
 ];
@@ -28,14 +25,16 @@ const COLUMNS = [
     links: [
       { label: 'About us', path: '/about' },
       { label: 'Portfolio', path: '/portfolio' },
-      { label: 'Careers', path: '/career' },
-      { label: 'Blog', path: '/insights' },
+      { label: 'Careers', path: '/careers' },
+      { label: 'Blog', path: '/blog' },
       { label: 'Contact', path: '/contact' },
     ],
   },
   {
     title: 'Explore',
     links: [
+      { label: 'WhatsApp CRM', path: '/solutions/whatsapp-crm' },
+      { label: 'Custom Software', path: '/solutions/custom-software-development' },
       { label: 'Business solutions', path: '/solutions' },
       { label: 'Industries', path: '/industries' },
       { label: 'Locations', path: '/locations' },
@@ -52,7 +51,6 @@ const COLUMNS = [
  */
 export default function Footer() {
   const currentYear = new Date().getFullYear();
-  const navigate = useNavigate();
 
   return (
     <footer className="relative bg-gradient-to-br from-[#0a1430] via-[#0f1f4d] to-[#123a6b] text-white overflow-hidden">
@@ -66,9 +64,9 @@ export default function Footer() {
         {/* Brand row */}
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5 pb-7 border-b border-white/10">
           <div>
-            <button onClick={() => navigate({ to: '/' })} className="group block">
+            <Link to="/" className="group block">
               <Logo onDark markClassName="h-9 group-hover:scale-105 transition-transform" />
-            </button>
+            </Link>
             <p className="mt-3 text-[1.35rem] md:text-2xl font-display font-semibold text-white leading-snug max-w-md">
               {SITE.tagline}.
             </p>
@@ -95,16 +93,16 @@ export default function Footer() {
         <div className="grid gap-8 grid-cols-2 lg:grid-cols-[1fr_0.8fr_0.8fr_1.4fr] py-8 border-b border-white/10">
           {COLUMNS.map((col) => (
             <div key={col.title}>
-              <h4 className="text-[13px] font-bold uppercase tracking-[0.12em] text-white mb-4">{col.title}</h4>
+              <h2 className="text-[13px] font-bold uppercase tracking-[0.12em] text-white mb-4">{col.title}</h2>
               <ul className="space-y-2.5 text-sm text-white/70">
                 {col.links.map((link) => (
                   <li key={link.path + link.label}>
-                    <button
-                      onClick={() => navigate({ to: link.path })}
+                    <Link
+                      to={link.path}
                       className="footer-link text-left hover:text-white transition-colors"
                     >
                       {link.label}
-                    </button>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -113,15 +111,13 @@ export default function Footer() {
 
           {/* Contact */}
           <div className="col-span-2 lg:col-span-1">
-            <h4 className="text-[13px] font-bold uppercase tracking-[0.12em] text-white mb-4">Get in touch</h4>
+            <h2 className="text-[13px] font-bold uppercase tracking-[0.12em] text-white mb-4">Get in touch</h2>
             <ul className="space-y-2.5 text-sm text-white/70">
-              {SITE.phones.map((line) => (
-                <li key={line.href}>
-                  <a href={line.href} className="footer-link inline-flex items-center gap-2 hover:text-white transition-colors">
-                    <Phone className="h-3.5 w-3.5 shrink-0 text-primary-light" /> {line.display}
-                  </a>
-                </li>
-              ))}
+              <li>
+                <a href={SITE.phoneHref} className="footer-link inline-flex items-center gap-2 hover:text-white transition-colors">
+                  <Phone className="h-3.5 w-3.5 shrink-0 text-primary-light" /> {SITE.phone}
+                </a>
+              </li>
               <li>
                 <a href={SITE.emailHref} className="footer-link inline-flex items-center gap-2 hover:text-white transition-colors">
                   <Mail className="h-3.5 w-3.5 shrink-0 text-primary-light" /> {SITE.email}
@@ -142,7 +138,7 @@ export default function Footer() {
               rel="noopener noreferrer"
               className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-gradient text-white text-sm font-semibold hover:brightness-110 transition-all group"
             >
-              <MessageCircle className="h-4 w-4" /> Chat on WhatsApp
+              <MessageCircle className="h-4 w-4 text-white" /> Chat on WhatsApp
               <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
             </a>
           </div>
@@ -150,28 +146,27 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="flex flex-col md:flex-row items-center justify-between gap-3 pt-4">
-          <p className="text-white/50 text-xs text-center md:text-left">
-            © {currentYear} {SITE.legalName}. All rights reserved.
+          <p className="text-white/70 text-xs text-center md:text-left">
+            {`© ${currentYear} ${SITE.legalName}`}
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4">
-            <button
-              onClick={() => navigate({ to: '/terms-conditions' })}
-              className="text-white/60 text-xs hover:text-white transition-colors"
+            <Link
+              to="/terms-conditions"
+              className="text-white/70 text-xs hover:text-white transition-colors"
             >
               Terms of Service
-            </button>
-            <button
-              onClick={() => navigate({ to: '/privacy-policy' })}
-              className="text-white/60 text-xs hover:text-white transition-colors"
+            </Link>
+            <Link to="/refund-policy" className="text-white/70 text-xs hover:text-white transition-colors">
+              Refund Policy
+            </Link>
+            <Link
+              to="/privacy-policy"
+              className="text-white/70 text-xs hover:text-white transition-colors"
             >
               Privacy Policy
-            </button>
-            <span className="inline-flex items-center gap-1.5 text-white/50 text-xs">
-              Made with
-              <Heart className="footer-heart h-3 w-3 text-primary" fill="currentColor" />
-              in India
-            </span>
+            </Link>
+<span className="text-white/70 text-xs">Made in India</span>
           </div>
         </div>
       </div>

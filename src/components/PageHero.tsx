@@ -1,18 +1,15 @@
 import type { ReactNode } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { Link } from '@tanstack/react-router';
-import type { PhotoKey } from '@/constants/media';
 import HeroBackdrop from '@/components/media/HeroBackdrop';
 
-/** The photo-backed banner at the top of every inner page. */
+/** The banner at the top of every inner page. */
 export default function PageHero({
-  image,
   title,
   subtitle,
   crumbs,
   children,
 }: {
-  image: PhotoKey;
   title: ReactNode;
   subtitle?: string;
   /** Trail between "Home" and the current page, which is not linked. */
@@ -22,7 +19,7 @@ export default function PageHero({
 }) {
   return (
     <section className="relative py-10 lg:py-12 overflow-hidden bg-hero-gradient">
-      <HeroBackdrop image={image} intensity="strong" />
+      <HeroBackdrop />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {crumbs && (

@@ -34,7 +34,7 @@ export default function FAQPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: FAQ_SCHEMA }} />
 
       <PageHero
-        image="support"
+        crumbs={[{ label: 'FAQ' }]}
         title="Frequently Asked Questions"
         subtitle="Cost, timelines, process and support — answered plainly."
       />

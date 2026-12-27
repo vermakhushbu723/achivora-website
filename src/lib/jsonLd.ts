@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { isServer, ssrHead } from './ssrHead';
 
 export const ORIGIN = 'https://achivora.com';
 
@@ -10,6 +11,7 @@ export const ORIGIN = 'https://achivora.com';
  */
 export function useJsonLd(id: string, data: unknown | null | undefined): void {
   const json = data ? JSON.stringify(data) : '';
+  if (isServer && json) ssrHead.current.jsonLd.push({ id, json });
   useEffect(() => {
     if (!json) return;
     document.getElementById(id)?.remove();

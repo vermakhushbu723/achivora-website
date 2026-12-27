@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react';
-import { Mail, Phone } from '@/components/ColorIcon';
-import { useNavigate, useRouterState } from '@tanstack/react-router';
+import { Mail, Phone } from '@/components/BrandIcon';
+import { Link, useRouterState } from '@tanstack/react-router';
 import { MEGA_MENUS, NAV_LINKS, type MegaMenu } from '@/constants/megaMenu';
 import { SITE } from '@/constants/site';
 import Logo from './Logo';
@@ -15,7 +15,7 @@ const MENU_INTRO: Record<string, string> = {
 
 /** Utility links in the slim strip above the main bar. */
 const UTILITY_LINKS = [
-  { label: 'Careers', path: '/career' },
+  { label: 'Careers', path: '/careers' },
   { label: 'Locations', path: '/locations' },
   { label: 'FAQ', path: '/faq' },
 ];
@@ -27,7 +27,6 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const navRef = useRef<HTMLDivElement | null>(null);
 
-  const navigate = useNavigate();
   const currentPath = useRouterState().location.pathname;
 
   useEffect(() => {
@@ -61,8 +60,7 @@ export default function Header() {
     return () => window.removeEventListener('pointerdown', onPointerDown);
   }, [openMenu]);
 
-  const go = (path: string) => {
-    navigate({ to: path });
+  const closeMenus = () => {
     setMobileOpen(false);
     setOpenMenu(null);
   };
@@ -99,9 +97,9 @@ export default function Header() {
       <div className="hidden lg:block bg-[rgb(var(--c-band-dark))] text-white/85 text-[13px]">
         <div className="max-w-7xl mx-auto px-8 h-9 flex items-center justify-between">
           <div className="flex items-center gap-5">
-            <a href={SITE.phoneAltHref} className="inline-flex items-center gap-1.5 hover:text-white transition-colors">
+            <a href={SITE.phoneHref} className="inline-flex items-center gap-1.5 hover:text-white transition-colors">
               <Phone className="h-4 w-4" />
-              Call / WhatsApp {SITE.phoneAlt}
+              Call / WhatsApp {SITE.phone}
             </a>
             <a href={SITE.emailHref} className="inline-flex items-center gap-1.5 hover:text-white transition-colors">
               <Mail className="h-4 w-4" />
@@ -110,9 +108,9 @@ export default function Header() {
           </div>
           <div className="flex items-center gap-5 font-medium">
             {UTILITY_LINKS.map((link) => (
-              <button key={link.path} onClick={() => go(link.path)} className="hover:text-white transition-colors">
+              <Link key={link.path} to={link.path} onClick={closeMenus} className="hover:text-white transition-colors">
                 {link.label}
-              </button>
+              </Link>
             ))}
           </div>
         </div>
@@ -120,21 +118,21 @@ export default function Header() {
 
       {/* ── Main bar ── */}
       <div
-        className={`bg-surface/95 backdrop-blur-md border-b border-border transition-shadow duration-300 ${
+        className={`bg-surface border-b border-border transition-shadow duration-300 ${
           scrolled || openMenu ? 'shadow-[0_6px_24px_-12px_rgba(16,24,40,0.25)]' : ''
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 lg:h-[4.5rem]">
-            <button onClick={() => go('/')} className="group" aria-label="Achivora home">
+            <Link to="/" onClick={closeMenus} className="group" aria-label="Achivora home">
               <Logo markClassName="h-9 lg:h-11 group-hover:scale-105 transition-transform" />
-            </button>
+            </Link>
 
             {/* Desktop nav */}
             <nav className="hidden lg:flex items-stretch h-full">
-              <button onClick={() => go('/')} className={linkClass(currentPath === '/')}>
+              <Link to="/" onClick={closeMenus} className={linkClass(currentPath === '/')}>
                 Home
-              </button>
+              </Link>
 
               {MEGA_MENUS.map((menu) => (
                 <button
@@ -154,19 +152,19 @@ export default function Header() {
               ))}
 
               {NAV_LINKS.map((link) => (
-                <button key={link.path} onClick={() => go(link.path)} className={linkClass(isActive(link.path))}>
+                <Link key={link.path} to={link.path} onClick={closeMenus} className={linkClass(isActive(link.path))}>
                   {link.label}
-                </button>
+                </Link>
               ))}
             </nav>
 
             <div className="hidden lg:flex items-center gap-3">
               <ThemeToggle />
               <span className="w-px h-6 bg-border" />
-              <button onClick={() => go('/contact')} className="btn-primary px-4 py-2 group">
-                Get a Quote
+              <Link to="/contact" onClick={closeMenus} className="btn-primary px-4 py-2 group">
+                Free Consultation
                 <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform" />
-              </button>
+              </Link>
             </div>
 
             {/* Mobile controls */}
@@ -199,13 +197,13 @@ export default function Header() {
                 <div className="pr-8 border-r border-border">
                   <p className="font-display text-xl font-bold text-text-main">{menu.label}</p>
                   <p className="mt-2 text-sm text-text-body leading-relaxed">{MENU_INTRO[menu.label]}</p>
-                  <button
-                    onClick={() => go(menu.path)}
+                  <Link
+                    to={menu.path} onClick={closeMenus}
                     className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-primary group"
                   >
                     View all {menu.label.toLowerCase()}
                     <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                  </button>
+                  </Link>
                 </div>
 
                 <div
@@ -215,25 +213,25 @@ export default function Header() {
                   {menu.columns.map((column, i) => (
                     <div key={column.title ?? i}>
                       {column.title && (
-                        <button
-                          onClick={() => column.path && go(column.path)}
+                        <Link
+                          to={column.path ?? '/'} onClick={closeMenus}
                           className="block text-[11px] font-bold uppercase tracking-[0.14em] text-text-sub mb-3 pb-2 border-b border-border w-full text-left hover:text-primary transition-colors"
                         >
                           {column.title}
-                        </button>
+                        </Link>
                       )}
                       <ul className="space-y-0.5">
                         {column.links.map((link) => (
                           <li key={link.path}>
-                            <button
-                              onClick={() => go(link.path)}
+                            <Link
+                              to={link.path} onClick={closeMenus}
                               className={`group/link w-full flex items-center justify-between gap-2 py-1.5 text-sm font-medium text-left transition-colors ${
                                 isActive(link.path) ? 'text-primary' : 'text-text-main hover:text-primary'
                               }`}
                             >
                               {link.label}
                               <ArrowRight className="h-3.5 w-3.5 shrink-0 opacity-0 -translate-x-1 group-hover/link:opacity-100 group-hover/link:translate-x-0 transition-all" />
-                            </button>
+                            </Link>
                           </li>
                         ))}
                       </ul>
@@ -248,11 +246,11 @@ export default function Header() {
 
       {/* ── Mobile menu ── */}
       {mobileOpen && (
-        <div className="lg:hidden bg-surface border-b border-border shadow-card-hover max-h-[calc(100vh-4rem)] overflow-y-auto">
+        <div className="lg:hidden bg-surface border-b border-border shadow-card-hover max-h-[calc(100dvh-8rem)] overflow-y-auto">
           <div className="max-w-7xl mx-auto px-4 py-3 flex flex-col gap-0.5">
-            <button onClick={() => go('/')} className={mobileLinkClass(currentPath === '/')}>
+            <Link to="/" onClick={closeMenus} className={mobileLinkClass(currentPath === '/')}>
               Home
-            </button>
+            </Link>
 
             {MEGA_MENUS.map((menu) => {
               const open = mobileSection === menu.label;
@@ -270,21 +268,21 @@ export default function Header() {
                   {open && (
                     <div className="pl-3 ml-3 mt-1 mb-2 border-l-2 border-primary/30 flex flex-col">
                       {menu.columns.flatMap((c) => c.links).map((link) => (
-                        <button
+                        <Link
                           key={link.path}
-                          onClick={() => go(link.path)}
+                          to={link.path} onClick={closeMenus}
                           className="block w-full px-3 py-2 rounded-lg text-text-body text-sm font-medium text-left hover:text-primary hover:bg-job-tag-bg transition-colors"
                         >
                           {link.label}
-                        </button>
+                        </Link>
                       ))}
-                      <button
-                        onClick={() => go(menu.path)}
+                      <Link
+                        to={menu.path} onClick={closeMenus}
                         className="mx-3 my-1 text-primary text-sm font-bold text-left inline-flex items-center gap-1.5"
                       >
                         View all {menu.label.toLowerCase()}
                         <ArrowRight className="h-3.5 w-3.5" />
-                      </button>
+                      </Link>
                     </div>
                   )}
                 </div>
@@ -292,19 +290,19 @@ export default function Header() {
             })}
 
             {NAV_LINKS.map((link) => (
-              <button key={link.path} onClick={() => go(link.path)} className={mobileLinkClass(isActive(link.path))}>
+              <Link key={link.path} to={link.path} onClick={closeMenus} className={mobileLinkClass(isActive(link.path))}>
                 {link.label}
-              </button>
+              </Link>
             ))}
 
             <div className="mt-3 pt-3 border-t border-border flex flex-col gap-2">
-              <a href={SITE.phoneAltHref} className="inline-flex items-center gap-2 px-3 text-sm font-semibold text-text-main">
-                <Phone className="h-4 w-4 text-primary" /> Call / WhatsApp {SITE.phoneAlt}
+              <a href={SITE.phoneHref} className="inline-flex items-center gap-2 px-3 text-sm font-semibold text-text-main">
+                <Phone className="h-4 w-4 text-primary" /> Call / WhatsApp {SITE.phone}
               </a>
-              <button onClick={() => go('/contact')} className="btn-primary mt-1">
-                Get a Quote
+              <Link to="/contact" onClick={closeMenus} className="btn-primary mt-1">
+                Free Consultation
                 <ArrowRight className="h-4 w-4" />
-              </button>
+              </Link>
             </div>
           </div>
         </div>

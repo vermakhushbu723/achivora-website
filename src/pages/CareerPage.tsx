@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { Briefcase, Clock, MapPin, Rocket, Users } from '@/components/ColorIcon';
+import { Briefcase, Clock, MapPin, Rocket, Users } from '@/components/BrandIcon';
 import { SITE } from '@/constants/site';
 import { Reveal, Section, SectionHeading } from '@/components/home/Section';
 import PageHero from '@/components/PageHero';
@@ -33,13 +33,13 @@ export default function CareerPage() {
   usePageMeta({
     title: 'Careers — Developer & Designer Jobs in Noida',
     description: `Join Achivora in Noida. ${OPENINGS.length} open roles for React, Laravel and Flutter developers, UI/UX designers, QA, DevOps and marketing.`,
-    path: '/career',
+    path: '/careers',
   });
 
   return (
     <div className="animate-fade-in">
       <PageHero
-        image="career"
+        crumbs={[{ label: 'Careers' }]}
         title="Careers at Achivora"
         subtitle={`A senior-heavy team in Noida building products for businesses across India. ${OPENINGS.length} roles open right now.`}
       />

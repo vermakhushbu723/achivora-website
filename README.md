@@ -88,11 +88,21 @@ of a phone screen rather than part of the page.
 
 ## Media
 
-`src/constants/media.ts` is the single source for photography and video.
-Images come from the Unsplash CDN with sizing baked into the URL; the two
-clips (`public/hero-bg.mp4`, `public/showreel.mp4`) are self-hosted, so a
-third-party outage cannot blank a hero. `photoForSlug()` gives each
-catalogue entry a stable picture without hand-mapping several hundred slugs.
+There is no stock photography. Portfolio pictures are real screenshots in
+`public/showcase/projects` (with 320px copies in `sm/` for cards), and every
+other picture is an inline SVG scene from `src/components/media/Art.tsx`.
+Icons come from one set, `src/components/BrandIcon.tsx`.
+
+## Build and hosting
+
+`npm run build` writes the sitemap, the client bundle and one static HTML file
+per sitemap URL, so pages can be read without JavaScript. nginx must serve them
+like this (`= /` is needed because `$uri.html` has no match for the root):
+
+```nginx
+location = / { try_files /index.html =404; }
+location /   { try_files $uri $uri.html /app.html; }
+```
 
 ## Layout of the code
 
@@ -100,7 +110,7 @@ catalogue entry a stable picture without hand-mapping several hundred slugs.
 server/           Express API — config, models, routes, auth middleware
 src/admin/        Admin panel: layout, auth, table, dashboard pages
 src/components/   Site chrome, home sections, catalogue templates, shadcn ui
-src/constants/    Site copy, navigation, media, tech icons
+src/constants/    Site copy, navigation, offer
 src/data/         Catalogue entries (services, solutions, industries, cities)
 src/pages/        One file per route
 ```

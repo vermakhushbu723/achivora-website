@@ -1,5 +1,5 @@
 import { ArrowRight, Check } from 'lucide-react';
-import { Phone, MapPin, Clock } from '@/components/ColorIcon';
+import { Phone, MapPin, Clock } from '@/components/BrandIcon';
 import {
   Accordion,
   AccordionContent,
@@ -55,7 +55,7 @@ export default function CityDetailPage() {
     description: !entry
       ? ''
       : isNoida
-        ? 'Website, app and software development in Noida. Meet our team in Sector 62 and get a written estimate in two working days.'
+        ? 'Website, app and software development in Noida. Meet us in Sector 62 and get a written estimate in two working days.'
         : `Website design, web development, mobile app development, e-commerce, SEO and digital marketing for businesses in ${entry.city}, ${entry.state}.`,
     path: `/locations/${slug ?? ''}`,
   });
@@ -73,7 +73,6 @@ export default function CityDetailPage() {
   return (
     <div className="animate-fade-in">
       <PageHero
-        image="cityNight"
         title={
           <>
             Web Development Company in <span className="text-primary">{entry.city}</span>
@@ -83,7 +82,7 @@ export default function CityDetailPage() {
         crumbs={[{ label: 'Locations', to: '/locations' }, { label: entry.city }]}
       >
         <Link to="/contact" className="btn-white text-base px-8 py-3.5">
-          Get a Free Quote
+          Get a Free Consultation
           <ArrowRight className="h-5 w-5" />
         </Link>
         <a
@@ -137,7 +136,7 @@ export default function CityDetailPage() {
       {isNoida && (
         <Section band="surface">
           <SectionHeading
-            title="Meet our Noida team"
+            title="Visit us in Noida"
             subtitle="We are based in Sector 62 and work in person with businesses across Noida and Delhi NCR."
           />
 
@@ -148,16 +147,14 @@ export default function CityDetailPage() {
               <ul className="space-y-3 text-sm text-text-main">
                 <li className="flex items-start gap-3">
                   <MapPin className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                  <span>A Block, Sector 62, Noida, Uttar Pradesh 201301, India</span>
+                  <span>{SITE.address}</span>
                 </li>
-                {SITE.phones.map((p) => (
-                  <li key={p.href} className="flex items-start gap-3">
-                    <Phone className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                    <a href={p.href} className="font-medium hover:text-primary transition-colors">
-                      {p.display}
-                    </a>
-                  </li>
-                ))}
+                <li className="flex items-start gap-3">
+                  <Phone className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                  <a href={SITE.phoneHref} className="font-medium hover:text-primary transition-colors">
+                    {SITE.phone}
+                  </a>
+                </li>
                 <li className="flex items-start gap-3">
                   <Clock className="h-5 w-5 text-primary shrink-0 mt-0.5" />
                   <span>{SITE.businessHours}</span>
@@ -170,7 +167,7 @@ export default function CityDetailPage() {
               </p>
               <div className="mt-auto flex flex-wrap gap-3 pt-2">
                 <Link to="/contact" className="btn-primary px-6 py-3">
-                  Get a Free Quote
+                  Get a Free Consultation
                   <ArrowRight className="h-5 w-5" />
                 </Link>
                 <a
@@ -188,7 +185,7 @@ export default function CityDetailPage() {
             <div className="surface-card overflow-hidden min-h-[320px]">
               <iframe
                 title="Achivora office in Noida Sector 62"
-                src="https://www.google.com/maps?q=A%20Block%2C%20Sector%2062%2C%20Noida&output=embed"
+                src={SITE.mapEmbed}
                 className="w-full h-full min-h-[320px] border-0"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"

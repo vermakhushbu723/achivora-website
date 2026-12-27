@@ -49,6 +49,6 @@ export const MEGA_MENUS: MegaMenu[] = [
 export const NAV_LINKS: MegaLink[] = [
   { label: 'Portfolio', path: '/portfolio' },
   { label: 'About', path: '/about' },
-  { label: 'Blog', path: '/insights' },
+  { label: 'Blog', path: '/blog' },
   { label: 'Contact', path: '/contact' },
 ];

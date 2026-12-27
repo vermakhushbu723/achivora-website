@@ -39,35 +39,3 @@ export function useReveal<T extends HTMLElement = HTMLDivElement>(
 
   return { ref, shown };
 }
-
-/**
- * Counts from 0 up to `end` once `active` turns true — used by the stats strip.
- */
-export function useCountUp(end: number, active: boolean, duration = 1800) {
-  const [value, setValue] = useState(0);
-
-  useEffect(() => {
-    if (!active) return;
-
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setValue(end);
-      return;
-    }
-
-    let frame = 0;
-    const start = performance.now();
-
-    const tick = (now: number) => {
-      const progress = Math.min((now - start) / duration, 1);
-      // easeOutCubic, so the number decelerates into its final value
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setValue(Math.round(end * eased));
-      if (progress < 1) frame = requestAnimationFrame(tick);
-    };
-
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [end, active, duration]);
-
-  return value;
-}

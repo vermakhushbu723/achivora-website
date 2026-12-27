@@ -1,5 +1,5 @@
 import { ArrowRight } from 'lucide-react';
-import { MapPin } from '@/components/ColorIcon';
+import { MapPin } from '@/components/BrandIcon';
 import { Link } from '@tanstack/react-router';
 import { CITIES } from '@/data/cities';
 import { Section } from '@/components/home/Section';
@@ -17,7 +17,7 @@ export default function LocationsPage() {
   return (
     <div className="animate-fade-in">
       <PageHero
-        image="cityIndia"
+        crumbs={[{ label: 'Locations' }]}
         title="Serving Businesses Across India"
         subtitle="Based in Noida, working with clients in person across Delhi NCR and remotely across India."
       />
@@ -37,7 +37,7 @@ export default function LocationsPage() {
               Our head office — Noida, Sector 62
             </span>
             <span className="block text-text-sub text-sm mt-0.5">
-              Meet the team in person across Delhi NCR. See our Noida page for office details and a map.
+              Meet us in person across Delhi NCR. See our Noida page for office details and a map.
             </span>
           </span>
           <span className="inline-flex items-center gap-1.5 text-primary text-sm font-bold">

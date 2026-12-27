@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowRight, Bell, Check, ChevronRight, Home, Search, Send, Sparkles, User } from 'lucide-react';
-import { MapPin, Star } from '@/components/ColorIcon';
+import { MapPin, Star } from '@/components/BrandIcon';
 
 /**
  * App screens are rendered in code from a small set of archetypes, each fed

@@ -1,5 +1,5 @@
-import { MapPin, ShieldCheck } from '@/components/ColorIcon';
-import { SITE } from '@/constants/site';
+import { MapPin, ShieldCheck } from '@/components/BrandIcon';
+import { PRICE_NOTE, SITE } from '@/constants/site';
 import EnquiryForm from '@/components/EnquiryForm';
 import { Reveal, Section } from './Section';
 
@@ -10,11 +10,10 @@ export default function ReachOut() {
         <Reveal variant="left">
           <span className="eyebrow">Reach Out</span>
           <h2 className="mt-2.5 text-[1.6rem] sm:text-[2rem] md:text-[2.75rem] font-extrabold text-text-main leading-tight">
-            Partnering for Business Success
+            Get a Free Consultation
           </h2>
           <p className="mt-4 text-base text-text-sub leading-relaxed">
-            Let our experts discover the right solution for you. Share a brief and
-            you will have a written estimate and timeline within two working days.
+            {PRICE_NOTE}
           </p>
 
           <div className="mt-6 space-y-3">

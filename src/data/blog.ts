@@ -6,7 +6,6 @@ export interface BlogPost {
   date: string;
   author?: string;
   readTime: string;
-  image: string;
   body: readonly string[];
 }
 
@@ -18,17 +17,17 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     "excerpt": "Most business websites in India cost between ₹10,000 and ₹1,50,000. See the price by website type, the yearly costs quotes skip, and how to avoid overpaying.",
     "date": "Dec 22, 2026",
     "readTime": "9 min read",
-    "image": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=1400&auto=format&fit=crop",
     "body": [
       "A simple website costs about ₹10,000 to ₹30,000. A proper business website costs about ₹40,000 to ₹1,50,000. An online store costs about ₹75,000 to ₹4,00,000. A custom web app starts near ₹2,50,000. Add 18% GST, and plan for yearly running costs after launch.",
+      "**These are general market ranges in India, not Achivora’s prices.** Our price depends on your requirement. [Share your project](/contact) and get a written estimate within 2 working days.",
       "These are market ranges, not Achivora prices. Every guide gives a different range, so use them to judge quotes, not to fix a budget. If you want a number for your own project, [talk to our team](/contact) and get a written estimate in two working days.",
       "## What a website costs by type",
       "A static website runs about ₹10,000 to ₹30,000. A small business site of 5 to 15 pages typically runs ₹10,000 to ₹80,000, and a custom-designed professional site ₹80,000 to ₹1,50,000. A small dynamic business website can run ₹40,000 to ₹1,20,000. If you run a small company, see our [website design services](/services/web-design) for what we build in this range.",
-      "For online stores, Shopify or WooCommerce builds typically run ₹75,000 to ₹2,00,000. E-commerce can start around ₹1,50,000 and pass ₹4,00,000, while a custom or enterprise build runs from ₹2,50,000 to ₹10,00,000 and above. Read how we approach [e-commerce development](/services/e-commerce-development).",
+      "For online stores, Shopify or WooCommerce builds typically run ₹75,000 to ₹2,00,000. E-commerce can start around ₹1,50,000 and pass ₹4,00,000, while a custom or enterprise build runs from ₹2,50,000 to ₹10,00,000 and above. Read how we approach [e-commerce development](/industries/e-commerce-development).",
       "If you plan to use WordPress, our [WordPress development service](/services/wordpress-development) covers themes, plugins and store setups. For anything larger, see our [web development service](/services/web-development).",
       "## Why two businesses get very different quotes",
       "Five things move the price most.",
-      "- **Pages.** Extra pages cost about ₹1,000 to ₹5,000 each.\n- **Design.** A template costs less. A custom design costs more.\n- **Features.** A payment gateway adds ₹10,000 to ₹40,000, a chatbot ₹15,000 to ₹1,00,000, and a CRM link ₹20,000 to ₹1,50,000. We build both [custom CRM software](/services/crm-development) and [AI chatbots and agents](/services/ai-agent-development).\n- **Speed.** Rush work can add 20% to 50%.\n- **Who builds it.** A freelancer may charge ₹15,000 to ₹80,000 for a small site, but support can suffer if they get busy. A small agency charges ₹50,000 to ₹5,00,000 and includes testing and support after launch.",
+      "- **Pages.** Extra pages cost about ₹1,000 to ₹5,000 each.\n- **Design.** A template costs less. A custom design costs more.\n- **Features.** A payment gateway adds ₹10,000 to ₹40,000, a chatbot ₹15,000 to ₹1,00,000, and a CRM link ₹20,000 to ₹1,50,000. We build both [custom CRM software](/solutions/crm-development) and [AI chatbots and agents](/solutions/ai-agent-development).\n- **Speed.** Rush work can add 20% to 50%.\n- **Who builds it.** A freelancer may charge ₹15,000 to ₹80,000 for a small site, but support can suffer if they get busy. A small agency charges ₹50,000 to ₹5,00,000 and includes testing and support after launch.",
       "## The costs after launch that most quotes skip",
       "The build is a one-time cost. These keep coming.",
       "- **Domain and hosting.** A domain costs ₹500 to ₹1,500 a year, and shared hosting ₹2,000 to ₹5,000 a year.\n- **Maintenance.** Plan on 15% to 20% of the build cost every year. A ₹30,000 website may need ₹15,000 or more a year to run.\n- **GST.** Most bills add 18%, so check whether your quote includes it.\n- **Payment fees.** Gateways take 2% to 3% of each sale, billed separately.\n- **Content and branding.** Writing, logo and photos cost ₹5,000 to ₹30,000.\n- **Search visibility.** A site nobody finds earns nothing. Our [SEO services](/services/seo-services) cover the setup.",
@@ -58,9 +57,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     "category": "Marketing",
     "excerpt": "Score every enquiry out of 100 on fit and interest, then call hot leads within 15 minutes. A simple lead scoring system you can start in Excel today.",
     "date": "Dec 24, 2026",
-    "author": "Priyansh",
     "readTime": "8 min read",
-    "image": "https://images.unsplash.com/photo-1556745757-8d76bdb6984b?q=80&w=1400&auto=format&fit=crop",
     "body": [
       "## The short answer",
       "To rank leads, give every new enquiry a score out of 100. Half the points come from fit (is this person a good match for your business?). The other half come from interest (are they ready to buy now?). Leads that score 70 or more are hot, 40 to 69 are warm, and below 40 are cold. Call hot leads within 15 minutes, warm leads the same day, and move cold leads to a slow follow up list.",
@@ -114,9 +111,7 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     "category": "Business",
     "excerpt": "When Excel is still enough, where it quietly loses you leads, what a CRM costs in India in 2026, and how to switch in seven days.",
     "date": "Dec 22, 2026",
-    "author": "Priyansh",
     "readTime": "11 min read",
-    "image": "https://images.unsplash.com/photo-1556155092-490a1ba16284?q=80&w=1400&auto=format&fit=crop",
     "body": [
       "**The short answer:** Excel works while you have a handful of leads and one person who replies the same day. A CRM pays off the moment leads get lost, two people touch the same customer, or follow ups depend on someone’s memory. For most Indian small businesses, that moment arrives sooner than they think.",
       "If you track leads in an Excel sheet, a WhatsApp group and a notebook, this guide is for you. You will learn where Excel quietly loses you money, what a CRM really does, what it costs in India in 2026, and how to move in seven days without a big project.",
@@ -178,7 +173,6 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     "excerpt": "What is genuinely changing in layout, motion and type, and what is just noise.",
     "date": "Jun 7, 2026",
     "readTime": "7 min read",
-    "image": "https://images.unsplash.com/photo-1531973576160-7125cd663d86?q=80&w=1400&auto=format&fit=crop",
     "body": [
       "What is genuinely changing in layout, motion and type, and what is just noise. This piece walks through the practical side of it, based on what we see across client projects rather than what reads well on a slide.",
       "The first thing worth saying is that most teams already know roughly what they should be doing here. What actually blocks progress is sequencing: which change to make first, how to measure whether it worked, and what to stop doing to make room for it.",
@@ -194,7 +188,6 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     "excerpt": "The commercial case for owning your storefront instead of renting attention.",
     "date": "May 10, 2026",
     "readTime": "8 min read",
-    "image": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1400&auto=format&fit=crop",
     "body": [
       "The commercial case for owning your storefront instead of renting attention. This piece walks through the practical side of it, based on what we see across client projects rather than what reads well on a slide.",
       "The first thing worth saying is that most teams already know roughly what they should be doing here. What actually blocks progress is sequencing: which change to make first, how to measure whether it worked, and what to stop doing to make room for it.",
@@ -210,7 +203,6 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     "excerpt": "Practical wins from AI in the build pipeline, and where it still gets in the way.",
     "date": "Apr 13, 2026",
     "readTime": "9 min read",
-    "image": "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?q=80&w=1400&auto=format&fit=crop",
     "body": [
       "Practical wins from AI in the build pipeline, and where it still gets in the way. This piece walks through the practical side of it, based on what we see across client projects rather than what reads well on a slide.",
       "The first thing worth saying is that most teams already know roughly what they should be doing here. What actually blocks progress is sequencing: which change to make first, how to measure whether it worked, and what to stop doing to make room for it.",
@@ -226,7 +218,6 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     "excerpt": "Search is changing fast. Here is what still earns rankings this year.",
     "date": "Mar 16, 2026",
     "readTime": "10 min read",
-    "image": "https://images.unsplash.com/photo-1553877522-43269d4ea984?q=80&w=1400&auto=format&fit=crop",
     "body": [
       "Search is changing fast. Here is what still earns rankings this year. This piece walks through the practical side of it, based on what we see across client projects rather than what reads well on a slide.",
       "The first thing worth saying is that most teams already know roughly what they should be doing here. What actually blocks progress is sequencing: which change to make first, how to measure whether it worked, and what to stop doing to make room for it.",
@@ -242,7 +233,6 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     "excerpt": "Formats and distribution channels that are compounding right now.",
     "date": "Feb 19, 2026",
     "readTime": "5 min read",
-    "image": "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1400&auto=format&fit=crop",
     "body": [
       "Formats and distribution channels that are compounding right now. This piece walks through the practical side of it, based on what we see across client projects rather than what reads well on a slide.",
       "The first thing worth saying is that most teams already know roughly what they should be doing here. What actually blocks progress is sequencing: which change to make first, how to measure whether it worked, and what to stop doing to make room for it.",
@@ -258,7 +248,6 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     "excerpt": "How connected devices change the architecture of a web platform.",
     "date": "Jan 22, 2026",
     "readTime": "6 min read",
-    "image": "https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=1400&auto=format&fit=crop",
     "body": [
       "How connected devices change the architecture of a web platform. This piece walks through the practical side of it, based on what we see across client projects rather than what reads well on a slide.",
       "The first thing worth saying is that most teams already know roughly what they should be doing here. What actually blocks progress is sequencing: which change to make first, how to measure whether it worked, and what to stop doing to make room for it.",
@@ -274,7 +263,6 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     "excerpt": "JIT, enums and fibers, the updates that genuinely affect how you write PHP.",
     "date": "Aug 25, 2026",
     "readTime": "7 min read",
-    "image": "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=1400&auto=format&fit=crop",
     "body": [
       "JIT, enums and fibers, the updates that genuinely affect how you write PHP. This piece walks through the practical side of it, based on what we see across client projects rather than what reads well on a slide.",
       "The first thing worth saying is that most teams already know roughly what they should be doing here. What actually blocks progress is sequencing: which change to make first, how to measure whether it worked, and what to stop doing to make room for it.",
@@ -290,7 +278,6 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     "excerpt": "Platform choices from Shopify to fully headless, and who each one suits.",
     "date": "Jul 1, 2026",
     "readTime": "8 min read",
-    "image": "https://images.unsplash.com/photo-1556761175-b413da4baf72?q=80&w=1400&auto=format&fit=crop",
     "body": [
       "Platform choices from Shopify to fully headless, and who each one suits. This piece walks through the practical side of it, based on what we see across client projects rather than what reads well on a slide.",
       "The first thing worth saying is that most teams already know roughly what they should be doing here. What actually blocks progress is sequencing: which change to make first, how to measure whether it worked, and what to stop doing to make room for it.",
@@ -306,7 +293,6 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     "excerpt": "Beyond currency: supply chain, provenance and settlement use cases.",
     "date": "Jun 4, 2026",
     "readTime": "9 min read",
-    "image": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1400&auto=format&fit=crop",
     "body": [
       "Beyond currency: supply chain, provenance and settlement use cases. This piece walks through the practical side of it, based on what we see across client projects rather than what reads well on a slide.",
       "The first thing worth saying is that most teams already know roughly what they should be doing here. What actually blocks progress is sequencing: which change to make first, how to measure whether it worked, and what to stop doing to make room for it.",
@@ -322,7 +308,6 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     "excerpt": "Two words used interchangeably that mean quite different things.",
     "date": "May 7, 2026",
     "readTime": "10 min read",
-    "image": "https://images.unsplash.com/photo-1497366754035-f200968a6e72?q=80&w=1400&auto=format&fit=crop",
     "body": [
       "Two words used interchangeably that mean quite different things. This piece walks through the practical side of it, based on what we see across client projects rather than what reads well on a slide.",
       "The first thing worth saying is that most teams already know roughly what they should be doing here. What actually blocks progress is sequencing: which change to make first, how to measure whether it worked, and what to stop doing to make room for it.",
@@ -338,7 +323,6 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     "excerpt": "A plain-language primer for founders who keep nodding along in meetings.",
     "date": "Apr 10, 2026",
     "readTime": "5 min read",
-    "image": "https://images.unsplash.com/photo-1497215728101-856f4ea42174?q=80&w=1400&auto=format&fit=crop",
     "body": [
       "A plain-language primer for founders who keep nodding along in meetings. This piece walks through the practical side of it, based on what we see across client projects rather than what reads well on a slide.",
       "The first thing worth saying is that most teams already know roughly what they should be doing here. What actually blocks progress is sequencing: which change to make first, how to measure whether it worked, and what to stop doing to make room for it.",
@@ -354,7 +338,6 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     "excerpt": "Separating the useful idea from the SEO folklore built on top of it.",
     "date": "Mar 13, 2026",
     "readTime": "6 min read",
-    "image": "https://images.unsplash.com/photo-1573164713988-8665fc963095?q=80&w=1400&auto=format&fit=crop",
     "body": [
       "Separating the useful idea from the SEO folklore built on top of it. This piece walks through the practical side of it, based on what we see across client projects rather than what reads well on a slide.",
       "The first thing worth saying is that most teams already know roughly what they should be doing here. What actually blocks progress is sequencing: which change to make first, how to measure whether it worked, and what to stop doing to make room for it.",
@@ -370,7 +353,6 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     "excerpt": "Quality score, ad relevance and the levers that actually reduce CPC.",
     "date": "Feb 16, 2026",
     "readTime": "7 min read",
-    "image": "https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1400&auto=format&fit=crop",
     "body": [
       "Quality score, ad relevance and the levers that actually reduce CPC. This piece walks through the practical side of it, based on what we see across client projects rather than what reads well on a slide.",
       "The first thing worth saying is that most teams already know roughly what they should be doing here. What actually blocks progress is sequencing: which change to make first, how to measure whether it worked, and what to stop doing to make room for it.",
@@ -386,7 +368,6 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     "excerpt": "A realistic plan for teams without a dedicated social manager.",
     "date": "Jan 19, 2026",
     "readTime": "8 min read",
-    "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1400&auto=format&fit=crop",
     "body": [
       "A realistic plan for teams without a dedicated social manager. This piece walks through the practical side of it, based on what we see across client projects rather than what reads well on a slide.",
       "The first thing worth saying is that most teams already know roughly what they should be doing here. What actually blocks progress is sequencing: which change to make first, how to measure whether it worked, and what to stop doing to make room for it.",
@@ -402,7 +383,6 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     "excerpt": "Where an agency adds leverage, and where you are better off in-house.",
     "date": "Aug 22, 2026",
     "readTime": "9 min read",
-    "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1400&auto=format&fit=crop",
     "body": [
       "Where an agency adds leverage, and where you are better off in-house. This piece walks through the practical side of it, based on what we see across client projects rather than what reads well on a slide.",
       "The first thing worth saying is that most teams already know roughly what they should be doing here. What actually blocks progress is sequencing: which change to make first, how to measure whether it worked, and what to stop doing to make room for it.",
@@ -418,7 +398,6 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     "excerpt": "Why WordPress still runs a huge share of the web, and when to avoid it.",
     "date": "Jul 25, 2026",
     "readTime": "10 min read",
-    "image": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1400&auto=format&fit=crop",
     "body": [
       "Why WordPress still runs a huge share of the web, and when to avoid it. This piece walks through the practical side of it, based on what we see across client projects rather than what reads well on a slide.",
       "The first thing worth saying is that most teams already know roughly what they should be doing here. What actually blocks progress is sequencing: which change to make first, how to measure whether it worked, and what to stop doing to make room for it.",
@@ -434,7 +413,6 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     "excerpt": "React, Next, Laravel, Django: matching the framework to the problem.",
     "date": "Jun 1, 2026",
     "readTime": "5 min read",
-    "image": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=1400&auto=format&fit=crop",
     "body": [
       "React, Next, Laravel, Django: matching the framework to the problem. This piece walks through the practical side of it, based on what we see across client projects rather than what reads well on a slide.",
       "The first thing worth saying is that most teams already know roughly what they should be doing here. What actually blocks progress is sequencing: which change to make first, how to measure whether it worked, and what to stop doing to make room for it.",
@@ -450,7 +428,6 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     "excerpt": "Breakpoints, fluid type and the layout patterns that hold up everywhere.",
     "date": "May 4, 2026",
     "readTime": "6 min read",
-    "image": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1400&auto=format&fit=crop",
     "body": [
       "Breakpoints, fluid type and the layout patterns that hold up everywhere. This piece walks through the practical side of it, based on what we see across client projects rather than what reads well on a slide.",
       "The first thing worth saying is that most teams already know roughly what they should be doing here. What actually blocks progress is sequencing: which change to make first, how to measure whether it worked, and what to stop doing to make room for it.",
@@ -466,7 +443,6 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     "excerpt": "From catalogue structure to checkout, the decisions that shape conversion.",
     "date": "Apr 7, 2026",
     "readTime": "7 min read",
-    "image": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1400&auto=format&fit=crop",
     "body": [
       "From catalogue structure to checkout, the decisions that shape conversion. This piece walks through the practical side of it, based on what we see across client projects rather than what reads well on a slide.",
       "The first thing worth saying is that most teams already know roughly what they should be doing here. What actually blocks progress is sequencing: which change to make first, how to measure whether it worked, and what to stop doing to make room for it.",
@@ -482,7 +458,6 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     "excerpt": "What happens between the kickoff call and launch day.",
     "date": "Mar 10, 2026",
     "readTime": "8 min read",
-    "image": "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=1400&auto=format&fit=crop",
     "body": [
       "What happens between the kickoff call and launch day. This piece walks through the practical side of it, based on what we see across client projects rather than what reads well on a slide.",
       "The first thing worth saying is that most teams already know roughly what they should be doing here. What actually blocks progress is sequencing: which change to make first, how to measure whether it worked, and what to stop doing to make room for it.",
@@ -498,7 +473,6 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     "excerpt": "Lead quality beats lead volume. How to build a funnel that closes.",
     "date": "Feb 13, 2026",
     "readTime": "9 min read",
-    "image": "https://images.unsplash.com/photo-1531973576160-7125cd663d86?q=80&w=1400&auto=format&fit=crop",
     "body": [
       "Lead quality beats lead volume. How to build a funnel that closes. This piece walks through the practical side of it, based on what we see across client projects rather than what reads well on a slide.",
       "The first thing worth saying is that most teams already know roughly what they should be doing here. What actually blocks progress is sequencing: which change to make first, how to measure whether it worked, and what to stop doing to make room for it.",
@@ -514,7 +488,6 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     "excerpt": "A practical checklist for founders launching their first proper site.",
     "date": "Jan 16, 2026",
     "readTime": "10 min read",
-    "image": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1400&auto=format&fit=crop",
     "body": [
       "A practical checklist for founders launching their first proper site. This piece walks through the practical side of it, based on what we see across client projects rather than what reads well on a slide.",
       "The first thing worth saying is that most teams already know roughly what they should be doing here. What actually blocks progress is sequencing: which change to make first, how to measure whether it worked, and what to stop doing to make room for it.",
@@ -530,7 +503,6 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     "excerpt": "The small set worth installing, and the bloat worth avoiding.",
     "date": "Aug 19, 2026",
     "readTime": "5 min read",
-    "image": "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?q=80&w=1400&auto=format&fit=crop",
     "body": [
       "The small set worth installing, and the bloat worth avoiding. This piece walks through the practical side of it, based on what we see across client projects rather than what reads well on a slide.",
       "The first thing worth saying is that most teams already know roughly what they should be doing here. What actually blocks progress is sequencing: which change to make first, how to measure whether it worked, and what to stop doing to make room for it.",
@@ -546,7 +518,6 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     "excerpt": "Core Web Vitals, caching and image strategy that measurably move the needle.",
     "date": "Jul 22, 2026",
     "readTime": "6 min read",
-    "image": "https://images.unsplash.com/photo-1553877522-43269d4ea984?q=80&w=1400&auto=format&fit=crop",
     "body": [
       "Core Web Vitals, caching and image strategy that measurably move the needle. This piece walks through the practical side of it, based on what we see across client projects rather than what reads well on a slide.",
       "The first thing worth saying is that most teams already know roughly what they should be doing here. What actually blocks progress is sequencing: which change to make first, how to measure whether it worked, and what to stop doing to make room for it.",
@@ -562,7 +533,6 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     "excerpt": "WCAG without the jargon, and why it improves the site for everyone.",
     "date": "Jun 25, 2026",
     "readTime": "7 min read",
-    "image": "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1400&auto=format&fit=crop",
     "body": [
       "WCAG without the jargon, and why it improves the site for everyone. This piece walks through the practical side of it, based on what we see across client projects rather than what reads well on a slide.",
       "The first thing worth saying is that most teams already know roughly what they should be doing here. What actually blocks progress is sequencing: which change to make first, how to measure whether it worked, and what to stop doing to make room for it.",
@@ -578,7 +548,6 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     "excerpt": "SPAs versus server-rendered apps, and the SEO trade-offs of each.",
     "date": "May 1, 2026",
     "readTime": "8 min read",
-    "image": "https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=1400&auto=format&fit=crop",
     "body": [
       "SPAs versus server-rendered apps, and the SEO trade-offs of each. This piece walks through the practical side of it, based on what we see across client projects rather than what reads well on a slide.",
       "The first thing worth saying is that most teams already know roughly what they should be doing here. What actually blocks progress is sequencing: which change to make first, how to measure whether it worked, and what to stop doing to make room for it.",
@@ -594,7 +563,6 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     "excerpt": "Signals worth screening for, and the interview questions that reveal them.",
     "date": "Apr 4, 2026",
     "readTime": "9 min read",
-    "image": "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=1400&auto=format&fit=crop",
     "body": [
       "Signals worth screening for, and the interview questions that reveal them. This piece walks through the practical side of it, based on what we see across client projects rather than what reads well on a slide.",
       "The first thing worth saying is that most teams already know roughly what they should be doing here. What actually blocks progress is sequencing: which change to make first, how to measure whether it worked, and what to stop doing to make room for it.",
@@ -610,7 +578,6 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     "excerpt": "Segmentation, deliverability and the metrics that predict revenue.",
     "date": "Mar 7, 2026",
     "readTime": "10 min read",
-    "image": "https://images.unsplash.com/photo-1556761175-b413da4baf72?q=80&w=1400&auto=format&fit=crop",
     "body": [
       "Segmentation, deliverability and the metrics that predict revenue. This piece walks through the practical side of it, based on what we see across client projects rather than what reads well on a slide.",
       "The first thing worth saying is that most teams already know roughly what they should be doing here. What actually blocks progress is sequencing: which change to make first, how to measure whether it worked, and what to stop doing to make room for it.",

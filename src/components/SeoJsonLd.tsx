@@ -2,6 +2,7 @@ import { useRouterState } from '@tanstack/react-router';
 import { useJsonLd, breadcrumbLd, type Crumb } from '@/lib/jsonLd';
 import { findEntry, type CatalogSection } from '@/data/catalog';
 import { CITIES } from '@/data/cities';
+import { PROJECTS } from '@/data/projects';
 
 /** Readable names for the fixed first path segment. */
 const SECTION_NAME: Record<string, string> = {
@@ -10,11 +11,13 @@ const SECTION_NAME: Record<string, string> = {
   solutions: 'Solutions',
   industries: 'Industries',
   locations: 'Locations',
-  insights: 'Blog',
+  blog: 'Blog',
   portfolio: 'Portfolio',
-  career: 'Careers',
+  careers: 'Careers',
   contact: 'Contact',
   faq: 'FAQ',
+  'new-year-offer': 'New Year Offer',
+  'refund-policy': 'Refund & Cancellation Policy',
   'privacy-policy': 'Privacy Policy',
   'terms-conditions': 'Terms & Conditions',
   'thank-you': 'Thank You',
@@ -30,6 +33,10 @@ function leafName(section: string, slug: string): string {
   if (section === 'locations') {
     const city = CITIES.find((c) => c.slug === slug);
     if (city) return `Web Development in ${city.city}`;
+  }
+  if (section === 'portfolio') {
+    const project = PROJECTS.find((p) => p.key === slug);
+    if (project) return project.name;
   }
   return titleCase(slug);
 }

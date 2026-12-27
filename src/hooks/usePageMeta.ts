@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { isServer, ssrHead } from '@/lib/ssrHead';
 
 const ORIGIN = 'https://achivora.com';
 const BRAND = 'Achivora';
@@ -30,9 +31,11 @@ export function usePageMeta({
   description: string;
   path: string;
 }) {
+  const fullTitle = title.includes(BRAND) ? title : `${title} | ${BRAND}`;
+  const url = `${ORIGIN}${path === '/' ? '/' : path.replace(/\/$/, '')}`;
+  if (isServer) Object.assign(ssrHead.current, { title: fullTitle, description, url });
+
   useEffect(() => {
-    const fullTitle = title.includes(BRAND) ? title : `${title} | ${BRAND}`;
-    const url = `${ORIGIN}${path === '/' ? '/' : path.replace(/\/$/, '')}`;
 
     document.title = fullTitle;
     setMeta('name', 'description', description);
@@ -51,5 +54,5 @@ export function usePageMeta({
     canonical.href = url;
 
     window.scrollTo(0, 0);
-  }, [title, description, path]);
+  }, [fullTitle, description, url]);
 }

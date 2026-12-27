@@ -1,7 +1,10 @@
-import { Award, Heart, Target } from '@/components/ColorIcon';
-import { STATS, VALUE_PROP } from '@/constants/site';
-import { photo } from '@/constants/media';
+import { Award, Heart, Target } from '@/components/BrandIcon';
+import { FACTS, SITE, VALUE_PROP } from '@/constants/site';
+import { PROJECTS } from '@/data/projects';
+import { ProjectCover } from '@/components/showcase/ProjectCard';
 import { Reveal, Section, SectionHeading } from '@/components/home/Section';
+import ProcessSteps from '@/components/home/ProcessSteps';
+import ServicesGrid from '@/components/home/ServicesGrid';
 import BuildTogether from '@/components/home/BuildTogether';
 import PageHero from '@/components/PageHero';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -20,15 +23,8 @@ const VALUES = [
   {
     icon: Heart,
     title: 'Long-term partners',
-    description: 'Most clients stay with us after launch for support, updates and new features.',
+    description: 'We stay on after launch for support, updates and new features.',
   },
-];
-
-/** The company's real history: founded in 2024. */
-const MILESTONES = [
-  { year: '2024', title: 'Founded in Noida', description: 'Started building websites and apps for Indian businesses.' },
-  { year: '2025', title: 'First 20 projects', description: 'Grew into a full in-house team of developers, designers and QA.' },
-  { year: '2026', title: '35+ projects', description: 'Serving clients in 20+ cities with a 98% retention rate.' },
 ];
 
 export default function AboutPage() {
@@ -42,21 +38,16 @@ export default function AboutPage() {
   return (
     <div className="animate-fade-in">
       <PageHero
-        image="teamWhiteboard"
         title="About Achivora"
+        crumbs={[{ label: 'About' }]}
         subtitle="A web, app and software development team in Noida, building digital products for businesses across India."
       />
 
       <Section band="surface">
         <div className="grid md:grid-cols-2 gap-6 items-center">
           <Reveal variant="left">
-            <div className="rounded-2xl overflow-hidden shadow-card border border-border aspect-[4/3]">
-              <img
-                src={photo('teamStandup', 1000)}
-                alt="The Achivora team at work"
-                loading="lazy"
-                className="w-full h-full object-cover"
-              />
+            <div className="rounded-2xl overflow-hidden shadow-card border border-border aspect-[16/10]">
+              <ProjectCover project={PROJECTS[0]} />
             </div>
           </Reveal>
 
@@ -70,13 +61,14 @@ export default function AboutPage() {
               </p>
             ))}
 
+            <p className="mt-4 text-sm font-semibold text-text-main">{`${SITE.legalName}, ${SITE.address}`}</p>
+
             <dl className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-7">
-              {STATS.map((s) => (
+              {FACTS.map((s) => (
                 <div key={s.label}>
                   <dt className="sr-only">{s.label}</dt>
                   <dd className="text-2xl font-black text-primary tabular-nums">
                     {s.value}
-                    {s.suffix}
                   </dd>
                   <dd className="text-xs text-text-sub mt-1">{s.label}</dd>
                 </div>
@@ -87,7 +79,7 @@ export default function AboutPage() {
       </Section>
 
       <Section band="canvas">
-        <SectionHeading title="How we work" />
+        <SectionHeading title="What you can expect" />
         <div className="grid sm:grid-cols-3 gap-6">
           {VALUES.map((v, i) => (
             <Reveal key={v.title} delay={i * 80}>
@@ -101,17 +93,11 @@ export default function AboutPage() {
             </Reveal>
           ))}
         </div>
-
-        <ol className="max-w-3xl mx-auto mt-12 grid sm:grid-cols-3 gap-6">
-          {MILESTONES.map((m) => (
-            <li key={m.title} className="border-l-2 border-primary pl-4">
-              <p className="text-xl font-black text-primary">{m.year}</p>
-              <p className="font-bold text-text-main mt-1">{m.title}</p>
-              <p className="text-sm text-text-sub mt-1">{m.description}</p>
-            </li>
-          ))}
-        </ol>
       </Section>
+
+      <ProcessSteps />
+
+      <ServicesGrid />
 
       <BuildTogether />
     </div>

@@ -1,7 +1,7 @@
 /**
  * Achivora identity.
  *
- * The artwork is the supplied PNG lockup in `public/`. Two files ship: the
+ * The artwork is the supplied lockup, exported to WebP in `public/`. Two files ship: the
  * original, whose "Achi" is set in near-black, and a derived variant whose
  * dark ink is white so the lockup holds up on the dark header, hero and
  * footer. The glyph-only crop covers compact slots where the wordmark would
@@ -10,8 +10,8 @@
 
 import { useTheme } from 'next-themes';
 
-const LOCKUP = '/logo.png';
-const LOCKUP_DARK = '/logo-dark.png';
+const LOCKUP = '/logo.webp';
+const LOCKUP_DARK = '/logo-dark.webp';
 const MARK = '/logo-mark.png';
 
 /** Square glyph on its own — favicon-sized slots, avatars, tight bars. */

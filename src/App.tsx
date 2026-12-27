@@ -6,12 +6,15 @@ import {
   lazyRouteComponent,
   Outlet,
   redirect,
+  type RouterHistory,
 } from '@tanstack/react-router';
+import type { ReactNode } from 'react';
 import { ThemeProvider } from 'next-themes';
 import { Toaster } from '@/components/ui/sonner';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import FloatingActions from './components/FloatingActions';
+import OfferBar from './components/offer/OfferBar';
 import SeoJsonLd from './components/SeoJsonLd';
 
 import HomePage from './pages/HomePage';
@@ -19,16 +22,17 @@ import ContactPage from './pages/ContactPage';
 import ThankYouPage from './pages/ThankYouPage';
 
 import NotFoundPage from './pages/NotFoundPage';
-import { REDIRECTS } from './data/redirects';
+import { redirectFor } from './data/redirects';
 
 /** Public marketing shell: header, footer and the floating contact rail. */
-function SiteLayout() {
+function SiteLayout({ children }: { children?: ReactNode }) {
   return (
-    <div className="min-h-screen bg-bg">
+    <div className="min-h-screen bg-bg pb-[calc(3.75rem+1px+env(safe-area-inset-bottom))] lg:pb-0">
       <SeoJsonLd />
+      <OfferBar />
       <Header />
       <main>
-        <Outlet />
+        {children ?? <Outlet />}
       </main>
       <Footer />
       <FloatingActions />
@@ -41,7 +45,7 @@ function SiteLayout() {
 const rootRoute = createRootRoute({
   // Merged and retired URLs forward to the page that replaced them.
   beforeLoad: ({ location }) => {
-    const target = REDIRECTS[location.pathname.replace(/\/$/, '') || '/'];
+    const target = redirectFor(location.pathname);
     if (target) throw redirect({ to: target, replace: true });
   },
   component: () => (
@@ -50,14 +54,18 @@ const rootRoute = createRootRoute({
       <Toaster />
     </>
   ),
-  notFoundComponent: NotFoundPage,
+  notFoundComponent: () => (
+    <SiteLayout>
+      <NotFoundPage />
+    </SiteLayout>
+  ),
 });
 
 /** Pathless layout route: gives every marketing page the site chrome. */
 const siteRoute = createRoute({
   getParentRoute: () => rootRoute,
   id: 'site',
-  component: SiteLayout,
+  component: () => <SiteLayout />,
 });
 
 const adminRoute = createRoute({
@@ -113,7 +121,10 @@ const faqRoute = createRoute({ getParentRoute: () => siteRoute, path: '/faq', co
 const privacyRoute = createRoute({ getParentRoute: () => siteRoute, path: '/privacy-policy', component: lazyRouteComponent(() => import('./pages/PrivacyPolicyPage')) });
 const termsRoute = createRoute({ getParentRoute: () => siteRoute, path: '/terms-conditions', component: lazyRouteComponent(() => import('./pages/TermsConditionsPage')) });
 const portfolioRoute = createRoute({ getParentRoute: () => siteRoute, path: '/portfolio', component: lazyRouteComponent(() => import('./pages/PortfolioPage')) });
-const careerRoute = createRoute({ getParentRoute: () => siteRoute, path: '/career', component: lazyRouteComponent(() => import('./pages/CareerPage')) });
+const projectRoute = createRoute({ getParentRoute: () => siteRoute, path: '/portfolio/$slug', component: lazyRouteComponent(() => import('./pages/ProjectPage')) });
+const offerRoute = createRoute({ getParentRoute: () => siteRoute, path: '/new-year-offer', component: lazyRouteComponent(() => import('./pages/OfferPage')) });
+const refundRoute = createRoute({ getParentRoute: () => siteRoute, path: '/refund-policy', component: lazyRouteComponent(() => import('./pages/RefundPolicyPage')) });
+const careerRoute = createRoute({ getParentRoute: () => siteRoute, path: '/careers', component: lazyRouteComponent(() => import('./pages/CareerPage')) });
 
 // Catalogue indexes and detail pages share one component
 const catalogPage = lazyRouteComponent(() => import('./pages/CatalogPage'));
@@ -125,8 +136,8 @@ const industriesRoute = createRoute({ getParentRoute: () => siteRoute, path: '/i
 const industryDetailRoute = createRoute({ getParentRoute: () => siteRoute, path: '/industries/$slug', component: catalogPage });
 const locationsRoute = createRoute({ getParentRoute: () => siteRoute, path: '/locations', component: lazyRouteComponent(() => import('./pages/LocationsPage')) });
 const cityDetailRoute = createRoute({ getParentRoute: () => siteRoute, path: '/locations/$slug', component: lazyRouteComponent(() => import('./pages/CityDetailPage')) });
-const insightsRoute = createRoute({ getParentRoute: () => siteRoute, path: '/insights', component: lazyRouteComponent(() => import('./pages/InsightsPage')) });
-const blogPostRoute = createRoute({ getParentRoute: () => siteRoute, path: '/insights/$slug', component: lazyRouteComponent(() => import('./pages/BlogPostPage')) });
+const insightsRoute = createRoute({ getParentRoute: () => siteRoute, path: '/blog', component: lazyRouteComponent(() => import('./pages/InsightsPage')) });
+const blogPostRoute = createRoute({ getParentRoute: () => siteRoute, path: '/blog/$slug', component: lazyRouteComponent(() => import('./pages/BlogPostPage')) });
 
 const routeTree = rootRoute.addChildren([
   siteRoute.addChildren([
@@ -138,6 +149,9 @@ const routeTree = rootRoute.addChildren([
   privacyRoute,
   termsRoute,
   portfolioRoute,
+  projectRoute,
+  offerRoute,
+  refundRoute,
   careerRoute,
   servicesRoute,
   serviceDetailRoute,
@@ -160,15 +174,19 @@ const routeTree = rootRoute.addChildren([
   ]),
 ]);
 
-const router = createRouter({ routeTree });
+/** A fresh router. The prerender step passes an in-memory history per page. */
+export const makeRouter = (history?: RouterHistory) => createRouter({ routeTree, history });
+
+export const browserRouter = typeof window === 'undefined' ? undefined : makeRouter();
 
 declare module '@tanstack/react-router' {
   interface Register {
-    router: typeof router;
+    router: ReturnType<typeof makeRouter>;
   }
 }
 
-function App() {
+function App({ router = browserRouter }: { router?: ReturnType<typeof makeRouter> }) {
+  if (!router) return null;
   return (
     <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange={false}>
       <RouterProvider router={router} />
