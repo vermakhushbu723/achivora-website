@@ -113,6 +113,32 @@ export const PROJECTS: Project[] = [
     slugs: ['custom-software-development', 'custom-erp-software', 'manufacturing-website-design'],
   },
   {
+    key: 'mybillwill',
+    name: 'mybillwill',
+    industry: 'Custom Software · GST Billing',
+    summary:
+      'GST billing software for businesses that run more than one company: invoices, quotations, challans, payments and accounts in one place.',
+    platforms: ['Web software', 'Installable web app'],
+    highlights: [
+      'Invoices, quotations, delivery challans and credit notes',
+      'Several companies in one login, each with its own customers and products',
+      'Payments by cash, UPI and bank, with expenses and an account book',
+      'Alerts for due and overdue payments, plus reports and export',
+    ],
+    screens: [
+      shot('mybillwill-app-1', 'Dashboard on phone'),
+      shot('mybillwill-app-2', 'Invoices on phone'),
+      shot('mybillwill-app-3', 'Payments received'),
+      shot('mybillwill-app-4', 'More menu'),
+    ],
+    desktop: wide('mybillwill-admin', 'Billing dashboard', 783),
+    webScreens: [
+      wide('mybillwill-invoices', 'Invoices', 783),
+      wide('mybillwill-products', 'Products and GST rates', 783),
+    ],
+    slugs: ['custom-software-development', 'custom-erp-software', 'small-business-website-design'],
+  },
+  {
     key: 'jyotessa',
     name: 'Jyotessa',
     industry: 'E-commerce · Handmade Candles',

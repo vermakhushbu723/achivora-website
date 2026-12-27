@@ -32,7 +32,7 @@ const links = (entries: readonly CatalogEntry[]) =>
 /** The first few projects of a kind; the rest are behind "See more". */
 const isStore = (p: Project) => p.slugs.includes('e-commerce-development');
 const projectLinks = (projects: Project[]) =>
-  projects.slice(0, 5).map((p) => ({ label: p.name, path: projectPath(p) }));
+  projects.slice(0, 6).map((p) => ({ label: p.name, path: projectPath(p) }));
 
 const industries = links(entriesIn('industries'));
 const third = Math.ceil(industries.length / 3);
