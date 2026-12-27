@@ -5,7 +5,7 @@ import ProjectCard from '@/components/showcase/ProjectCard';
 import { Section, SectionHeading } from './Section';
 
 /** Shown on the home page; the portfolio page has them all. */
-const FEATURED = ['acharika', 'roomrd', 'gahna', 'employee-portal'].flatMap(
+const FEATURED = ['iceclub', 'acharika', 'roomrd', 'gahna'].flatMap(
   (key) => PROJECTS.find((p) => p.key === key) ?? [],
 );
 
@@ -18,7 +18,7 @@ export default function PortfolioGrid() {
         title="Projects we have built"
         subtitle="Every picture below is a screenshot from an app or website we built. Open one to see how it works."
       />
-      <div className="grid sm:grid-cols-2 gap-6 lg:gap-8">
+      <div className="grid sm:grid-cols-2 gap-5 lg:gap-6 max-w-4xl mx-auto">
         {FEATURED.map((project, i) => (
           <ProjectCard key={project.key} project={project} index={i} />
         ))}

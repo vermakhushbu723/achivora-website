@@ -58,13 +58,13 @@ export default function ProjectCard({ project, index = 0 }: { project: Project; 
       <span className="block aspect-[16/10]">
         <ProjectCover project={project} index={index} />
       </span>
-      <span className="p-6 flex-1 flex flex-col">
+      <span className="p-5 flex-1 flex flex-col">
         <span className="tag bg-job-tag-bg text-job-tag-txt self-start mb-3">{project.industry}</span>
-        <span className="block font-display font-bold text-text-main text-[1.25rem] mb-2 group-hover:text-primary transition-colors">
+        <span className="block font-display font-bold text-text-main text-lg mb-1.5 group-hover:text-primary transition-colors">
           {project.name}
         </span>
-        <span className="block text-text-sub text-[15px] leading-relaxed flex-1">{project.summary}</span>
-        <span className="inline-flex items-center gap-1.5 text-primary text-sm font-bold mt-4">
+        <span className="block text-text-sub text-sm leading-relaxed flex-1">{project.summary}</span>
+        <span className="inline-flex items-center gap-1.5 text-primary text-sm font-bold mt-3">
           View case study
           <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
         </span>
