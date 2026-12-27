@@ -35,7 +35,7 @@ function FeaturedCard({ project, index }: { project: Project; index: number }) {
 }
 
 /**
- * Home page projects: an intro that stays in view beside a two-column grid.
+ * Home page projects: a centred intro above a two-column grid.
  * On phones the cards become one row to swipe.
  */
 export default function PortfolioGrid() {
@@ -45,8 +45,8 @@ export default function PortfolioGrid() {
         <HeroBackdrop />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-[19rem_1fr] gap-7 lg:gap-12">
-        <div className="lg:sticky lg:top-28 self-start">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-2xl mx-auto text-center">
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#7fe3bd]">Our Work</p>
           <h2 className="mt-3 text-[1.8rem] sm:text-[2.2rem] lg:text-[2.6rem] font-extrabold text-white leading-[1.1]">
             Projects we have built
@@ -54,22 +54,20 @@ export default function PortfolioGrid() {
           <p className="mt-4 text-white/80 leading-relaxed">
             Apps, websites and business software, shown with their own screens. Open one to see how it works.
           </p>
-          <Link to="/portfolio" className="btn-white mt-6 px-7 py-3 hidden lg:inline-flex">
-            See more projects
-            <ArrowRight className="h-4 w-4" />
-          </Link>
         </div>
 
-        <div className="-mx-4 px-4 sm:mx-0 sm:px-0 flex sm:grid sm:grid-cols-2 gap-4 lg:gap-5 overflow-x-auto sm:overflow-visible snap-x snap-mandatory scroll-px-4 py-2 sm:py-0 [scrollbar-width:none]">
+        <div className="mt-7 lg:mt-9 -mx-4 px-4 sm:mx-auto sm:px-0 sm:max-w-4xl flex sm:grid sm:grid-cols-2 gap-4 lg:gap-5 overflow-x-auto sm:overflow-visible snap-x snap-mandatory scroll-px-4 py-2 sm:py-0 [scrollbar-width:none]">
           {FEATURED.map((project, i) => (
             <FeaturedCard key={project.key} project={project} index={i} />
           ))}
         </div>
 
-        <Link to="/portfolio" className="btn-white px-7 py-3 justify-self-center lg:hidden">
-          See more projects
-          <ArrowRight className="h-4 w-4" />
-        </Link>
+        <div className="mt-7 lg:mt-9 text-center">
+          <Link to="/portfolio" className="btn-white px-7 py-3">
+            See more projects
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
       </div>
     </section>
   );
