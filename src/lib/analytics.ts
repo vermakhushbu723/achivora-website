@@ -1,33 +1,27 @@
 /**
  * Marketing analytics: Meta Pixel and Google Analytics 4.
  *
- * Both are loaded only when their id is configured, through Vite env vars:
+ * The Meta Pixel is loaded from the <head> of index.html, which also sends
+ * its PageView. Do not init it here as well, or every visit counts twice.
  *
- *   VITE_META_PIXEL_ID   e.g. 123456789012345
+ * GA4 loads only when its id is configured, through a Vite env var:
+ *
  *   VITE_GA4_ID          e.g. G-XXXXXXXXXX
- *
- * With neither set — the current state until the marketing team hands over
- * the ids — nothing loads and every tracking call below is a safe no-op, so
- * the site runs exactly as before. Drop the ids into `.env` (and the build
- * environment) and the Pixel, GA4 and the lead events start firing with no
- * further code change.
  */
 
-const PIXEL_ID = import.meta.env.VITE_META_PIXEL_ID as string | undefined;
 const GA4_ID = import.meta.env.VITE_GA4_ID as string | undefined;
 
 declare global {
   interface Window {
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
-    fbq?: ((...args: unknown[]) => void) & { callMethod?: (...a: unknown[]) => void; queue?: unknown[] };
-    _fbq?: unknown;
+    fbq?: (...args: unknown[]) => void;
   }
 }
 
 let started = false;
 
-/** Load whichever trackers are configured. Safe to call more than once. */
+/** Load GA4 if it is configured. Safe to call more than once. */
 export function initAnalytics(): void {
   if (started || typeof window === 'undefined') return;
   started = true;
@@ -45,24 +39,6 @@ export function initAnalytics(): void {
     };
     window.gtag('js', new Date());
     window.gtag('config', GA4_ID);
-  }
-
-  if (PIXEL_ID) {
-    /* Standard Meta Pixel bootstrap, adapted to TypeScript. */
-    if (!window.fbq) {
-      const n: Window['fbq'] = function (...args: unknown[]) {
-        n!.callMethod ? n!.callMethod(...args) : n!.queue!.push(args);
-      } as Window['fbq'];
-      n!.queue = [];
-      window.fbq = n;
-      window._fbq = window._fbq || n;
-      const t = document.createElement('script');
-      t.async = true;
-      t.src = 'https://connect.facebook.net/en_US/fbevents.js';
-      document.head.appendChild(t);
-    }
-    window.fbq!('init', PIXEL_ID);
-    window.fbq!('track', 'PageView');
   }
 }
 

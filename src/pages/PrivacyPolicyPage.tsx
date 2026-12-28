@@ -29,7 +29,8 @@ const SECTIONS: readonly LegalSection[] = [
   {
     title: 'Cookies and other services',
     content: [
-      'This website does not currently use advertising or analytics cookies. Your browser remembers your light or dark theme choice on your own device.',
+      'This website uses the Meta Pixel, an advertising and analytics tool from Meta (Facebook and Instagram). It uses cookies and sends Meta information such as the pages you visit, your IP address, your browser type and the fact that you sent an enquiry form, along with the service you chose. We use it to measure our ads and show them to relevant people.',
+      'You can block or delete cookies in your browser settings, and manage the ads you see in your Facebook or Instagram ad settings. Your browser also remembers your light or dark theme choice on your own device.',
       'The office map comes from Google Maps, so Google receives your IP address when it loads. Links to WhatsApp, Facebook and Instagram open those services, which have their own privacy policies.',
     ],
   },
@@ -72,7 +73,7 @@ export default function PrivacyPolicyPage() {
   return (
     <LegalPage
       title="Privacy Policy"
-      updated="27 December 2026"
+      updated="28 December 2026"
       intro="This policy explains what personal data this website collects, why, and what you can ask us to do with it."
       sections={SECTIONS}
     />

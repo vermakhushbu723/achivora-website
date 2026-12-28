@@ -4,8 +4,7 @@ import { initAnalytics } from "./lib/analytics";
 import "./fonts.css";
 import "./index.css";
 
-// Loads the Meta Pixel and GA4 only when their ids are configured; a no-op
-// otherwise, so nothing third-party runs until the marketing team adds them.
+// Loads GA4 only when its id is configured. The Meta Pixel is in index.html.
 initAnalytics();
 
 const root = document.getElementById("root")!;
