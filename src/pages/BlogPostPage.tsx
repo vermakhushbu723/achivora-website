@@ -145,12 +145,26 @@ function BlogBlock({
   );
 }
 
+/** Questions under a "Frequently asked questions" heading, written as "**Question?** Answer". */
+function faqEntries(body: readonly string[]) {
+  const start = body.indexOf('## Frequently asked questions');
+  if (start < 0) return [];
+  const rest = body.slice(start + 1);
+  const end = rest.findIndex((block) => block.startsWith('## '));
+  return (end < 0 ? rest : rest.slice(0, end)).flatMap((block) => {
+    const m = block.match(/^\*\*([^*]+\?)\*\*\s+([\s\S]+)$/);
+    if (!m) return [];
+    const text = m[2].replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\*\*/g, '');
+    return [{ '@type': 'Question', name: m[1], acceptedAnswer: { '@type': 'Answer', text } }];
+  });
+}
+
 export default function BlogPostPage() {
   const { slug } = useParams({ strict: false }) as { slug?: string };
   const post = BLOG_POSTS.find((p) => p.slug === slug);
 
   usePageMeta({
-    title: post?.title ?? 'Article not found',
+    title: post?.seoTitle ?? post?.title ?? 'Article not found',
     description: post?.excerpt ?? '',
     path: `/blog/${slug ?? ''}`,
   });
@@ -163,6 +177,7 @@ export default function BlogPostPage() {
           '@type': 'BlogPosting',
           headline: post.title,
           description: post.excerpt,
+          keywords: post.tags?.join(', '),
           datePublished: new Date(`${post.date} 12:00 UTC`).toISOString().slice(0, 10),
           author: post.author
             ? { '@type': 'Person', name: post.author }
@@ -171,6 +186,12 @@ export default function BlogPostPage() {
           mainEntityOfPage: `${ORIGIN}/blog/${post.slug}`,
         }
       : null,
+  );
+
+  const faq = post ? faqEntries(post.body) : [];
+  useJsonLd(
+    'ld-faq',
+    faq.length ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq } : null,
   );
 
   if (!post) return <NotFoundPage />;
@@ -230,7 +251,7 @@ export default function BlogPostPage() {
         <div className="max-w-3xl mx-auto">
           <Reveal>
             <div className="rounded-2xl overflow-hidden shadow-card-hover aspect-[16/10] mb-10">
-              <Art scene={postMeta(post).scene} label={`Illustration for the article: ${post.title}`} />
+              <Art scene={meta.scene} label={post.imageAlt ?? `Illustration for the article: ${post.title}`} />
             </div>
           </Reveal>
 
@@ -241,6 +262,16 @@ export default function BlogPostPage() {
               </Reveal>
             ))}
           </article>
+
+          {post.tags && (
+            <ul aria-label="Tags" className="flex flex-wrap gap-2 mt-8">
+              {post.tags.map((tag) => (
+                <li key={tag} className="px-3 py-1 rounded-full bg-surface-2 border border-border text-sm text-text-sub">
+                  {tag}
+                </li>
+              ))}
+            </ul>
+          )}
 
           <aside className="mt-10 rounded-2xl bg-tint-green border border-primary/20 p-6">
             <h2 className="text-lg font-bold text-text-main">{`Need help with this? See our ${meta.service.label} page`}</h2>

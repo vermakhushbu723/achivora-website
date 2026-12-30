@@ -1,4 +1,4 @@
-Achivora - all indexable URLs (116)
+Achivora - all indexable URLs (117)
 
 The sitemap at https://achivora.com/sitemap.xml submits every URL below
 to Google automatically. Search Console's 'Request Indexing' button is
@@ -102,7 +102,8 @@ https://achivora.com/locations/web-development-company-in-patna
 https://achivora.com/locations/web-development-company-in-kochi
 https://achivora.com/locations/web-development-company-in-dehradun
 
-== Blog (31) ==
+== Blog (32) ==
+https://achivora.com/blog/whatsapp-crm-software-for-growing-businesses-in-india
 https://achivora.com/blog/how-much-does-a-website-cost-in-india-in-2026
 https://achivora.com/blog/how-to-rank-leads-lead-scoring-for-indian-small-businesses-2026
 https://achivora.com/blog/crm-vs-excel-for-indian-small-businesses-2026

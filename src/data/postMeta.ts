@@ -10,6 +10,7 @@ const BY_CATEGORY: Record<string, { scene: Scene; service: string }> = {
   AI: { scene: 'ai', service: 'ai-software-development' },
   Blockchain: { scene: 'chain', service: 'blockchain-development' },
   Business: { scene: 'article', service: 'web-development' },
+  'CRM and Automation': { scene: 'inbox', service: 'whatsapp-crm' },
   Design: { scene: 'design', service: 'web-design' },
   Development: { scene: 'code', service: 'web-development' },
   Ecommerce: { scene: 'shop', service: 'e-commerce-development' },
